@@ -1,0 +1,13 @@
+# Data-segment ranges a comparison of two runs skips, and why. DS offsets, start and end
+# (end excluded), hex. Everything here belongs to the machine or the run-time library, not
+# to the game; a range is added only with its reason, after a selftest shows it.
+0376 0586  timer driver: its counters, the SS:SP it interrupted, its two interrupt stacks
+2656 2666  g_mem_avail, g_dos_first, g_dos_low: free memory, a property of the machine
+26a2 26c4  sound-driver loader: the SS:SP it saves around DOS's load call
+2790 28ee  C run-time library data: PSP, environment, heap and file tables (but see below)
+28f2 2cc6  C run-time library data, after rand()'s state (28ee-28f1, which is compared)
+8338 833c  the timer interrupt's own count, which runs with the clock
+92f0 92f2  timer: the palette hook's flag, its far pointer's segment OR offset (moves with the load)
+0802 0808  g_frame_ticks, g_dac_budget, g_dac_budget3: retrace and DAC timings measured at start, properties of the machine
+2772 2784  the C run-time library's near-heap descriptors
+06b0 06d2  mouse driver's event handler: its own stack (SP from 06CC down) and the SS:SP it interrupted; runs only when the mouse moves

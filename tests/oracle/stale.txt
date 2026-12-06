@@ -1,0 +1,8 @@
+# Globals that point into the stack: DS offset (hex), far or near, name, why. The port's frames
+# are not where the original's were (src/port/mem.h, DOS_LOCAL), so the two values differ. A
+# comparison takes such a pointer as the same when both point into the stack (DS:A8B0-E946);
+# any other value is compared as it is. A pointer is added only when the game sets it again
+# before every use, or while the local it points at is live (and the stack is not compared).
+a63e far  g_ff_dst          ff_decode sets it for every decompression into memory; a palette read into a local buffer leaves it there
+a5b4 near g_dialog_default  popup_ask sets it, and text_dialog_plain reads it only while popup_ask runs; a default answer in a local buffer leaves it there
+23f2 far  g_palette_dest    woodcut_show and Fame point it at their local palette while they show, and clear it after

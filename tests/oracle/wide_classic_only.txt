@@ -1,0 +1,6 @@
+# Recordings tests/lockstep --wide does not replay, and why: the gate's wide lockstep skips them.
+# A mouse step is a screen position, so a click on the map lands on another square, or on the
+# map instead of the sidebar, when the map screen is larger. Their pages are covered by the others.
+human_g  clicks the map and the sidebar (the minimap at 250,60)
+human_i  clicks the map and the sidebar
+human_n  a played session (opencol --virtual-clock): its mouse moved over the map

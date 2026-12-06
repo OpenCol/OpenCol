@@ -1,0 +1,12 @@
+/* opencol_text.cpp -- src/port/text/'s and src/port/cursors/'s files, built in (CMakeLists.txt
+ * makes this file; src/port/i18n.cpp and action_cursor.cpp read them by name). */
+struct EmbeddedFile {
+    const char *name;
+    const unsigned char *data;
+    unsigned size;
+};
+
+@OPENCOL_TEXT_DATA@
+extern "C" const EmbeddedFile opencol_files[] = {
+@OPENCOL_TEXT_TABLE@    {nullptr, nullptr, 0}};
+extern "C" const int opencol_files_count = @OPENCOL_TEXT_N@;

@@ -1,0 +1,16 @@
+# Data-segment ranges the wide view's lockstep (tests/lockstep/lockstep.py --wide) skips besides
+# mask.txt's, and why. The wide view draws the map on a larger screen (docs/resolution-plan.md),
+# and it recentres where the original did (classic_view), so the map's centre, the cursor and
+# everything they reach are compared. What is skipped says only what the larger screen shows.
+0586 05cc  the software cursor's cells: positions in the screen it is drawn on
+2cc6 2cc8  g_msg_w: the message line's width, the screen's (set_message_area)
+2da8 2db0  g_screen_port: the wide view's canvas in map mode
+8328 8330  g_view_x0, g_map_scr_x/y, g_view_y0: the view's extent
+839e 83a6  g_europe_port: the wide view's canvas in map mode
+8544 8554  g_view_cols/rows, g_gen_w/h/x/y, g_view_pw/ph: the view's extent
+8804 8808  g_view_x1/y1
+a594 a5aa  g_cur_p0/p1/p3, g_cur_x/y/px/py, g_parity: the map drawer's last square (view/terrain.cpp only)
+a89e a8a8  g_vis_mask, g_sq_feat/site/terr/class, g_coast_count/mask, g_range_lo/hi: the map drawer's current square (view/terrain.cpp only)
+2d24 2d28  g_corner: the map drawer's coast corners for the current square (view/terrain.cpp only)
+269e 26a2  g_text_color: the colours of the last text drawn (gfx/text.cpp only)
+9e56 9e58  g_end_turn_y: "End of Turn"'s line in the status panel, which is taller

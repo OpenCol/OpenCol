@@ -1,0 +1,59 @@
+/* game_limits.cpp -- the game's limits (game_limits.h) and each table's room. */
+#define MSC_IMPL
+#include "port.h"
+#include "debug_env.h"
+
+const Limits g_limits_original = {300, 292, 200, 48, 38, 84, 12, 58, 72, 12000L};
+Limits g_limits = g_limits_original;
+
+/* what each table can hold: a native table's room (dgroup.h), else the original's length */
+enum {
+    ROOM_UNITS = UnitTable::MAX - 1,            /* one place left for a fake unit, as the original's 301st */
+    ROOM_UNITS_PER_NATION = UnitTable::MAX - 1, /* a native count (Count, dgroup.h): 16 bits */
+    /* below 996: the original's menus and route stops take 997-1001 for their own (the pages,
+     * Europe as 999), and a colony's number in them is its index + 1 */
+    ROOM_COLONIES = 995,
+    ROOM_SETTLEMENTS = SettlementTable::MAX,
+    /* a unit keeps its route in 4 bits of its spec and the rest in its native fields (tables.h) */
+    ROOM_ROUTES = RouteTable::MAX
+};
+
+extern "C" int port_set_limits(int16_t units, int16_t units_per_nation, int16_t colonies, int16_t settlements,
+                               int16_t routes)
+{
+    if (units < 8 || units > ROOM_UNITS || units_per_nation > ROOM_UNITS_PER_NATION
+        || colonies > ROOM_COLONIES || settlements > ROOM_SETTLEMENTS || routes > ROOM_ROUTES)
+        return 0;
+    g_limits.units = units;
+    g_limits.units_computer = (int16_t)(units - (g_limits_original.units - g_limits_original.units_computer));
+    g_limits.units_per_nation = units_per_nation;
+    g_limits.colonies = colonies;
+    g_limits.settlements = settlements;
+    g_limits.routes = routes;
+    return 1;
+}
+
+extern "C" void port_open_maps(void)
+{
+    g_limits.map_cells = MAP_CELLS_ROOM;
+}
+
+static_assert(ROUTES_PLAYER <= ROOM_ROUTES, "the player's trade routes fit the routes' table");
+
+extern "C" void port_open_routes(void)
+{
+    if (!debug_env(ENV_OPENCOL_RECORD))
+        g_limits.routes = ROUTES_PLAYER;
+}
+
+extern "C" int port_set_map(int16_t w, int16_t h)
+{
+    if (w < MAP_SIDE_MIN || h < MAP_SIDE_MIN || w > MAP_SIDE_ROOM || h > MAP_SIDE_ROOM
+        || (int32_t)w * h > MAP_CELLS_ROOM)
+        return 0;
+    g_limits.map_w = w;
+    g_limits.map_h = h;
+    g_limits.map_cells =
+        (int32_t)w * h > g_limits_original.map_cells ? (int32_t)w * h : g_limits_original.map_cells;
+    return 1;
+}

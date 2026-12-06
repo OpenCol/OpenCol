@@ -1,0 +1,8 @@
+# Recordings in which OpenCol plays otherwise than the original on purpose, a fix for everyone
+# (docs/VISION.md): the gate replays none of them (lockstep, golden, wide, switch, cursors). A
+# fix that is a rule option leaves the Classic game the original's and needs no line here. Their
+# golden files stay: other tests start from a recording's start (test_projection.py, decl_d).
+ai_0x4400  issue #31: a ship beaten at sea no longer takes the other ships on its square (turn 178)
+decl_d     issue #31: a ship beaten at sea no longer takes the other ships on its square (turn 346)
+decl_long  issue #31: a ship beaten at sea no longer takes the other ships on its square (turn 346)
+human_l    issue #31: a ship beaten at sea no longer takes the other ships on its square (turn 346)

@@ -1,0 +1,1815 @@
+# OpenCol's own words, in English: the template of every translation (docs/text.md).
+# Each string has a key (msgctxt) the code names it by; msgid is the English.
+# A translation is LANG.po beside this file: tools/text.py new LANG makes one.
+# The game's fonts draw 7-bit ASCII only: tools/text.py check names a translation's
+# characters past it, which OpenCol writes without their accents until it has fonts of its own.
+# "~" marks a menu item's key letter; keep one in each translated item.
+# MIT, as OpenCol (LICENSE).
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenCol\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. A menu's last item, back to the menu before it
+msgctxt "menu.back"
+msgid "Back"
+msgstr ""
+
+msgctxt "menu.yes"
+msgid "Yes"
+msgstr ""
+
+msgctxt "menu.no"
+msgid "No"
+msgstr ""
+
+#. The only button of a message
+msgctxt "menu.ok"
+msgid "OK"
+msgstr ""
+
+#. A panel's last row, which closes it
+msgctxt "menu.done"
+msgid "Done"
+msgstr ""
+
+#. The main menu, OpenCol's items (the game's own come from the player's GAME.TXT)
+msgctxt "mainmenu.new_game"
+msgid "New Game"
+msgstr ""
+
+msgctxt "mainmenu.load_game"
+msgid "Load Game"
+msgstr ""
+
+msgctxt "mainmenu.settings"
+msgid "Settings"
+msgstr ""
+
+msgctxt "mainmenu.map_editor"
+msgid "Map Editor"
+msgstr ""
+
+msgctxt "mainmenu.hall_of_fame"
+msgid "Hall of Fame"
+msgstr ""
+
+msgctxt "mainmenu.exit"
+msgid "Exit"
+msgstr ""
+
+#. New Game's page: a game on a map the player made or downloaded
+msgctxt "mainmenu.custom_scenario"
+msgid "Custom Scenario"
+msgstr ""
+
+#. After "Start a Game in AMERICA" when the map editor saved its own America (a leading space)
+msgctxt "mainmenu.edited"
+msgid " (edited)"
+msgstr ""
+
+#. Custom Scenario with no map to choose
+msgctxt "maps.none"
+msgid "There are no maps besides America. The Map Editor makes them."
+msgstr ""
+
+#. The SETTINGS menu (OPENCOL.TXT's @SETTINGS); titles are in capitals, as the game's
+msgctxt "settings.title"
+msgid "SETTINGS"
+msgstr ""
+
+msgctxt "settings.display"
+msgid "Display"
+msgstr ""
+
+msgctxt "settings.sound"
+msgid "Sound"
+msgstr ""
+
+msgctxt "settings.input"
+msgid "Input"
+msgstr ""
+
+msgctxt "settings.interface"
+msgid "Interface"
+msgstr ""
+
+msgctxt "settings.saves"
+msgid "Saves"
+msgstr ""
+
+msgctxt "display.title"
+msgid "DISPLAY"
+msgstr ""
+
+#. 320x200: the original's screen, in game pixels
+msgctxt "display.screen_size_original"
+msgid "Screen Size: 320x200"
+msgstr ""
+
+#. The screen's width and height in game pixels
+msgctxt "display.screen_size"
+msgid "Screen Size: %1$dx%2$d"
+msgstr ""
+
+#. The screen's width and height in game pixels, which follow the window's size
+msgctxt "display.screen_size_fit"
+msgid "Screen Size: %1$dx%2$d (fills the window)"
+msgstr ""
+
+#. Each game pixel is this many of the window's points
+msgctxt "display.ui_scale"
+msgid "UI Scale: %dx"
+msgstr ""
+
+msgctxt "display.pixels_tall"
+msgid "Pixels: tall, as on a 1994 monitor (4:3)"
+msgstr ""
+
+msgctxt "display.pixels_square"
+msgid "Pixels: square"
+msgstr ""
+
+#. The colony, Europe and report screens: shown over the map, or alone in the window
+msgctxt "display.screens_over"
+msgid "Screens: over the map"
+msgstr ""
+
+msgctxt "display.screens_full"
+msgid "Screens: full window"
+msgstr ""
+
+msgctxt "display.stretch_on"
+msgid "Stretch: fill the window"
+msgstr ""
+
+msgctxt "display.stretch_off"
+msgid "Stretch: off, whole pixels"
+msgstr ""
+
+msgctxt "display.world_on"
+msgid "World View: on, smooth map"
+msgstr ""
+
+msgctxt "display.world_off"
+msgid "World View: off, by squares"
+msgstr ""
+
+msgctxt "display.outside_wood"
+msgid "Outside the Map: wood"
+msgstr ""
+
+msgctxt "display.outside_black"
+msgid "Outside the Map: black"
+msgstr ""
+
+#. the World View's camera centres on the active unit each time it is chosen or moves
+msgctxt "display.follow_on"
+msgid "Follow the Active Unit: on"
+msgstr ""
+
+#. the World View's camera moves to the active unit only when it leaves the screen
+msgctxt "display.follow_off"
+msgid "Follow the Active Unit: off"
+msgstr ""
+
+msgctxt "screen_size.title"
+msgid "SCREEN SIZE"
+msgstr ""
+
+msgctxt "screen_size.original"
+msgid "320x200, the original (15 x 12 squares)"
+msgstr ""
+
+msgctxt "screen_size.fit"
+msgid "Fill the window"
+msgstr ""
+
+#. Width x height in game pixels, then how many map squares fit across and down
+msgctxt "screen_size.size"
+msgid "%1$dx%2$d (%3$d x %4$d squares)"
+msgstr ""
+
+msgctxt "ui_scale.title"
+msgid "UI SCALE"
+msgstr ""
+
+#. A UI scale (each game pixel this many points), the window filled
+msgctxt "ui_scale.scale"
+msgid "%dx"
+msgstr ""
+
+#. A UI scale, then the window's width and height at it
+msgctxt "ui_scale.window"
+msgid "%1$dx (window %2$dx%3$d)"
+msgstr ""
+
+msgctxt "sound.title"
+msgid "SOUND"
+msgstr ""
+
+#. A volume slider
+msgctxt "sound.music"
+msgid "Music"
+msgstr ""
+
+#. A volume slider (the sound effects)
+msgctxt "sound.sound"
+msgid "Sound"
+msgstr ""
+
+#. Used only when the player's GAME.TXT has no Sound Options (it names it in its language)
+msgctxt "sound.background_music"
+msgid "~Background Music"
+msgstr ""
+
+msgctxt "input.title"
+msgid "INPUT"
+msgstr ""
+
+msgctxt "input.edge_scroll"
+msgid "Scroll at the window's edge"
+msgstr ""
+
+#. a slider, 10% to 100%: how fast the map scrolls at the window's edge
+msgctxt "input.edge_speed"
+msgid "Edge scroll speed"
+msgstr ""
+
+msgctxt "input.middle_drag"
+msgid "Middle button drags the map"
+msgstr ""
+
+#. the World View: a left-button drag moves the map, except one starting on the active unit (its go-to)
+msgctxt "input.left_drag"
+msgid "Left button drags the map"
+msgstr ""
+
+msgctxt "input.wheel_zoom"
+msgid "Wheel zooms the map"
+msgstr ""
+
+#. the go-to route drawn while a unit is dragged, and for a unit on its way under the pointer
+msgctxt "input.path_preview"
+msgid "Show go-to routes"
+msgstr ""
+
+msgctxt "interface.title"
+msgid "INTERFACE"
+msgstr ""
+
+msgctxt "interface.game_options"
+msgid "Game Options"
+msgstr ""
+
+msgctxt "interface.colony_reports"
+msgid "Colony Report Options"
+msgstr ""
+
+#. the INTERFACE menu's switch for the village notes (village_notes.h), as it stands
+msgctxt "interface.village_notes_on"
+msgid "Village Notes: On"
+msgstr ""
+
+msgctxt "interface.village_notes_off"
+msgid "Village Notes: Off"
+msgstr ""
+
+#. the INTERFACE menu's switch for the action cursors (action_cursor.h), as it stands
+msgctxt "interface.action_cursors_on"
+msgid "Action Cursors: On"
+msgstr ""
+
+msgctxt "interface.action_cursors_off"
+msgid "Action Cursors: Off"
+msgstr ""
+
+#. the INTERFACE menu's switch for the Congress choice's cards (congress_choice.h), as it stands
+msgctxt "interface.congress_details_on"
+msgid "Congress Details: On"
+msgstr ""
+
+msgctxt "interface.congress_details_off"
+msgid "Congress Details: Off"
+msgstr ""
+
+#. the INTERFACE menu's switch for the Turn Report (turn_report.h), as it stands
+msgctxt "interface.turn_report_on"
+msgid "Turn Report: One Page"
+msgstr ""
+
+msgctxt "interface.turn_report_off"
+msgid "Turn Report: Popups"
+msgstr ""
+
+#. the INTERFACE menu's switch for the Combat Analysis (combat_detail.h), as it stands: every step
+#. of both strengths and the odds, or the original's list of bonuses
+msgctxt "interface.combat_analysis_full"
+msgid "Combat Analysis: Full"
+msgstr ""
+
+msgctxt "interface.combat_analysis_original"
+msgid "Combat Analysis: Original"
+msgstr ""
+
+#. the INTERFACE menu's switch for the full Combat Analysis's difficulty lines (combat_detail.h)
+msgctxt "interface.combat_difficulty_on"
+msgid "Combat Difficulty: Shown"
+msgstr ""
+
+msgctxt "interface.combat_difficulty_off"
+msgid "Combat Difficulty: Hidden"
+msgstr ""
+
+#. the INTERFACE menu's switch for the die in the box that names a new colony (colony_names.h), as
+#. it stands
+msgctxt "interface.colony_name_die_on"
+msgid "Colony Names: Die"
+msgstr ""
+
+msgctxt "interface.colony_name_die_off"
+msgid "Colony Names: In Order"
+msgstr ""
+
+#. the INTERFACE menu's switch for the message when a unit leaves its trade route (route_notice.h),
+#. as it stands
+msgctxt "interface.route_notice_on"
+msgid "Route Ended: Said"
+msgstr ""
+
+msgctxt "interface.route_notice_off"
+msgid "Route Ended: Silent"
+msgstr ""
+
+#. the message line when a human's unit leaves its trade route (route_notice.cpp): %1$s the unit
+#. ("Wagon Train"), %2$s where it is (route.at or route.near, or nothing), %3$s why. The line holds
+#. 78 characters and a 320-pixel screen's width: keep it short; the place is left out when it does
+#. not fit
+msgctxt "route.ended"
+msgid "Route ended: %1$s%2$s, %3$s"
+msgstr ""
+
+#. %s a colony of the unit's own, on its square
+msgctxt "route.at"
+msgid " at %s"
+msgstr ""
+
+#. %s the unit's own colony nearest to it
+msgctxt "route.near"
+msgid " near %s"
+msgstr ""
+
+#. why: no path to the stop (%s its name, or route.europe)
+msgctxt "route.no_way"
+msgid "no way to %s"
+msgstr ""
+
+#. why: every square beside the unit is taken or its step was refused (%s the stop)
+msgctxt "route.blocked"
+msgid "way to %s blocked"
+msgstr ""
+
+#. why: the stop it was making for is gone (its colony abandoned, destroyed or taken)
+msgctxt "route.gone"
+msgid "its next stop is gone"
+msgstr ""
+
+#. why, when the game said nothing more (%s the stop)
+msgctxt "route.stopped"
+msgid "stopped short of %s"
+msgstr ""
+
+#. a trade route's stop in Europe
+msgctxt "route.europe"
+msgid "Europe"
+msgstr ""
+
+#. the full Combat Analysis's lines (combat_detail.cpp), beside the game's own words; short: a
+#. line is 80 pixels with its value
+#. the difficulty level's part: the human's bonus, the easy levels' handicaps, Discoverer's double
+msgctxt "combat.difficulty"
+msgid "Difficulty"
+msgstr ""
+
+#. a unit that is not a soldier, defending against one that is: halved
+msgctxt "combat.unarmed"
+msgid "Unarmed"
+msgstr ""
+
+#. the Crown's regulars attacking in the open in the War of Independence, by the level
+msgctxt "combat.regulars"
+msgid "Regulars"
+msgstr ""
+
+#. the easiest levels: an attack on the player's colony in the first 80 turns is weakened
+msgctxt "combat.early_years"
+msgid "Early Years"
+msgstr ""
+
+#. a tribe cannot take a nation's last colony
+msgctxt "combat.last_colony"
+msgid "Last Colony"
+msgstr ""
+
+#. the player's colony that holds half of their people defends better, by the level
+msgctxt "combat.main_colony"
+msgid "Main Colony"
+msgstr ""
+
+#. the attacker's chance to win the fight
+msgctxt "combat.win_chance"
+msgid "Win Chance"
+msgstr ""
+
+msgctxt "saves.title"
+msgid "SAVES"
+msgstr ""
+
+#. Used only when the player's GAME.TXT has no Game Options (it names it in its language)
+msgctxt "saves.autosave"
+msgid "~Autosave"
+msgstr ""
+
+#. A switch: the autosaves of this many last turns are kept
+msgctxt "saves.keep"
+msgid "Keep the last turn's autosave"
+msgid_plural "Keep the last %d turns' autosaves"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Load Game's list of the quick save and the autosaves kept
+msgctxt "saves.more_title"
+msgid "Quick save and autosaves"
+msgstr ""
+
+#. A switch: Load Game and Save Game show each saved game's map and facts (save_browser.h)
+msgctxt "saves.browser"
+msgid "Show each save's ~map and facts"
+msgstr ""
+
+#. the save browser's title when loading
+msgctxt "save_browser.load_title"
+msgid "Load Game"
+msgstr ""
+
+#. the save browser's title when saving
+msgctxt "save_browser.save_title"
+msgid "Save Game"
+msgstr ""
+
+#. a slot with no saved game
+msgctxt "save_browser.empty"
+msgid "(EMPTY)"
+msgstr ""
+
+#. in place of the map: a saved game written before OpenCol drew it
+msgctxt "save_browser.no_picture"
+msgid "No picture"
+msgstr ""
+
+#. in place of the map: a 1994 saved game
+msgctxt "save_browser.no_picture_1994"
+msgid "1994 save: no picture"
+msgstr ""
+
+#. a saved game's season, year and turn: "Spring 1620, turn 45"
+msgctxt "save_browser.when"
+msgid "%1$s %2$d, turn %3$d"
+msgstr ""
+
+#. the number of the player's colonies in a saved game
+msgctxt "save_browser.colonies"
+msgid "%d colony"
+msgid_plural "%d colonies"
+msgstr[0] ""
+msgstr[1] ""
+
+#. when a saved game's file was written, on this computer: "Saved 2026-11-07 21:04"
+msgctxt "save_browser.saved"
+msgid "Saved %s"
+msgstr ""
+
+#. the colonies (save_browser.colonies) and the treasury of a saved game: "5 colonies, 1,234 gold"
+msgctxt "save_browser.gold"
+msgid "%1$s, %2$s gold"
+msgstr ""
+
+#. the sidebar's village block: the year your nation's scout spoke with the chief (village_notes.h)
+msgctxt "village.scouted"
+msgid "Scouted %d"
+msgstr ""
+
+#. the sidebar's village block: the year a colonist or a trader of your nation was told something there
+msgctxt "village.visited"
+msgid "Visited %d"
+msgstr ""
+
+#. the sidebar's village block, before a Free Colonist's icon, an arrow and the expert's icon
+msgctxt "village.teaches"
+msgid "Teaches"
+msgstr ""
+
+#. the sidebar's village block, in place of the expert's name: a village (not a capital) teaches once
+msgctxt "village.has_taught"
+msgid "Has taught"
+msgstr ""
+
+#. the sidebar's village block, before the icons of the three goods the village sells
+msgctxt "village.sells"
+msgid "Sells"
+msgstr ""
+
+#. the sidebar's village block, before the icons of the three goods the village wants
+msgctxt "village.wants"
+msgid "Wants"
+msgstr ""
+
+#. the ORDERS menu's item for a pioneer to plant forest on open land (the rule option
+#. pioneers-plant-forest, units/planting.cpp); the N key gives the order too
+msgctxt "menu.plant_forest"
+msgid "Plant Forest (N)"
+msgstr ""
+
+#. the REPORTS menu's item for the Village Adviser (village_advisor.cpp); Shift+F9 opens it too
+msgctxt "menu.village_advisor"
+msgid "Village Adviser (Shift+F9)"
+msgstr ""
+
+#. the REPORTS menu's item for the Turn Report (turn_report.cpp); Shift+F10 opens it too
+msgctxt "menu.turn_report"
+msgid "Turn Report (Shift+F10)"
+msgstr ""
+
+#. the Village Adviser's title
+msgctxt "advisor.title"
+msgid "VILLAGE ADVISER"
+msgstr ""
+
+#. the Village Adviser's columns: the tribe and the settlement's level (a click sorts by tribe)
+msgctxt "advisor.village"
+msgid "Village"
+msgstr ""
+
+#. the Village Adviser's columns: the expert the village teaches
+msgctxt "advisor.teach"
+msgid "Teach"
+msgstr ""
+
+#. the Village Adviser's columns: the three goods the village sells
+msgctxt "advisor.sells"
+msgid "Sells"
+msgstr ""
+
+#. the Village Adviser's columns: the three goods the village wants
+msgctxt "advisor.wants"
+msgid "Wants"
+msgstr ""
+
+#. the Village Adviser's columns: the tribe's mood toward your nation (the Indian Adviser's faces)
+msgctxt "advisor.mood"
+msgid "Mood"
+msgstr ""
+
+#. the Village Adviser's columns: your nearest colony and its distance (a click sorts by it)
+msgctxt "advisor.nearest"
+msgid "Nearest colony"
+msgstr ""
+
+#. the Village Adviser: the nearest colony's distance in map squares (a diagonal counts one)
+msgctxt "advisor.squares"
+msgid "%d square"
+msgid_plural "%d squares"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the Village Adviser's bottom line: the villages your nation knows, those it was told about
+msgctxt "advisor.summary"
+msgid "%1$d villages known, %2$d visited."
+msgstr ""
+
+#. the Turn Report's title (turn_report.cpp): the colonies' messages at the start of a turn
+msgctxt "turn.title"
+msgid "TURN REPORT"
+msgstr ""
+
+#. the Turn Report's second line: the season (the game's word), the year, the messages, the colonies that sent them
+msgctxt "turn.subtitle"
+msgid "%1$s %2$d: %3$d messages from %4$d colonies"
+msgstr ""
+
+#. the Turn Report with nothing in it
+msgctxt "turn.none"
+msgid "No colony reported anything this turn."
+msgstr ""
+
+#. the Turn Report's bottom line: how it is used
+msgctxt "turn.hint"
+msgid "Click a line: open the colony.  Esc: close."
+msgstr ""
+
+#. the Turn Report's short form of a message (GAME.TXT's VANISH): the colony's colonists all starved
+msgctxt "turn.vanish"
+msgid "The colony has vanished: all starved"
+msgstr ""
+
+#. the Turn Report's short form of STARVE1: out of food in winter, colonists dying
+msgctxt "turn.starve1"
+msgid "Out of food: colonists starving"
+msgstr ""
+
+#. the Turn Report's short form of STARVE2: out of food, colonists dying, winter coming
+msgctxt "turn.starve2"
+msgid "Out of food: colonists starving, winter coming"
+msgstr ""
+
+#. the Turn Report's short form of FOOD1: the food stores are used up
+msgctxt "turn.food1"
+msgid "Food stores used up"
+msgstr ""
+
+#. the Turn Report's short form of FOOD2: the food stores are used up, winter coming
+msgctxt "turn.food2"
+msgid "Food stores used up, winter coming"
+msgstr ""
+
+#. the Turn Report's short form of FOODLOW: the food left
+msgctxt "turn.foodlow"
+msgid "Food running low: %d left"
+msgstr ""
+
+#. the Turn Report's short form of LUMBER: no lumber, the carpenters idle
+msgctxt "turn.lumber"
+msgid "Out of lumber: carpenters idle"
+msgstr ""
+
+#. the Turn Report's short form of COTTON
+msgctxt "turn.cotton"
+msgid "Out of cotton: weavers idle"
+msgstr ""
+
+#. the Turn Report's short form of TOBACCO
+msgctxt "turn.tobacco"
+msgid "Out of tobacco: tobacconists idle"
+msgstr ""
+
+#. the Turn Report's short form of CANESUGAR
+msgctxt "turn.canesugar"
+msgid "Out of sugar: distillers idle"
+msgstr ""
+
+#. the Turn Report's short form of FURS
+msgctxt "turn.furs"
+msgid "Out of furs: fur traders idle"
+msgstr ""
+
+#. the Turn Report's short form of ORE
+msgctxt "turn.ore"
+msgid "Out of ore: blacksmiths idle"
+msgstr ""
+
+#. the Turn Report's short form of TOOLS
+msgctxt "turn.tools"
+msgid "Out of tools: gunsmiths idle"
+msgstr ""
+
+#. the Turn Report's short form of NEEDTOOLS: what is built (the game's word), the tools it needs, the tools there are
+msgctxt "turn.needtools"
+msgid "%1$s needs %2$d tools, %3$d here"
+msgstr ""
+
+#. the Turn Report's short form of NEEDTOOLS0: what is built, the tools it needs (no tools there)
+msgctxt "turn.needtools0"
+msgid "%1$s needs %2$d tools, none here"
+msgstr ""
+
+#. the Turn Report's short form of SPOIL1: the tons thrown away, the goods (the game's word)
+msgctxt "turn.spoil1"
+msgid "Warehouse full: %1$d %2$s thrown away"
+msgstr ""
+
+#. the Turn Report's short form of SPOIL3 (SPOIL1 with the largest warehouse)
+msgctxt "turn.spoil3"
+msgid "Warehouse full: %1$d %2$s thrown away"
+msgstr ""
+
+#. the Turn Report's short form of SPOIL2: several goods thrown away
+msgctxt "turn.spoil2"
+msgid "Warehouse full: goods thrown away"
+msgstr ""
+
+#. the Turn Report's short form of SPOIL4 (SPOIL2 with the largest warehouse)
+msgctxt "turn.spoil4"
+msgid "Warehouse full: goods thrown away"
+msgstr ""
+
+#. the Turn Report's short form of INEFFICIENT: the Tory count that brings the penalty
+msgctxt "turn.inefficient"
+msgid "Inefficient government: production penalty"
+msgstr ""
+
+#. the Turn Report's short form of CARGOREADY0: the goods (the game's word)
+msgctxt "turn.cargoready0"
+msgid "New cargo of %s ready"
+msgstr ""
+
+#. the Turn Report's short form of CARGOREADY1: the goods, the warehouse's size
+msgctxt "turn.cargoready1"
+msgid "%1$s at warehouse capacity (%2$d)"
+msgstr ""
+
+#. the Turn Report's short form of CARGOREADY2 (CARGOREADY1 with the largest warehouse)
+msgctxt "turn.cargoready2"
+msgid "%1$s at warehouse capacity (%2$d)"
+msgstr ""
+
+#. the Turn Report's short form of ALREADYHAVE: what is built (the game's word)
+msgctxt "turn.alreadyhave"
+msgid "%s already built: choose another"
+msgstr ""
+
+#. the Turn Report's short form of NOMOREWAREHOUSE
+msgctxt "turn.nomorewarehouse"
+msgid "No more warehouse expansions allowed"
+msgstr ""
+
+#. the Turn Report's short form of NOMOREWAGONS: the wagon trains allowed
+msgctxt "turn.nomorewagons"
+msgid "Wagon train limit reached (%d)"
+msgstr ""
+
+#. the Turn Report's short form of TRAINFAIL
+msgctxt "turn.trainfail"
+msgid "Teacher has nobody to teach"
+msgstr ""
+
+#. the Turn Report's short form of SONSDOWN: the Sons of Liberty percentage
+msgctxt "turn.sonsdown"
+msgid "Sons of Liberty down to %d%%"
+msgstr ""
+
+#. the Turn Report's short form of TORYMINORITY: the percentage
+msgctxt "turn.toryminority"
+msgid "Sons of Liberty down to %d%%: bonus +1"
+msgstr ""
+
+#. the Turn Report's short form of TORYMAJORITY: the percentage
+msgctxt "turn.torymajority"
+msgid "Sons of Liberty down to %d%%: bonus lost"
+msgstr ""
+
+#. the Turn Report's short form of DEPLETION
+msgctxt "turn.depletion"
+msgid "A mine nearby is depleted"
+msgstr ""
+
+#. the Turn Report's short form of BUILT: what was built (the game's word)
+msgctxt "turn.built"
+msgid "Completed: %s"
+msgstr ""
+
+#. the Turn Report's short form of NEWCOLONIST
+msgctxt "turn.newcolonist"
+msgid "New colonist born"
+msgstr ""
+
+#. the Turn Report's short form of TRAINPROFESSION: the profession learned (the game's word)
+msgctxt "turn.trainprofession"
+msgid "A colonist became %s"
+msgstr ""
+
+#. the Turn Report's short form of TRAINCRIMINAL
+msgctxt "turn.traincriminal"
+msgid "A criminal became a servant"
+msgstr ""
+
+#. the Turn Report's short form of TRAININDENTURED
+msgctxt "turn.trainindentured"
+msgid "A servant became a free colonist"
+msgstr ""
+
+#. the Turn Report's short form of SONSUP: the Sons of Liberty percentage
+msgctxt "turn.sonsup"
+msgid "Sons of Liberty up to %d%%"
+msgstr ""
+
+#. the Turn Report's short form of REBELMAJORITY: the percentage
+msgctxt "turn.rebelmajority"
+msgid "Sons of Liberty at %d%%: +1 production"
+msgstr ""
+
+#. the Turn Report's short form of REBELUNANIMOUS
+msgctxt "turn.rebelunanimous"
+msgid "Sons of Liberty at 100%: +2 production"
+msgstr ""
+
+#. the Turn Report's short form of EFFICIENT
+msgctxt "turn.efficient"
+msgid "Government efficient again"
+msgstr ""
+
+#. the Village Adviser, when your nation knows no village yet
+msgctxt "advisor.none_known"
+msgid "No village is known yet."
+msgstr ""
+
+#. the Village Adviser's bottom line, after the count, when a faded good is on the page: the village
+#. refuses that good (or sells nothing) until someone sells it something else
+msgctxt "advisor.grey_hint"
+msgid "Faded: refused for now"
+msgstr ""
+
+#. The map editor (src/mapedit). Its popups mark text with ^ (a line as it is), ^^ (centred)
+#. and {} (highlighted) in the code around these words; "~" is an item's key letter.
+#. Map > Resize Map..., the menu item (its key letter must not be another Map menu item's)
+msgctxt "editor.menu.resize"
+msgid "Res~ize Map..."
+msgstr ""
+
+#. Map > Paint Without Shift: a click paints and a right click picks up, as Shift with a click does
+msgctxt "editor.menu.click_paint"
+msgid "Paint ~Without Shift"
+msgstr ""
+
+#. A chooser's item that turns to its next page (Place > Units, Nations' fathers)
+msgctxt "editor.more"
+msgid "(More)"
+msgstr ""
+
+#. A popup's last item, which closes it
+msgctxt "editor.cancel"
+msgid "Cancel"
+msgstr ""
+
+#. Why a map's width or height was refused
+msgctxt "editor.size.range"
+msgid "A map is %d to %d squares a side."
+msgstr ""
+
+#. The entry field's label for a map's width
+msgctxt "editor.size.width"
+msgid "Width:"
+msgstr ""
+
+#. The entry field's label for a map's height
+msgctxt "editor.size.height"
+msgid "Height:"
+msgstr ""
+
+#. Resize Map's title
+msgctxt "editor.resize.title"
+msgid "Resize Map"
+msgstr ""
+
+#. Resize Map: the map's size now
+msgctxt "editor.resize.now"
+msgid "The map is %d x %d squares."
+msgstr ""
+
+msgctxt "editor.resize.note"
+msgid "New squares are ocean; what falls off the map goes. Undo takes it back."
+msgstr ""
+
+#. Resize Map's rows, each followed by its value (a number, or one of the edges below)
+msgctxt "editor.resize.width"
+msgid "~Width"
+msgstr ""
+
+msgctxt "editor.resize.height"
+msgid "~Height"
+msgstr ""
+
+#. Where the old map stays from west to east
+msgctxt "editor.resize.across"
+msgid "~Across"
+msgstr ""
+
+#. Where the old map stays from north to south
+msgctxt "editor.resize.down"
+msgid "~Down"
+msgstr ""
+
+msgctxt "editor.resize.west"
+msgid "West edge kept"
+msgstr ""
+
+msgctxt "editor.resize.east"
+msgid "East edge kept"
+msgstr ""
+
+msgctxt "editor.resize.top"
+msgid "Top edge kept"
+msgstr ""
+
+msgctxt "editor.resize.bottom"
+msgid "Bottom edge kept"
+msgstr ""
+
+msgctxt "editor.resize.centred"
+msgid "Centred"
+msgstr ""
+
+#. The item that resizes the map
+msgctxt "editor.resize.go"
+msgid "~Resize"
+msgstr ""
+
+#. Generate random map: the size row, followed by "58 x 72"
+msgctxt "editor.generate.size"
+msgid "~Size"
+msgstr ""
+
+#. Place > From a Seed...: the item that asks for a seed's number
+msgctxt "editor.seed.type"
+msgid "~Type a seed..."
+msgstr ""
+
+#. Above the seed's entry field
+msgctxt "editor.seed.range"
+msgid "A seed is %d to %d."
+msgstr ""
+
+#. The seed's entry field's label
+msgctxt "editor.seed.label"
+msgid "Seed:"
+msgstr ""
+
+#. The Editor menu's items OpenCol adds (each key letter must not be another menu item's)
+msgctxt "editor.menu.export"
+msgid "~Export Map as PNG"
+msgstr ""
+
+msgctxt "editor.menu.play"
+msgid "Play This Map in ~Game"
+msgstr ""
+
+msgctxt "editor.menu.exit_menu"
+msgid "Exit to ~Main Menu"
+msgstr ""
+
+msgctxt "editor.menu.exit_game"
+msgid "E~xit Game"
+msgstr ""
+
+#. The Map menu's item after Undo Last Change
+msgctxt "editor.menu.redo"
+msgid "~Redo Last Change"
+msgstr ""
+
+#. The View menu's zoom levels on a larger screen: the squares the view holds across and down
+msgctxt "editor.menu.zoom"
+msgid "Zoom Level %d x %d"
+msgstr ""
+
+#. The View menu: every layer's marks on the map, not only the current one's
+msgctxt "editor.menu.show_all"
+msgid "Show All Layers"
+msgstr ""
+
+#. The Place menu's title, and its items
+msgctxt "editor.menu.place"
+msgid "~Place"
+msgstr ""
+
+msgctxt "editor.menu.from_seed"
+msgid "From a Seed..."
+msgstr ""
+
+msgctxt "editor.menu.clear_layer"
+msgid "Clear Layer..."
+msgstr ""
+
+#. The layers a map is edited in: the Place menu's items (after F5-F9) and the panel's title
+msgctxt "editor.layer.terrain"
+msgid "Terrain"
+msgstr ""
+
+msgctxt "editor.layer.resources"
+msgid "Resources"
+msgstr ""
+
+msgctxt "editor.layer.rumours"
+msgid "Rumours"
+msgstr ""
+
+msgctxt "editor.layer.villages"
+msgid "Villages"
+msgstr ""
+
+msgctxt "editor.layer.starts"
+msgid "Start Squares"
+msgstr ""
+
+#. The menu the editor starts with
+msgctxt "editor.start.title"
+msgid "COLONIZATION MAP EDITOR"
+msgstr ""
+
+msgctxt "editor.start.question"
+msgid "What map shall we edit?"
+msgstr ""
+
+#. Editor > Create Map's menu: its title
+msgctxt "editor.start.create"
+msgid "Create Map"
+msgstr ""
+
+msgctxt "editor.start.new"
+msgid "~New empty map"
+msgstr ""
+
+msgctxt "editor.start.load"
+msgid "~Load existing map"
+msgstr ""
+
+msgctxt "editor.start.generate"
+msgid "~Generate random map"
+msgstr ""
+
+#. Generate random map: the rows of the game's CUSTOMIZE New World screen
+msgctxt "editor.generate.title"
+msgid "Generate random map"
+msgstr ""
+
+msgctxt "editor.generate.subtitle"
+msgid "As the game makes a New World"
+msgstr ""
+
+msgctxt "editor.generate.mass"
+msgid "Land ~Mass"
+msgstr ""
+
+msgctxt "editor.generate.form"
+msgid "Land ~Form"
+msgstr ""
+
+msgctxt "editor.generate.temperature"
+msgid "~Temperature"
+msgstr ""
+
+msgctxt "editor.generate.climate"
+msgid "~Climate"
+msgstr ""
+
+#. Land Mass
+msgctxt "editor.generate.small"
+msgid "Small"
+msgstr ""
+
+msgctxt "editor.generate.moderate"
+msgid "Moderate"
+msgstr ""
+
+msgctxt "editor.generate.large"
+msgid "Large"
+msgstr ""
+
+#. Land Form
+msgctxt "editor.generate.archipelago"
+msgid "Archipelago"
+msgstr ""
+
+#. Land Form and Climate
+msgctxt "editor.generate.normal"
+msgid "Normal"
+msgstr ""
+
+msgctxt "editor.generate.continents"
+msgid "Continents"
+msgstr ""
+
+#. Temperature
+msgctxt "editor.generate.cool"
+msgid "Cool"
+msgstr ""
+
+msgctxt "editor.generate.temperate"
+msgid "Temperate"
+msgstr ""
+
+msgctxt "editor.generate.warm"
+msgid "Warm"
+msgstr ""
+
+#. Climate
+msgctxt "editor.generate.arid"
+msgid "Arid"
+msgstr ""
+
+msgctxt "editor.generate.wet"
+msgid "Wet"
+msgstr ""
+
+msgctxt "editor.generate.go"
+msgid "~Generate"
+msgstr ""
+
+msgctxt "editor.generate.failed"
+msgid "The map could not be generated."
+msgstr ""
+
+#. Editor > Export Map as PNG: the title, then the line before the file's path
+msgctxt "editor.export.title"
+msgid "Map exported"
+msgstr ""
+
+msgctxt "editor.export.where"
+msgid "The picture of the map is in"
+msgstr ""
+
+msgctxt "editor.export.failed"
+msgid "The picture of the map could not be written."
+msgstr ""
+
+#. Editor > Play This Map in Game
+msgctxt "editor.play.long_name"
+msgid "The map's name is too long for the game. Save the map under a shorter name first (Save Map As)."
+msgstr ""
+
+#. the map's file name
+msgctxt "editor.play.ask"
+msgid "Save %s and play it?"
+msgstr ""
+
+msgctxt "editor.play.save"
+msgid "Save and play"
+msgstr ""
+
+#. The checks before a map is saved: the popup's title, what it found, its two items
+msgctxt "editor.check.title"
+msgid "Before saving"
+msgstr ""
+
+msgctxt "editor.check.no_land"
+msgid "The map has no land."
+msgstr ""
+
+msgctxt "editor.check.edge_land"
+msgid "%d land square in the columns next to the left and right edges: the game makes those columns sea lane."
+msgid_plural "%d land squares in the columns next to the left and right edges: the game makes those columns sea lane."
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "editor.check.lone_river"
+msgid "%d river square with no river next to it: a river must be at least two squares long."
+msgid_plural "%d river squares with no river next to them: a river must be at least two squares long."
+msgstr[0] ""
+msgstr[1] ""
+
+#. the tribe, the square
+msgctxt "editor.check.village_water"
+msgid "%s village at %d,%d: not on land"
+msgstr ""
+
+msgctxt "editor.check.villages_touch"
+msgid "Villages at %d,%d and %d,%d touch"
+msgstr ""
+
+#. the tribe
+msgctxt "editor.check.no_capital"
+msgid "The %s have no capital"
+msgstr ""
+
+#. the nation
+msgctxt "editor.check.start_land"
+msgid "%s starts on land"
+msgstr ""
+
+msgctxt "editor.check.save_anyway"
+msgid "Save anyway"
+msgstr ""
+
+msgctxt "editor.check.do_not_save"
+msgid "Do not save"
+msgstr ""
+
+#. Why a map did not open or save; %s is the map's name (NAME.MP: "%sX" is its NAME.MPX)
+msgctxt "editor.error.write"
+msgid "%sX could not be written. OpenCol's folder may be read-only, or the disk full."
+msgstr ""
+
+msgctxt "editor.error.open"
+msgid "%s could not be opened: it is not in OpenCol's folder or the game's, or it cannot be read."
+msgstr ""
+
+msgctxt "editor.error.short"
+msgid "%s is not a map: it is too short to say its size (%d bytes)."
+msgstr ""
+
+#. the map's name, then why (in English)
+msgctxt "editor.error.mpx"
+msgid "%sX cannot be opened: %s."
+msgstr ""
+
+msgctxt "editor.error.version"
+msgid "%s is not a map the editor reads: its version is %d, where a map's is 4."
+msgstr ""
+
+#. the map's name, one of the three planes below, its size, the bytes
+msgctxt "editor.error.cut_short"
+msgid "%s is cut short in its %s: a %d x %d map needs %d bytes, and the file has %d."
+msgstr ""
+
+msgctxt "editor.error.terrain"
+msgid "terrain"
+msgstr ""
+
+msgctxt "editor.error.features"
+msgid "features"
+msgstr ""
+
+msgctxt "editor.error.continents"
+msgid "continents"
+msgstr ""
+
+msgctxt "editor.error.no_size"
+msgid "%s is not a map: it says it is %d x %d squares."
+msgstr ""
+
+msgctxt "editor.error.too_big"
+msgid "%s is %d x %d squares. The editor opens maps of up to %d squares a side."
+msgstr ""
+
+msgctxt "editor.error.memory"
+msgid "There is not enough memory for the map."
+msgstr ""
+
+msgctxt "editor.error.other"
+msgid "%s: an error has occurred (%d)."
+msgstr ""
+
+#. Why the map editor did not start; the main menu shows it. %s is a file name, or the words below
+msgctxt "editor.fail.file"
+msgid "The map editor could not start: it could not read %s from the game's folder."
+msgstr ""
+
+msgctxt "editor.fail.terrain_art"
+msgid "the terrain art"
+msgstr ""
+
+msgctxt "editor.fail.memory"
+msgid "The map editor could not start: out of memory."
+msgstr ""
+
+#. then why (the messages above)
+msgctxt "editor.fail.open"
+msgid "The map editor could not open the map. %s"
+msgstr ""
+
+msgctxt "editor.fail.error"
+msgid "The map editor stopped on an error."
+msgstr ""
+
+#. Why the Place menu's layer refuses a square, in the panel (narrow: about 26 letters)
+msgctxt "editor.refuse.resource"
+msgid "No resource here"
+msgstr ""
+
+msgctxt "editor.refuse.rumour_edge"
+msgid "No rumour on the map's edge"
+msgstr ""
+
+msgctxt "editor.refuse.rumour_arctic"
+msgid "No rumour on arctic"
+msgstr ""
+
+msgctxt "editor.refuse.rumour_sea"
+msgid "No rumour at sea"
+msgstr ""
+
+msgctxt "editor.refuse.village_arctic"
+msgid "No village on arctic"
+msgstr ""
+
+msgctxt "editor.refuse.village_sea"
+msgid "No village at sea"
+msgstr ""
+
+msgctxt "editor.refuse.village_hills"
+msgid "No village on hills"
+msgstr ""
+
+msgctxt "editor.refuse.village_there"
+msgid "No village there"
+msgstr ""
+
+msgctxt "editor.refuse.village_edge"
+msgid "No village on the map's edge"
+msgstr ""
+
+msgctxt "editor.refuse.villages"
+msgid "The game makes %d villages"
+msgstr ""
+
+msgctxt "editor.refuse.start_sea"
+msgid "A start is at sea"
+msgstr ""
+
+msgctxt "editor.refuse.start_edge"
+msgid "No start on the map's edge"
+msgstr ""
+
+#. Said once, at the first edit of the villages of a map that has an .MPP file
+msgctxt "editor.villages.exact"
+msgid "The villages of this map's .MPP are placed exactly from now on: the game no longer moves them up to two squares."
+msgstr ""
+
+#. The panel of the Resources or Rumours layer (narrow: about 22 letters a line)
+msgctxt "editor.panel.none_placed"
+msgid "None placed:"
+msgstr ""
+
+#. after "None placed:"
+msgctxt "editor.panel.each_game"
+msgid "each game its own"
+msgstr ""
+
+msgctxt "editor.panel.placed"
+msgid "Placed: %d"
+msgstr ""
+
+msgctxt "editor.panel.seed"
+msgid "Seed: %d"
+msgstr ""
+
+#. what the square under the cursor holds
+msgctxt "editor.panel.here_resource"
+msgid "Here: a resource"
+msgstr ""
+
+msgctxt "editor.panel.here_rumour"
+msgid "Here: a rumour"
+msgstr ""
+
+msgctxt "editor.panel.here_none"
+msgid "Here: none"
+msgstr ""
+
+msgctxt "editor.panel.here_none_can"
+msgid "Here: none can be"
+msgstr ""
+
+#. what the mouse does
+msgctxt "editor.panel.place_resource"
+msgid "Shift-Left:  Resource"
+msgstr ""
+
+msgctxt "editor.panel.place_rumour"
+msgid "Shift-Left:  Rumour"
+msgstr ""
+
+msgctxt "editor.panel.take_none"
+msgid "Shift-Right: None"
+msgstr ""
+
+#. The panel of the Villages layer
+msgctxt "editor.panel.tribe"
+msgid "Tribe:"
+msgstr ""
+
+msgctxt "editor.panel.place_village"
+msgid "Shift-Left: place,"
+msgstr ""
+
+#. after "Shift-Left: place,", on the next line
+msgctxt "editor.panel.or_capital"
+msgid "or make capital"
+msgstr ""
+
+msgctxt "editor.panel.remove"
+msgid "Shift-Right: remove"
+msgstr ""
+
+#. The panel of the Start Squares layer
+msgctxt "editor.panel.nation"
+msgid "Nation:"
+msgstr ""
+
+#. after a nation with no start square of its own: the game computes it
+msgctxt "editor.panel.auto"
+msgid "auto"
+msgstr ""
+
+msgctxt "editor.panel.place_start"
+msgid "Shift-Left: its start"
+msgstr ""
+
+msgctxt "editor.panel.take_auto"
+msgid "Shift-Right: auto"
+msgstr ""
+
+#. the keys - and + choose the tribe or the nation
+msgctxt "editor.panel.step_tribe"
+msgid "- +: the tribe"
+msgstr ""
+
+msgctxt "editor.panel.step_nation"
+msgid "- +: the nation"
+msgstr ""
+
+#. Tab steps to the next layer
+msgctxt "editor.panel.tab_all"
+msgid "Tab: layer (all shown)"
+msgstr ""
+
+msgctxt "editor.panel.tab_next"
+msgid "Tab: the next layer"
+msgstr ""
+
+#. Place > From a Seed...
+msgctxt "editor.seed.title"
+msgid "Resources and rumours from a seed"
+msgstr ""
+
+msgctxt "editor.seed.now"
+msgid "Seed %d, as the game would place them. What is painted goes."
+msgstr ""
+
+msgctxt "editor.seed.use"
+msgid "~Use this seed"
+msgstr ""
+
+msgctxt "editor.seed.another"
+msgid "~Another seed"
+msgstr ""
+
+#. Place > Clear Layer...: the layer's name
+msgctxt "editor.clear.ask"
+msgid "Clear the %s layer?"
+msgstr ""
+
+msgctxt "editor.clear.go"
+msgid "~Clear it"
+msgstr ""
+
+#. The scenario's layers (docs/proposals/mpx-scenario.md): roads and plowing, and placed units
+msgctxt "editor.layer.roads"
+msgid "Roads"
+msgstr ""
+
+msgctxt "editor.layer.units"
+msgid "Units"
+msgstr ""
+
+#. The Roads layer's panel: what Shift-Left places
+msgctxt "editor.panel.road"
+msgid "Road"
+msgstr ""
+
+msgctxt "editor.panel.plowed"
+msgid "Plowed"
+msgstr ""
+
+#. what the square under the cursor has
+msgctxt "editor.panel.here_road"
+msgid "Here: a road"
+msgstr ""
+
+msgctxt "editor.panel.here_plowed"
+msgid "Here: plowed"
+msgstr ""
+
+msgctxt "editor.panel.here_road_plowed"
+msgid "Here: road, plowed"
+msgstr ""
+
+msgctxt "editor.panel.place_one"
+msgid "Shift-Left:  Place"
+msgstr ""
+
+msgctxt "editor.panel.take_away"
+msgid "Shift-Right: Remove"
+msgstr ""
+
+msgctxt "editor.panel.step_road"
+msgid "- +: road or plowed"
+msgstr ""
+
+#. The Units layer's panel: whether the nation's standard start (its ship, pioneers and soldiers) comes as well as its placed units; a click switches it
+msgctxt "editor.panel.start_kept"
+msgid "Start ships: as well"
+msgstr ""
+
+msgctxt "editor.panel.start_replaced"
+msgid "Start ships: none"
+msgstr ""
+
+msgctxt "editor.panel.place_unit"
+msgid "Shift-Left:  One more"
+msgstr ""
+
+msgctxt "editor.panel.take_last"
+msgid "Shift-Right: The last"
+msgstr ""
+
+#. The popup that chooses the Units layer's unit, then its expert
+msgctxt "editor.units.choose"
+msgid "The unit to place"
+msgstr ""
+
+#. Why the Roads or Units layer refuses a square (narrow: about 26 letters)
+msgctxt "editor.refuse.road_sea"
+msgid "No road at sea"
+msgstr ""
+
+msgctxt "editor.refuse.plow_sea"
+msgid "No plowing at sea"
+msgstr ""
+
+msgctxt "editor.refuse.plow_arctic"
+msgid "No plowing on arctic"
+msgstr ""
+
+msgctxt "editor.refuse.plow_forest"
+msgid "A forest is cleared, not plowed"
+msgstr ""
+
+msgctxt "editor.refuse.plow_hills"
+msgid "No plowing on hills"
+msgstr ""
+
+msgctxt "editor.refuse.unit_edge"
+msgid "No unit on the map's edge"
+msgstr ""
+
+msgctxt "editor.refuse.unit_village"
+msgid "No unit on a village"
+msgstr ""
+
+msgctxt "editor.refuse.unit_other"
+msgid "Another nation's units"
+msgstr ""
+
+msgctxt "editor.refuse.ship_land"
+msgid "A ship is at sea"
+msgstr ""
+
+msgctxt "editor.refuse.unit_sea"
+msgid "No ship with room here"
+msgstr ""
+
+msgctxt "editor.refuse.units"
+msgid "The game holds %d units"
+msgstr ""
+
+#. The checks before saving: the nation, the unit, the square
+msgctxt "editor.check.ship_land"
+msgid "%s %s at %d,%d: a ship on land"
+msgstr ""
+
+msgctxt "editor.check.unit_sea"
+msgid "%s %s at %d,%d: at sea, no ship"
+msgstr ""
+
+msgctxt "editor.check.unit_village"
+msgid "%s %s at %d,%d: on a village"
+msgstr ""
+
+#. The Place menu's scenario items (docs/proposals/mpx-scenario.md, step 9)
+msgctxt "editor.menu.start_year"
+msgid "Start Year..."
+msgstr ""
+
+msgctxt "editor.menu.nations"
+msgid "Nations..."
+msgstr ""
+
+#. Above a number's entry field: the numbers it takes
+msgctxt "editor.scenario.range"
+msgid "%ld to %ld."
+msgstr ""
+
+msgctxt "editor.scenario.year_title"
+msgid "The year the game starts in"
+msgstr ""
+
+#. an entry field's label
+msgctxt "editor.scenario.year"
+msgid "Year:"
+msgstr ""
+
+#. Place > Nations...: the nation chosen, then what it starts with where the scenario sets it
+msgctxt "editor.scenario.nations_title"
+msgid "A nation's start"
+msgstr ""
+
+#. the rows, each followed by its value
+msgctxt "editor.scenario.gold"
+msgid "~Gold"
+msgstr ""
+
+msgctxt "editor.scenario.tax"
+msgid "~Tax"
+msgstr ""
+
+msgctxt "editor.scenario.fathers"
+msgid "~Founding Fathers"
+msgstr ""
+
+#. a row's value the scenario leaves to the new game
+msgctxt "editor.scenario.as_the_game"
+msgid "the game's"
+msgstr ""
+
+msgctxt "editor.scenario.as_the_game_all"
+msgid "~All as the game gives them"
+msgstr ""
+
+msgctxt "editor.scenario.gold_title"
+msgid "Gold at the start"
+msgstr ""
+
+msgctxt "editor.scenario.gold_label"
+msgid "Gold:"
+msgstr ""
+
+msgctxt "editor.scenario.tax_title"
+msgid "The tax rate at the start (percent)"
+msgstr ""
+
+msgctxt "editor.scenario.tax_label"
+msgid "Tax:"
+msgstr ""
+
+#. The Founding Fathers chosen ("+" before each), one switched with each pick
+msgctxt "editor.scenario.fathers_title"
+msgid "In Congress from the start"
+msgstr ""
+
+#. The Founding Father choice (congress_choice.h): each father's one line on what he does, written
+#. from the code (docs/proposals/congress-choice.md gives each line's source); about 60
+#. characters at most: the card's line is 260 pixels of FONTTINY
+msgctxt "congress.adam_smith"
+msgid "Factories can be built: 1.5 goods per raw material"
+msgstr ""
+
+msgctxt "congress.jakob_fugger"
+msgid "Lifts all current boycotts, at no cost"
+msgstr ""
+
+msgctxt "congress.peter_minuit"
+msgid "Native land is free; working it raises no alarm"
+msgstr ""
+
+msgctxt "congress.peter_stuyvesant"
+msgid "Custom Houses can be built"
+msgstr ""
+
+msgctxt "congress.jan_de_witt"
+msgid "Trade in foreign colonies; a fuller foreign report"
+msgstr ""
+
+msgctxt "congress.ferdinand_magellan"
+msgid "Ships +1 move; voyages never take a random extra turn"
+msgstr ""
+
+msgctxt "congress.francisco_de_coronado"
+msgid "Reveals the land around all colonies; chiefs spare scouts"
+msgstr ""
+
+msgctxt "congress.hernando_de_soto"
+msgid "Scouts find no bad rumours; land units see further"
+msgstr ""
+
+msgctxt "congress.henry_hudson"
+msgid "Furs from worked land x2"
+msgstr ""
+
+msgctxt "congress.la_salle"
+msgid "Free stockade in every colony of 3 or more"
+msgstr ""
+
+msgctxt "congress.hernan_cortes"
+msgid "More treasure from villages; the Crown ships it for the tax"
+msgstr ""
+
+msgctxt "congress.george_washington"
+msgid "Soldiers and dragoons who win are always promoted"
+msgstr ""
+
+msgctxt "congress.paul_revere"
+msgid "An undefended colony with 50+ muskets defends at +1"
+msgstr ""
+
+msgctxt "congress.francis_drake"
+msgid "Privateers +50% strength"
+msgstr ""
+
+msgctxt "congress.john_paul_jones"
+msgid "A free frigate, sailing over from Europe"
+msgstr ""
+
+msgctxt "congress.thomas_jefferson"
+msgid "Liberty bells +50% in every colony"
+msgstr ""
+
+msgctxt "congress.pocahontas"
+msgid "Native tension reset; alarm then grows half as fast"
+msgstr ""
+
+msgctxt "congress.thomas_paine"
+msgid "Liberty bells + the tax rate % in every colony"
+msgstr ""
+
+msgctxt "congress.simon_bolivar"
+msgid "Sons of Liberty +20% in every colony"
+msgstr ""
+
+msgctxt "congress.benjamin_franklin"
+msgid "The King's wars stay in Europe; rivals are never hostile"
+msgstr ""
+
+msgctxt "congress.william_brewster"
+msgid "No criminals or servants on the docks; you pick recruits"
+msgstr ""
+
+msgctxt "congress.william_penn"
+msgid "Preachers make +50% crosses"
+msgstr ""
+
+msgctxt "congress.jean_de_brebeuf"
+msgid "All your missions become expert missions"
+msgstr ""
+
+msgctxt "congress.juan_de_sepulveda"
+msgid "Attacking a village with your mission gives more converts"
+msgstr ""
+
+msgctxt "congress.bartolome_de_las_casas"
+msgid "All current converts become free colonists"
+msgstr ""
+
+#. the Fugger card: the boycotts he lifts now, and the goods' names
+msgctxt "congress.now.boycotts"
+msgid "Lifts %1$d boycott: %2$s"
+msgid_plural "Lifts %1$d boycotts: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the Fugger card, when the goods' names do not fit
+msgctxt "congress.now.boycotts_count"
+msgid "Lifts %d boycott"
+msgid_plural "Lifts %d boycotts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the La Salle card: the colonies that get a stockade at once (a stockade cannot be
+#. removed, and its colony cannot be abandoned)
+msgctxt "congress.now.stockades"
+msgid "%d colony gets a stockade now; it cannot be abandoned after"
+msgid_plural "%d colonies get a stockade now; they cannot be abandoned after"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the Revere card: the colonies holding 50 muskets or more
+msgctxt "congress.now.muskets"
+msgid "%d of your colonies holds 50+ muskets"
+msgid_plural "%d of your colonies hold 50+ muskets"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the Pocahontas card: the tribes met that are not content (the Indian Advisor's faces)
+msgctxt "congress.now.tribes"
+msgid "Calms %d alarmed tribe"
+msgid_plural "Calms %d alarmed tribes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the Las Casas card: the converts, as units and at work in colonies
+msgctxt "congress.now.converts"
+msgid "%d convert becomes a free colonist"
+msgid_plural "%d converts become free colonists"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the de Brebeuf card: your missions that are not expert missions yet
+msgctxt "congress.now.missions"
+msgid "%d mission becomes an expert mission"
+msgid_plural "%d missions become expert missions"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the Brewster card: the criminals and servants among the three recruits on the docks
+msgctxt "congress.now.recruits"
+msgid "%d of the 3 recruits on the docks is replaced"
+msgid_plural "%d of the 3 recruits on the docks are replaced"
+msgstr[0] ""
+msgstr[1] ""
+
+#. the La Salle card when one colony gets a stockade: its name
+msgctxt "congress.now.stockade_one"
+msgid "%s gets a stockade now; it cannot be abandoned after"
+msgstr ""
+
+#. the Revere card when one colony holds 50 muskets or more: its name
+msgctxt "congress.now.muskets_one"
+msgid "%s holds 50+ muskets"
+msgstr ""
+
+#. the Paine card: the bells he adds at today's tax rate
+msgctxt "congress.now.tax"
+msgid "Bells +%d%% at today's tax"
+msgstr ""

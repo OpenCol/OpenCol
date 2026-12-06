@@ -1,0 +1,839 @@
+# tests/unit/auto.py --find: each candidate function and its verdict. The plain run
+# checks the ones that ran (agrees / DIFFERS); "not testable" ones are skipped.
+AddCMessageToMessage	agrees (25 calls)
+AddMyBucksToMessage	agrees (20 calls)
+AddNumberToMessage	agrees (25 calls)
+AddToMessage	agrees (25 calls)
+BackspaceMessage	agrees (5 calls)
+CancelMessage	not testable: CancelMessage issued int 16h
+Century	agrees (5 calls)
+ColonistIcon	agrees (20 calls)
+ComputeViewParameters	agrees (5 calls)
+DrawColonies	not testable: the emulator stopped (Invalid memory fetch (UC_ERR_FETCH_UNMAPPED))
+DrawColoniesRegion	not testable: the emulator stopped (Invalid memory fetch (UC_ERR_FETCH_UNMAPPED))
+DrawMap	not testable: DrawMap did not return within 2000000 instructions
+DrawVillages	not testable: the emulator stopped (Invalid memory fetch (UC_ERR_FETCH_UNMAPPED))
+DrawVillagesRegion	agrees (270 calls)
+FinalScore	not testable: FinalScore issued int 21h
+GameBrains_EndUnitTurn	not testable: GameBrains_EndUnitTurn did not return within 2000000 instructions
+GameBrains_SetViewMode	not testable: GameBrains_SetViewMode did not return within 2000000 instructions
+GenerateActiveUnit	not testable: GenerateActiveUnit did not return within 2000000 instructions
+GenerateUnit	not testable: GenerateUnit did not return within 2000000 instructions
+GenerateUnitStack	not testable: GenerateUnitStack did not return within 2000000 instructions
+GenerateUnits	not testable: GenerateUnits did not return within 2000000 instructions
+GenerateUnitsRegion	agrees (270 calls)
+InfoCargo	not testable: InfoCargo did not return within 2000000 instructions
+KingHowdy	not testable: KingHowdy issued int 21h
+MainWin_CheckMenuItems	not testable: the port crashed (a null pointer this state has, the game never)
+ShowMap	agrees (5 calls)
+ShowMapRegion	agrees (270 calls)
+UpdateTerrain	agrees (5 calls)
+UpdateTerrainRegion	agrees (270 calls)
+add_liberty	not testable: add_liberty issued int 21h
+add_multi_icon	agrees (250 calls)
+add_pickup	agrees (250 calls)
+additional_spotting	agrees (250 calls)
+ai_sell	agrees (25 calls)
+allied_invasion	not testable: allied_invasion did not return within 2000000 instructions
+allocate_map_memory	not testable: allocate_map_memory issued int 21h
+alt_letter	agrees (25 calls)
+anti_revolution	agrees (5 calls)
+any_ship_in_stack	agrees (50 calls)
+any_spec	agrees (20 calls)
+arm_indians	agrees (200 calls)
+arrivals_to_mapboard	agrees (5 calls)
+ask_for_cargo	agrees (125 calls)
+ask_port	not testable: ask_port issued int 21h
+at_plan	agrees (240 calls)
+attempt_cargo_from_europe	not testable: attempt_cargo_from_europe issued int 16h
+attempt_cargo_to_colony	not testable: attempt_cargo_to_colony issued int 16h
+attempt_cargo_to_europe	not testable: attempt_cargo_to_europe issued int 16h
+attempt_cargo_to_ship	not testable: attempt_cargo_to_ship issued int 16h
+attempt_europe_ship2ship	not testable: attempt_europe_ship2ship issued int 16h
+attempt_to_set_sail	not testable: attempt_to_set_sail issued int 21h
+avail_of_father	agrees (100 calls)
+base_building	agrees (20 calls)
+base_defenders	agrees (25 calls)
+bearing_adjacent	agrees (100 calls)
+begin_game	not testable: begin_game issued int 21h
+begin_game_nop	agrees (5 calls)
+best_building	agrees (25 calls)
+best_defender	agrees (250 calls)
+best_freedom	agrees (20 calls)
+bios_ticks	agrees (5 calls)
+blank_screen	agrees (5 calls)
+blob	not testable: blob issued int 16h
+blob2	not testable: blob2 issued int 16h
+blockade_speed	agrees (50 calls)
+bloop	not testable: bloop issued int 16h
+blow_fake_unit	agrees (5 calls)
+bottom_box	agrees (25 calls)
+bottom_box_column	agrees (125 calls)
+bottom_unit	agrees (50 calls)
+boycott	agrees (25 calls)
+build_another_colony	agrees (25 calls)
+build_check	not testable: build_check issued int 16h
+build_map	not testable: build_map did not return within 2000000 instructions
+build_me_a	agrees (25 calls)
+building_level	agrees (25 calls)
+building_of_job	agrees (20 calls)
+building_site	agrees (20 calls)
+building_site_if_top	agrees (20 calls)
+buy_mercs	agrees (5 calls)
+buy_this	agrees (240 calls)
+call_guarded	not testable: the port crashed (a null pointer this state has, the game never)
+can_see	agrees (160 calls)
+capture_cargo	not testable: capture_cargo issued int 21h
+cargo_check	agrees (250 calls)
+cargo_diff_adjust	not testable: cargo_diff_adjust did not return within 2000000 instructions
+cargo_free	agrees (25 calls)
+cargo_from_europe	agrees (250 calls)
+cargo_to_europe	agrees (250 calls)
+cargo_to_ship	agrees (250 calls)
+check_gold	agrees (20 calls)
+check_mask_reset	agrees (5 calls)
+check_music	not testable: check_music issued int 21h
+check_tut	not testable: check_tut did not return within 2000000 instructions
+choose_freedom	agrees (20 calls)
+clear_pickup	agrees (5 calls)
+clear_plan	agrees (20 calls)
+clear_screen	agrees (5 calls)
+clear_selected_orders	agrees (5 calls)
+clear_strategy_row	agrees (20 calls)
+close_move	agrees (300 calls)
+coast_scan	not testable: coast_scan did not return within 2000000 instructions
+collect_indian_stats	agrees (15 calls)
+collect_stats	agrees (20 calls)
+collect_stats_1	agrees (20 calls)
+colony_add_unit	agrees (400 calls)
+colony_add_unit_2	agrees (400 calls)
+colony_building_level	agrees (200 calls)
+colony_cargo_units	agrees (5 calls)
+colony_change_selected	not testable: colony_change_selected did not return within 2000000 instructions
+colony_click_ship	not testable: colony_click_ship issued int 21h
+colony_click_units	not testable: colony_click_units issued int 21h
+colony_cursor_update	not testable: colony_cursor_update did not return within 2000000 instructions
+colony_depletion	agrees (5 calls)
+colony_draw_button	not testable: colony_draw_button did not return within 2000000 instructions
+colony_draw_buttons	agrees (5 calls)
+colony_draw_exit_button	agrees (5 calls)
+colony_draw_title	agrees (25 calls)
+colony_exit_click	agrees (5 calls)
+colony_field_status	agrees (125 calls)
+colony_field_table	agrees (5 calls)
+colony_fortress	agrees (5 calls)
+colony_hammer_buy	not testable: colony_hammer_buy issued int 21h
+colony_hammer_change	not testable: colony_hammer_change issued int 21h
+colony_has_building	agrees (200 calls)
+colony_indian_table	agrees (5 calls)
+colony_key	agrees (25 calls)
+colony_liberty_report	not testable: colony_liberty_report issued int 21h
+colony_load_backdrop	not testable: colony_load_backdrop issued int 21h
+colony_map_click	not testable: colony_map_click did not return within 2000000 instructions
+colony_map_status	agrees (5 calls)
+colony_max_size	agrees (5 calls)
+colony_military_report	not testable: colony_military_report issued int 21h
+colony_military_top	not testable: colony_military_top issued int 21h
+colony_mouse	not testable: colony_mouse did not return within 2000000 instructions
+colony_mouse_area	agrees (5 calls)
+colony_mouse_buildings	not testable: colony_mouse_buildings did not return within 2000000 instructions
+colony_mouse_buttons	agrees (5 calls)
+colony_mouse_buy_change	agrees (5 calls)
+colony_mouse_cargo	agrees (5 calls)
+colony_mouse_colonists	not testable: colony_mouse_colonists did not return within 2000000 instructions
+colony_mouse_map	not testable: colony_mouse_map did not return within 2000000 instructions
+colony_mouse_market	not testable: colony_mouse_market did not return within 2000000 instructions
+colony_mouse_misc	agrees (5 calls)
+colony_mouse_poll	not testable: colony_mouse_poll did not return within 2000000 instructions
+colony_mouse_ships	agrees (5 calls)
+colony_mouse_ships_area	agrees (5 calls)
+colony_mouse_units	agrees (5 calls)
+colony_owns_tile	agrees (180 calls)
+colony_panels_reset	not testable: colony_panels_reset did not return within 2000000 instructions
+colony_plan	not testable: colony_plan did not return within 2000000 instructions
+colony_rebel	agrees (5 calls)
+colony_refresh_panels	not testable: colony_refresh_panels did not return within 2000000 instructions
+colony_region	agrees (40 calls)
+colony_reload_screen	not testable: colony_reload_screen issued int 21h
+colony_rename	agrees (5 calls)
+colony_report_top	not testable: colony_report_top issued int 21h
+colony_restore	agrees (270 calls)
+colony_select_profession	not testable: colony_select_profession did not return within 2000000 instructions
+colony_show	not testable: colony_show issued int 16h
+colony_unload_slot	agrees (250 calls)
+compute_colony_base_parameters	agrees (5 calls)
+compute_colony_dynamic	agrees (5 calls)
+compute_colony_parameters	agrees (5 calls)
+compute_colony_screen	agrees (5 calls)
+compute_colony_yield	agrees (5 calls)
+compute_europe_parameters	agrees (5 calls)
+compute_moves	not testable: compute_moves issued int 16h
+conquest	not testable: conquest issued int 21h
+continent_at	agrees (180 calls)
+continent_get	agrees (180 calls)
+continent_set	agrees (240 calls)
+coronado_colony	agrees (160 calls)
+count_eligible_builds	agrees (5 calls)
+count_experts	agrees (5 calls)
+count_fathers_owned	agrees (100 calls)
+count_feature_around	agrees (300 calls)
+count_units_of_type	agrees (250 calls)
+create_colony	agrees (240 calls)
+create_main_menu	not testable: create_main_menu issued int 21h
+create_unit	agrees (240 calls)
+create_village	not testable: create_village issued int 21h
+cursor_arrow	agrees (5 calls)
+cursor_reset	not testable: cursor_reset did not return within 2000000 instructions
+cursor_toggle	not testable: cursor_toggle did not return within 2000000 instructions
+custom_draw_cell	agrees (200 calls)
+custom_draw_screen	agrees (5 calls)
+custom_house	not testable: custom_house issued int 21h
+custom_sell	agrees (25 calls)
+custom_set	agrees (125 calls)
+customize	not testable: customize issued int 21h
+cycle_install	not testable: it stores a code address, which is the flat link's
+cycle_start	agrees (25 calls)
+cycle_tick	agrees (5 calls)
+dac_calibrate	agrees (5 calls)
+declaration_of_independence	not testable: declaration_of_independence issued int 21h
+delete_colonist	agrees (25 calls)
+delete_colony	not testable: it differs on purpose: a colony's ships put to sea (ships_put_to_sea), the original leaving them on the land
+delete_unit	agrees (50 calls)
+delete_village	agrees (25 calls)
+demo_slide	not testable: demo_slide issued int 21h
+demo_stop	not testable: demo_stop issued int 21h
+demo_turn_check	not testable: demo_turn_check issued int 21h
+dest_get	not testable: dest_get issued int 21h
+difficulty_draw_cell	agrees (25 calls)
+difficulty_draw_screen	agrees (5 calls)
+do_rivers	not testable: do_rivers issued int 16h
+dos_mem_avail	not testable: dos_mem_avail issued int 21h
+drag_colonist	not testable: drag_colonist did not return within 2000000 instructions
+drag_end	agrees (5 calls)
+drag_goods	not testable: drag_goods did not return within 2000000 instructions
+draw_a_building	not testable: draw_a_building did not return within 2000000 instructions
+draw_a_tree	agrees (300 calls)
+draw_buildings	not testable: draw_buildings did not return within 2000000 instructions
+draw_colonists	not testable: draw_colonists did not return within 2000000 instructions
+draw_colony_map	not testable: draw_colony_map did not return within 2000000 instructions
+draw_colony_ships	not testable: draw_colony_ships did not return within 2000000 instructions
+draw_colony_units	not testable: draw_colony_units did not return within 2000000 instructions
+draw_congress	not testable: draw_congress issued int 21h
+draw_europe_screen	not testable: draw_europe_screen did not return within 2000000 instructions
+draw_fort	not testable: draw_fort did not return within 2000000 instructions
+draw_individual	not testable: draw_individual did not return within 2000000 instructions
+draw_make_list	not testable: draw_make_list did not return within 2000000 instructions
+draw_map_icon	not testable: draw_map_icon did not return within 2000000 instructions
+draw_map_icon2	not testable: draw_map_icon2 did not return within 2000000 instructions
+draw_map_tile	not testable: draw_map_tile did not return within 2000000 instructions
+draw_map_tile2	not testable: draw_map_tile2 did not return within 2000000 instructions
+draw_market	not testable: draw_market did not return within 2000000 instructions
+draw_miscellaneous	not testable: draw_miscellaneous did not return within 2000000 instructions
+draw_mode_buttons	not testable: draw_mode_buttons did not return within 2000000 instructions
+draw_mode_panel	not testable: draw_mode_panel did not return within 2000000 instructions
+draw_multi_icon_row	not testable: draw_multi_icon_row did not return within 2000000 instructions
+draw_production	not testable: draw_production issued int 00h
+draw_seams	not testable: draw_seams did not return within 2000000 instructions
+draw_square	not testable: draw_square did not return within 2000000 instructions
+econ_report2	not testable: econ_report2 issued int 21h
+econ_report3	not testable: econ_report3 issued int 21h
+elevate	not testable: elevate issued int 16h
+eligible_to_build	agrees (25 calls)
+end_of_game_check	agrees (5 calls)
+end_unit_turn	agrees (50 calls)
+enemy_is_active	agrees (50 calls)
+enter_game_screen	agrees (5 calls)
+enter_plain_screen	agrees (5 calls)
+europe_adjust_prices	agrees (125 calls)
+europe_ask_price	agrees (25 calls)
+europe_bid_price	agrees (25 calls)
+europe_big_newline	agrees (5 calls)
+europe_blink	not testable: europe_blink did not return within 2000000 instructions
+europe_change_mode	not testable: europe_change_mode did not return within 2000000 instructions
+europe_clear_big	agrees (5 calls)
+europe_click_ship	not testable: europe_click_ship issued int 21h
+europe_click_unit	not testable: europe_click_unit issued int 21h
+europe_drag_port_ship	not testable: europe_drag_port_ship issued int 16h
+europe_drag_transit_ship	not testable: europe_drag_transit_ship issued int 16h
+europe_draw_button	not testable: europe_draw_button did not return within 2000000 instructions
+europe_draw_buttons	not testable: europe_draw_buttons did not return within 2000000 instructions
+europe_draw_inbound	agrees (25 calls)
+europe_draw_market	not testable: europe_draw_market did not return within 2000000 instructions
+europe_draw_outbound	agrees (25 calls)
+europe_draw_ships	not testable: europe_draw_ships did not return within 2000000 instructions
+europe_draw_title	not testable: europe_draw_title did not return within 2000000 instructions
+europe_draw_transit	agrees (25 calls)
+europe_draw_units	not testable: europe_draw_units did not return within 2000000 instructions
+europe_drop	agrees (5 calls)
+europe_init	agrees (5 calls)
+europe_key	agrees (25 calls)
+europe_label_cargo	not testable: europe_label_cargo issued int 21h
+europe_load_backdrop	not testable: europe_load_backdrop issued int 21h
+europe_market_message	not testable: europe_market_message issued int 16h
+europe_message	agrees (25 calls)
+europe_mouse	agrees (5 calls)
+europe_mouse_area	agrees (5 calls)
+europe_mouse_buttons	agrees (5 calls)
+europe_mouse_cargo	agrees (5 calls)
+europe_mouse_dock	agrees (5 calls)
+europe_mouse_exit	agrees (5 calls)
+europe_mouse_market	not testable: europe_mouse_market did not return within 2000000 instructions
+europe_mouse_ships	agrees (5 calls)
+europe_mouse_transit	agrees (25 calls)
+europe_mouse_units	agrees (5 calls)
+europe_new_taxes	agrees (5 calls)
+europe_new_turn	not testable: europe_new_turn issued int 21h
+europe_new_wars	agrees (5 calls)
+europe_pick_goods	not testable: europe_pick_goods did not return within 2000000 instructions
+europe_poll_mouse	not testable: europe_poll_mouse did not return within 2000000 instructions
+europe_purchase	not testable: europe_purchase issued int 21h
+europe_recruit	not testable: europe_recruit issued int 21h
+europe_recruit_any	not testable: europe_recruit_any issued int 21h
+europe_reload_screen	not testable: europe_reload_screen issued int 21h
+europe_restore	agrees (270 calls)
+europe_select_unit	not testable: europe_select_unit issued int 16h
+europe_show	not testable: europe_show issued int 16h
+europe_show_big	agrees (5 calls)
+europe_unit_message	not testable: europe_unit_message issued int 16h
+execute_move_unit	not testable: execute_move_unit did not return within 2000000 instructions
+explore_area	agrees (250 calls)
+explore_map_square	not testable: explore_map_square did not return within 2000000 instructions
+explore_square	agrees (50 calls)
+extended_labor_report	not testable: extended_labor_report issued int 21h
+factory_cash_flow	agrees (100 calls)
+far_mem_free	not testable: far_mem_free issued int 21h
+far_move	agrees (250 calls)
+fast_ticks	agrees (5 calls)
+feature_get	agrees (180 calls)
+feature_set	agrees (250 calls)
+ff_codec	not testable: the port failed
+ff_copy	agrees (5 calls)
+ff_setup	not testable: it stores code addresses (the decompressor's callbacks), which are the flat link's
+field_index	agrees (180 calls)
+fill_docks	agrees (25 calls)
+find_4	not testable: find_4 issued int 21h
+find_cargo	agrees (250 calls)
+find_city	not testable: find_city issued int 21h
+find_close_colony	agrees (240 calls)
+find_close_village	agrees (240 calls)
+find_colony	agrees (180 calls)
+find_my_close_unit	agrees (240 calls)
+find_orphan_cargo_units	agrees (50 calls)
+find_village	agrees (180 calls)
+flush_keys	not testable: flush_keys issued int 16h
+force_map	not testable: force_map did not return within 2000000 instructions
+force_mood	not testable: force_mood issued int 21h
+force_music	not testable: force_music issued int 21h
+foreign_cargo	not testable: foreign_cargo issued int 21h
+foreign_city	not testable: foreign_city issued int 21h
+foreign_colony	not testable: foreign_colony did not return within 2000000 instructions
+foreign_country	agrees (20 calls)
+foreign_scout	not testable: foreign_scout issued int 21h
+foreign_turn	not testable: foreign_turn issued int 21h
+foreign_unit	not testable: foreign_unit did not return within 2000000 instructions
+frame_terrain	agrees (15 calls)
+free_boycott	not testable: free_boycott issued int 21h
+free_galleon	agrees (25 calls)
+free_galleon2	not testable: free_galleon2 issued int 21h
+freedom_level	agrees (20 calls)
+game_colony_options	not testable: game_colony_options issued int 21h
+game_loop	not testable: game_loop issued int 21h
+game_main	not testable: game_main issued int 21h
+game_menu_debug	not testable: game_menu_debug issued int 21h
+game_menu_music	not testable: game_menu_music issued int 21h
+game_menu_options	not testable: game_menu_options issued int 21h
+game_menu_sound	not testable: game_menu_sound issued int 21h
+generate_colony_base_map	not testable: generate_colony_base_map did not return within 2000000 instructions
+get_adjective	agrees (20 calls)
+get_cargo	agrees (250 calls)
+get_cargo_amount	agrees (250 calls)
+get_colony_defense	agrees (5 calls)
+get_combat	agrees (250 calls)
+get_defense	agrees (250 calls)
+get_field	agrees (180 calls)
+get_game_options	not testable: get_game_options issued int 21h
+get_icon	agrees (25 calls)
+get_indian	agrees (180 calls)
+get_job	agrees (25 calls)
+get_key	not testable: get_key issued int 21h
+get_name	agrees (20 calls)
+get_next_active_unit	agrees (50 calls)
+get_num_orders	agrees (25 calls)
+get_order	not testable: the port crashed (a null pointer this state has, the game never)
+get_progress	agrees (25 calls)
+get_specialty	agrees (50 calls)
+get_spotting	agrees (240 calls)
+get_strength	agrees (5 calls)
+get_ticks	agrees (5 calls)
+get_treaty	agrees (125 calls)
+get_true_adjective	agrees (25 calls)
+get_true_name	agrees (25 calls)
+get_unit_dest	agrees (50 calls)
+get_unit_region	agrees (50 calls)
+get_unit_route	agrees (50 calls)
+get_voyage_delay	agrees (250 calls)
+get_warehouse	agrees (5 calls)
+give_me_liberty	not testable: give_me_liberty did not return within 2000000 instructions
+guy_number_of_unit	agrees (25 calls)
+guys_at_building	agrees (20 calls)
+has_building	agrees (25 calls)
+has_father	agrees (100 calls)
+human_input	not testable: human_input issued int 33h
+human_turn	not testable: human_turn did not return within 2000000 instructions
+icon_centre_colour	not testable: icon_centre_colour did not return within 2000000 instructions
+in_port	agrees (400 calls)
+in_view	agrees (240 calls)
+indian_make_peace	not testable: indian_make_peace issued int 21h
+indian_move	agrees (50 calls)
+indian_supply_and_demand	agrees (5 calls)
+indian_turn	not testable: indian_turn issued int 21h
+indian_turns	not testable: indian_turns issued int 21h
+indian_unit	not testable: indian_unit did not return within 2000000 instructions
+indian_village	agrees (25 calls)
+init_data	agrees (5 calls)
+init_terrain_colours	not testable: it draws from the icon sheets, DOS blocks a state does not hold
+input_reset	not testable: input_reset issued int 33h
+intern	agrees (20 calls)
+intervention	not testable: intervention issued int 21h
+io_call_hook	agrees (5 calls)
+is_anything	agrees (180 calls)
+is_armed	agrees (50 calls)
+is_city	agrees (180 calls)
+is_colonist	agrees (50 calls)
+is_colony	agrees (180 calls)
+is_enemy	agrees (100 calls)
+is_horse	agrees (50 calls)
+is_hostile	agrees (300 calls)
+is_land_seam	not testable: is_land_seam did not return within 2000000 instructions
+is_unit	agrees (180 calls)
+is_village	agrees (180 calls)
+island	not testable: island issued int 16h
+issue_stack_orders	agrees (250 calls)
+job_available	agrees (20 calls)
+job_change_legal	agrees (100 calls)
+job_count	agrees (20 calls)
+job_desc	agrees (20 calls)
+job_index	agrees (20 calls)
+job_is_useful	agrees (20 calls)
+job_name	agrees (20 calls)
+job_of_building	agrees (20 calls)
+job_of_unit	agrees (50 calls)
+job_transfer_type	agrees (100 calls)
+key_flush	not testable: key_flush issued int 16h
+key_get	not testable: key_get issued int 16h
+key_ready	not testable: key_ready issued int 16h
+kill_dest	agrees (25 calls)
+kill_offboard	not testable: kill_offboard issued int 21h
+kill_plan	agrees (160 calls)
+kill_stack	agrees (50 calls)
+kill_tribe	not testable: kill_tribe issued int 21h
+king_adjust_tax	not testable: king_adjust_tax issued int 21h
+king_grant_funds	not testable: king_grant_funds issued int 21h
+king_invasion	not testable: king_invasion did not return within 2000000 instructions
+king_meeting	not testable: king_meeting issued int 21h
+king_welcome	not testable: king_welcome issued int 21h
+label_building	agrees (240 calls)
+label_cargo	not testable: label_cargo issued int 21h
+label_map	agrees (25 calls)
+land_ho	not testable: land_ho issued int 21h
+land_region_at	agrees (180 calls)
+liberty_declared	not testable: liberty_declared issued int 21h
+load_color_cycle	not testable: load_color_cycle issued int 21h
+load_config	not testable: load_config issued int 21h
+load_data	not testable: load_data issued int 21h
+load_game_dialog	not testable: load_game_dialog issued int 21h
+load_map_file	not testable: load_map_file issued int 21h
+load_terrain	not testable: the port crashed (a null pointer this state has, the game never)
+load_terrain_tiles	not testable: load_terrain_tiles issued int 21h
+lost_city_at	agrees (180 calls)
+lost_city_exploration	not testable: lost_city_exploration issued int 21h
+main_screen_redraw	not testable: main_screen_redraw did not return within 2000000 instructions
+make_building_table	agrees (5 calls)
+make_fake_type	agrees (125 calls)
+make_fake_unit_2	agrees (250 calls)
+map_alloc	agrees (45 calls)
+map_analysis	not testable: map_analysis issued int 16h
+map_check	agrees (5 calls)
+map_dist	agrees (250 calls)
+map_dist_max	agrees (250 calls)
+map_draw_view	not testable: map_draw_view did not return within 2000000 instructions
+map_find_continents	not testable: the emulator stopped (Invalid memory fetch (UC_ERR_FETCH_UNMAPPED))
+map_frames	not testable: map_frames did not return within 2000000 instructions
+map_get	agrees (180 calls)
+map_goods_flag_message	not testable: map_goods_flag_message issued int 16h
+map_init	not testable: map_init issued int 21h
+map_key	not testable: the port crashed (a null pointer this state has, the game never)
+map_mouse	not testable: the port crashed (a null pointer this state has, the game never)
+map_number	agrees (250 calls)
+map_return_one	agrees (5 calls)
+map_startup	not testable: map_startup issued int 21h
+market_frame	agrees (125 calls)
+market_price_fall	agrees (25 calls)
+market_price_rise	agrees (25 calls)
+master_unit_in_stack	agrees (50 calls)
+meek	not testable: meek issued int 21h
+mem_low_refresh	not testable: mem_low_refresh issued int 21h
+mem_low_save	agrees (5 calls)
+mem_nop	agrees (5 calls)
+memory_check	not testable: memory_check issued int 21h
+menace	agrees (250 calls)
+menaced	agrees (240 calls)
+menu_bar_redraw	not testable: the port crashed (a null pointer this state has, the game never)
+menu_command	not testable: menu_command issued int 21h
+menu_load_colors	not testable: menu_load_colors issued int 21h
+message_shown	not testable: message_shown issued int 16h
+message_wait	not testable: message_wait issued int 16h
+mini_draw	agrees (25 calls)
+mini_mouse	agrees (5 calls)
+mini_recenter	agrees (5 calls)
+mini_recenter_far	agrees (5 calls)
+mini_redraw	agrees (125 calls)
+mini_zero	agrees (5 calls)
+minimap_cell	agrees (300 calls)
+minimap_pixel	agrees (300 calls)
+minimax	agrees (315 calls)
+mouse_area	agrees (5 calls)
+mouse_dispatch	agrees (5 calls)
+mouse_in_box	agrees (240 calls)
+mouse_in_rect	agrees (270 calls)
+mouse_screen_init	agrees (5 calls)
+move_a_unit	not testable: move_a_unit did not return within 2000000 instructions
+move_cursor	not testable: move_cursor did not return within 2000000 instructions
+move_is_legal	agrees (260 calls)
+move_rate	agrees (50 calls)
+move_to	agrees (50 calls)
+move_to_bottom	agrees (50 calls)
+move_to_top	agrees (50 calls)
+move_unit	not testable: move_unit did not return within 2000000 instructions
+music_by_number	agrees (30 calls)
+nation_draw_cell	agrees (25 calls)
+nation_draw_screen	agrees (5 calls)
+nation_flag_is_clear	agrees (100 calls)
+nb8_mask_p1	not testable: nb8_mask_p1 did not return within 2000000 instructions
+nb_land_seam	not testable: nb_land_seam did not return within 2000000 instructions
+nb_mask_p0	not testable: nb_mask_p0 did not return within 2000000 instructions
+nb_mask_p1	not testable: nb_mask_p1 did not return within 2000000 instructions
+nb_match_p0	not testable: nb_match_p0 did not return within 2000000 instructions
+near_enough	agrees (315 calls)
+needs_a_building	agrees (25 calls)
+negotiate_ai	not testable: negotiate_ai issued int 21h
+negotiate_tribe	not testable: negotiate_tribe did not return within 2000000 instructions
+new_dest	agrees (40 calls)
+new_mood	agrees (25 calls)
+new_turn_bookkeeping	not testable: new_turn_bookkeeping did not return within 2000000 instructions
+new_turn_colony	not testable: new_turn_colony issued int 21h
+next_improve	agrees (20 calls)
+next_unit	agrees (50 calls)
+nth_cargo_vessel	agrees (25 calls)
+nth_eligible_build	agrees (25 calls)
+nth_europe_vessel	agrees (25 calls)
+nth_guy_in_job	agrees (100 calls)
+nth_in_chain	agrees (250 calls)
+nth_land_unit	agrees (25 calls)
+nth_noncarrier_in_chain	agrees (250 calls)
+nth_unit_with_job	agrees (25 calls)
+ocean	agrees (180 calls)
+ocean_tile_yield	agrees (180 calls)
+on_map	agrees (180 calls)
+on_screen	agrees (180 calls)
+order_to	not testable: the emulator stopped (Invalid instruction (UC_ERR_INSN_INVALID))
+orders_activate	agrees (180 calls)
+orders_build	not testable: orders_build issued int 21h
+orders_clear	agrees (5 calls)
+orders_disband	not testable: orders_disband issued int 21h
+orders_europe	not testable: orders_europe did not return within 2000000 instructions
+orders_fortify	not testable: orders_fortify issued int 21h
+orders_hold	agrees (5 calls)
+orders_load	not testable: orders_load issued int 16h
+orders_overboard	not testable: orders_overboard issued int 21h
+orders_port	not testable: orders_port issued int 21h
+orders_road	not testable: orders_road issued int 21h
+orders_route	not testable: orders_route issued int 21h
+orders_sentry	agrees (5 calls)
+orders_unload	not testable: orders_unload issued int 16h
+orders_wait	not testable: orders_wait did not return within 2000000 instructions
+owner_of	agrees (180 calls)
+owner_set	agrees (300 calls)
+palette_refresh	agrees (5 calls)
+passenger	agrees (50 calls)
+pedia_backdrop	not testable: pedia_backdrop issued int 21h
+pedia_building	not testable: pedia_building issued int 21h
+pedia_cargo_line	not testable: pedia_cargo_line did not return within 2000000 instructions
+pedia_cell_hit	agrees (5 calls)
+pedia_father	not testable: pedia_father issued int 21h
+pedia_goods	not testable: pedia_goods issued int 21h
+pedia_list_add	agrees (315 calls)
+pedia_list_alloc	not testable: pedia_list_alloc issued int 21h
+pedia_list_draw	agrees (125 calls)
+pedia_list_fill	agrees (25 calls)
+pedia_list_free	agrees (5 calls)
+pedia_list_sort	agrees (5 calls)
+pedia_list_swap	agrees (100 calls)
+pedia_menu	not testable: pedia_menu issued int 21h
+pedia_misc	not testable: pedia_misc issued int 21h
+pedia_show	not testable: pedia_show issued int 21h
+pedia_terrain	not testable: pedia_terrain issued int 21h
+pedia_unit	not testable: pedia_unit issued int 21h
+perform_orders_build	not testable: perform_orders_build issued int 21h
+perform_orders_clear	agrees (50 calls)
+perform_orders_fortify	agrees (50 calls)
+perform_orders_load	not testable: perform_orders_load issued int 16h
+perform_orders_move_to	not testable: perform_orders_move_to did not return within 2000000 instructions
+perform_orders_road	not testable: perform_orders_road did not return within 2000000 instructions
+perform_orders_route	agrees (250 calls)
+perform_orders_unload	not testable: perform_orders_unload issued int 16h
+pick_up_colonist	agrees (25 calls)
+pick_up_invalid_colonists	agrees (5 calls)
+pick_up_unit	agrees (50 calls)
+piece_icon_draw	not testable: piece_icon_draw did not return within 2000000 instructions
+piss_factor	agrees (25 calls)
+piss_off	agrees (250 calls)
+pissed	agrees (75 calls)
+place_in_stack	agrees (50 calls)
+plan_move	agrees (50 calls)
+plan_strategy	agrees (20 calls)
+play_closing	not testable: play_closing issued int 21h
+play_opening	not testable: play_opening issued int 21h
+poll_input	not testable: poll_input issued int 33h
+pool_init	not testable: pool_init issued int 21h
+pool_reset	agrees (5 calls)
+pool_setup	not testable: pool_setup issued int 21h
+pop_guy	not testable: pop_guy issued int 33h
+popup_colours_game	agrees (5 calls)
+popup_colours_plain	agrees (5 calls)
+popup_country	not testable: its names are in the text pool, a DOS block a state does not hold
+popup_load_colors	not testable: popup_load_colors issued int 21h
+popup_next_bare	agrees (5 calls)
+popup_say	agrees (125 calls)
+possibly_spot_stack	agrees (50 calls)
+preassign_colonist_to_field	agrees (125 calls)
+preassign_colonists_to_fields	agrees (5 calls)
+process_active_unit	not testable: process_active_unit issued int 33h
+process_off_board_ships	agrees (5 calls)
+produce_something	not testable: produce_something issued int 21h
+progress_stage	agrees (25 calls)
+purchase_available	agrees (25 calls)
+purge_square	agrees (180 calls)
+push_pickup	agrees (25 calls)
+push_plan	agrees (100 calls)
+push_strategy	agrees (100 calls)
+put_down_unit	agrees (260 calls)
+rand_range	agrees (125 calls)
+random_activate	agrees (25 calls)
+random_reseed	agrees (25 calls)
+random_seed_now	agrees (5 calls)
+random_seed_zero	agrees (5 calls)
+range_count	not testable: range_count did not return within 2000000 instructions
+range_scan	not testable: range_scan did not return within 2000000 instructions
+rebel_check	not testable: rebel_check did not return within 2000000 instructions
+rebel_level	agrees (20 calls)
+redraw_active_unit_tile	not testable: redraw_active_unit_tile did not return within 2000000 instructions
+redraw_map_in_mode	not testable: redraw_map_in_mode did not return within 2000000 instructions
+refresh_map	not testable: refresh_map did not return within 2000000 instructions
+region_build_factor	agrees (100 calls)
+relocate_stacked_units	agrees (260 calls)
+relocate_unit	agrees (260 calls)
+report_load_picture	not testable: report_load_picture issued int 21h
+report_ok_button	agrees (180 calls)
+reports_continental	not testable: reports_continental issued int 21h
+reports_econ	not testable: reports_econ issued int 21h
+reports_foreign	not testable: reports_foreign issued int 21h
+reports_indian	not testable: reports_indian issued int 21h
+reports_labor	not testable: reports_labor issued int 21h
+reports_religious	not testable: reports_religious issued int 21h
+reports_ship	not testable: reports_ship issued int 21h
+reset_building_sequence	agrees (5 calls)
+reset_colony_units	agrees (5 calls)
+reset_europe_units	agrees (5 calls)
+reset_multi_icon	agrees (5 calls)
+resource_at	agrees (180 calls)
+resource_bonus	agrees (125 calls)
+restore_map_view	agrees (5 calls)
+revolution	not testable: revolution issued int 21h
+revolution_check	not testable: revolution_check issued int 21h
+revolution_mobilize	not testable: revolution_mobilize issued int 21h
+revolution_setup	agrees (5 calls)
+route_box_parse	not testable: route_box_parse issued int 21h
+route_click	not testable: route_click issued int 21h
+route_create	not testable: route_create issued int 21h
+route_delete	not testable: route_delete issued int 21h
+route_draw	agrees (5 calls)
+route_edit	not testable: route_edit issued int 33h
+route_name	not testable: route_name issued int 21h
+route_order	not testable: route_order issued int 21h
+route_remove	agrees (25 calls)
+royal_edicts	agrees (20 calls)
+save_game_dialog	not testable: save_game_dialog issued int 21h
+save_map_file	not testable: save_map_file issued int 21h
+save_map_view	agrees (5 calls)
+save_read_blocks	not testable: save_read_blocks issued int 21h
+save_write_blocks	not testable: save_write_blocks issued int 21h
+scan_for_terrain	agrees (250 calls)
+score_report	not testable: score_report issued int 21h
+send_unit_to_europe	not testable: send_unit_to_europe did not return within 2000000 instructions
+set_building	agrees (125 calls)
+set_cargo	agrees (250 calls)
+set_cargo_amount	agrees (250 calls)
+set_center	not testable: set_center did not return within 2000000 instructions
+set_colony	agrees (40 calls)
+set_course_for_europe	agrees (50 calls)
+set_course_for_new_world	agrees (50 calls)
+set_cursor_pos	agrees (180 calls)
+set_dest	not testable: it stores a pointer into the far data segment, which the flat link has elsewhere
+set_difficulty	not testable: set_difficulty issued int 21h
+set_equip_video	agrees (25 calls)
+set_europe	agrees (25 calls)
+set_father	agrees (250 calls)
+set_field	agrees (250 calls)
+set_flag_bit	agrees (125 calls)
+set_indian	agrees (300 calls)
+set_job	agrees (100 calls)
+set_message_area	agrees (270 calls)
+set_mood	agrees (25 calls)
+set_nation	not testable: set_nation issued int 21h
+set_next_mood	agrees (25 calls)
+set_num_orders	agrees (75 calls)
+set_order	not testable: the port crashed (a null pointer this state has, the game never)
+set_owner	agrees (200 calls)
+set_plane_ports	not testable: set_plane_ports did not return within 2000000 instructions
+set_progress	agrees (125 calls)
+set_ranks	agrees (5 calls)
+set_route	not testable: it stores a pointer into the far data segment, which the flat link has elsewhere
+set_see	agrees (160 calls)
+set_shortfall	agrees (245 calls)
+set_specialty	agrees (125 calls)
+set_treaty	agrees (315 calls)
+set_tribe	agrees (15 calls)
+set_unit_dest	agrees (250 calls)
+set_unit_route	agrees (250 calls)
+set_version_slots	agrees (5 calls)
+set_village	agrees (25 calls)
+set_zoom	not testable: set_zoom did not return within 2000000 instructions
+shade_pixel	agrees (5 calls)
+shift_key	agrees (5 calls)
+ship_report_top	not testable: ship_report_top issued int 21h
+show_fathers	not testable: show_fathers issued int 21h
+show_map_dissolve	agrees (5 calls)
+shutdown_screen	not testable: shutdown_screen issued int 21h
+simple_cash_flow	agrees (125 calls)
+site_get	agrees (180 calls)
+site_routine	not testable: site_routine did not return within 2000000 instructions
+snd_rec_index	agrees (25 calls)
+snd_rec_letter	agrees (25 calls)
+sort_colonists_by_profession	agrees (5 calls)
+sort_stack_by_class	agrees (250 calls)
+sound_play	not testable: sound_play issued int 21h
+sound_shutdown	agrees (5 calls)
+specialty_count	agrees (20 calls)
+spot_stack	agrees (200 calls)
+spot_unit	agrees (250 calls)
+square_ok	agrees (260 calls)
+stack_check	agrees (250 calls)
+stack_ship	agrees (25 calls)
+stack_to_board	not testable: stack_to_board did not return within 2000000 instructions
+stack_units	agrees (50 calls)
+start_indians	not testable: start_indians issued int 21h
+start_new_game	not testable: start_new_game issued int 21h
+startup_nop	agrees (5 calls)
+status_clear	agrees (5 calls)
+status_click	agrees (5 calls)
+status_flush	agrees (5 calls)
+status_redraw	not testable: status_redraw did not return within 2000000 instructions
+status_title	agrees (25 calls)
+stow_cargo	agrees (250 calls)
+strategy_routine	not testable: strategy_routine issued int 33h
+strings_compact	not testable: strings_compact issued int 21h
+sync_frame	agrees (125 calls)
+tell_unit_from_europe	not testable: tell_unit_from_europe issued int 16h
+tell_unit_in_europe	not testable: tell_unit_in_europe issued int 16h
+tell_unit_to_europe	not testable: tell_unit_to_europe issued int 16h
+terrain_8_to_23	agrees (180 calls)
+terrain_at	agrees (180 calls)
+terrain_between	agrees (250 calls)
+terrain_is_ocean	agrees (180 calls)
+terrain_type	agrees (20 calls)
+test_check_mask	agrees (25 calls)
+test_routine	not testable: test_routine issued int 21h
+text_buf_seek_end	agrees (5 calls)
+text_close	agrees (5 calls)
+text_colors	agrees (250 calls)
+text_item_binary	agrees (5 calls)
+text_item_number	agrees (5 calls)
+text_item_string	agrees (5 calls)
+text_string	not testable: the port crashed (a null pointer this state has, the game never)
+tile_centre_colour	agrees (25 calls)
+tile_has_feature	agrees (300 calls)
+tile_index	agrees (15 calls)
+timer_driver_cycle	not testable: timer_driver_cycle issued int 21h
+timer_rate	agrees (25 calls)
+timer_ticks	agrees (5 calls)
+toggle_icon_counts	agrees (5 calls)
+top_building	agrees (20 calls)
+top_unit	agrees (50 calls)
+top_unit_in_square	agrees (180 calls)
+tory_unrest	not testable: tory_unrest did not return within 2000000 instructions
+traffic_from_europe	agrees (125 calls)
+traffic_to_europe	agrees (125 calls)
+transit_class	agrees (125 calls)
+treaty_encounters	agrees (260 calls)
+treaty_off	agrees (250 calls)
+treaty_on	agrees (250 calls)
+tribe_burn_missions	not testable: tribe_burn_missions issued int 21h
+tribe_camp	not testable: tribe_camp issued int 21h
+tribe_extortion	not testable: tribe_extortion issued int 21h
+tribe_heresy	not testable: tribe_heresy issued int 21h
+tribe_hostile	not testable: tribe_hostile issued int 21h
+tribe_incite	not testable: tribe_incite issued int 21h
+tribe_live	not testable: tribe_live issued int 21h
+tribe_mission	not testable: tribe_mission issued int 21h
+tribe_radius	agrees (15 calls)
+tribe_trade	not testable: tribe_trade issued int 21h
+tribe_village	not testable: tribe_village did not return within 2000000 instructions
+try_connect	agrees (5 calls)
+try_to_build	agrees (25 calls)
+try_to_improve	agrees (250 calls)
+try_to_purchase	agrees (125 calls)
+try_to_set_job	not testable: try_to_set_job issued int 21h
+type_of_army	agrees (100 calls)
+unfortify	agrees (80 calls)
+unit_activate	not testable: unit_activate did not return within 2000000 instructions
+unit_build_another	agrees (200 calls)
+unit_build_factor	agrees (250 calls)
+unit_chain_count	agrees (50 calls)
+unit_from_docks	agrees (25 calls)
+unit_icon	agrees (50 calls)
+unit_is_active	agrees (50 calls)
+unit_mode_key	not testable: unit_mode_key issued int 16h
+unit_of_job	agrees (25 calls)
+unit_rules	agrees (50 calls)
+unit_special_active	agrees (50 calls)
+unit_swap_links	agrees (250 calls)
+unit_transfer_cargo	not testable: unit_transfer_cargo issued int 16h
+unload_cargo	agrees (250 calls)
+unspot_stack	agrees (50 calls)
+unspot_unit	agrees (50 calls)
+use_tools	agrees (50 calls)
+valid_port	agrees (400 calls)
+viceroy_do_message	not testable: viceroy_do_message issued int 16h
+viceroy_message	agrees (25 calls)
+view_mode_key	not testable: view_mode_key issued int 16h
+village_bribe	agrees (240 calls)
+vram_stash	agrees (25 calls)
+vsync	agrees (5 calls)
+wait_for_key	not testable: wait_for_key issued int 33h
+water_access	agrees (180 calls)
+which_colonist	agrees (5 calls)
+which_move	agrees (125 calls)
+wood_panel	not testable: wood_panel issued int 21h
+woodcut	not testable: woodcut issued int 21h
+woodcut_get	agrees (25 calls)
+woodcut_set	agrees (125 calls)
+woodcut_show	not testable: woodcut_show issued int 21h
+wrap_index	agrees (125 calls)
+xms_probe	agrees (5 calls)
+xy_dist	agrees (125 calls)
+xy_dist_max	agrees (125 calls)
+zoc	agrees (300 calls)
+zoc_1	agrees (240 calls)
+zoc_2	agrees (240 calls)
+zoc_4	agrees (240 calls)

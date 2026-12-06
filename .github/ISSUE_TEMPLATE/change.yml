@@ -1,0 +1,31 @@
+name: A change to the game
+description: A rule you would change, a bug of the original game, a feature you miss
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        OpenCol keeps the classic game and adds to it only by choice:
+        [docs/VISION.md](https://github.com/OpenCol/OpenCol/blob/main/docs/VISION.md) says how a
+        change is sorted and decided.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would change, and why
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which kind of change do you think it is?
+      options:
+        - Quality of life (how the game looks or tells you things; the rules stay)
+        - Bug fix (the original crashes, or contradicts itself)
+        - Rule option (players may disagree; a switch)
+        - Addition (new content, such as a nation)
+        - Not sure
+  - type: textarea
+    id: default
+    attributes:
+      label: For a rule option, should it be on or off by default?
+      description: Each option's default is decided with the community, here.

@@ -1,0 +1,18 @@
+OpenCol's dialogs, in the game's own text format: a section a key, as in
+the game's GAME.TXT. Each word is a key of opencol.pot, written <<key>>:
+the game reads this file with the keys replaced in the player's language
+(src/port/i18n.h, docs/text.md). A line holds 79 characters at most once
+its keys are replaced. MIT, as OpenCol (LICENSE).
+
+@SETTINGS
+^<<settings.title>>
+
+<<settings.display>>
+<<settings.sound>>
+<<settings.input>>
+<<settings.interface>>
+<<settings.saves>>
+<<menu.back>>
+
+
+@END

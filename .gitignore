@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.pyc
+# scenario saves and recordings come from the player's own game
+tests/scenarios/local/
+
+# dos-decomp, checked out here for the tests against the original (not published)
+/decomp/

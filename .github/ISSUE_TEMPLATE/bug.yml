@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work, stops the game, or plays differently from the 1995 game
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: Step by step, if you can.
+  - type: input
+    id: version
+    attributes:
+      label: OpenCol's version and your system
+      placeholder: "v0.9.0, Windows 11 64-bit / macOS 15 / Linux"
+    validations:
+      required: true
+  - type: dropdown
+    id: copy
+    attributes:
+      label: Your copy of the game
+      options: [Steam, GOG, Another]
+  - type: textarea
+    id: files
+    attributes:
+      label: A saved game and OPENCOL.LOG
+      description: >
+        Zip and drag them here. The saved game from just before the problem (a `.SVX` in
+        OpenCol's `saves` folder) is the most useful thing you can send: with it, the problem
+        can be replayed exactly. `OPENCOL.LOG` is beside the program; if OpenCol stopped on an
+        error, send the `CRASH-...txt` beside it too.

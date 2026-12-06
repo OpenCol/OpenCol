@@ -1,0 +1,58 @@
+name: ci
+
+# Every push to main and every pull request (a public repository's Actions are free); by hand
+# too (Actions -> ci -> Run workflow). The same checks run locally: python3 tools/ci.py
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    # The tools compile and the layout holds. The gates that compare with the
+    # original game need the game and Microsoft C 6.00A, which CI does not have.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m compileall -q tests tools
+      # the code's layout (.clang-format), with the clang-format version tools/format.py names
+      - run: pip install clang-format==23.1.2 && python3 tools/format.py --check
+
+  build:
+    # The port builds with a modern compiler: clang on Linux and macOS, GCC on Linux. The tests
+    # that run it against the original need the game, which CI does not have.
+    strategy:
+      # every compiler reports, even when one fails: their warnings differ
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, cxx: clang++}
+          - {os: ubuntu-latest, cxx: g++}
+          - {os: macos-latest, cxx: clang++}
+    runs-on: ${{ matrix.os }}
+    env:
+      SDL3: "3.2.24"
+    steps:
+      - uses: actions/checkout@v4
+      # SDL3: Homebrew's on macOS; on Linux built from its release (Ubuntu 24.04 has no package)
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+            libxi-dev libxss-dev libxkbcommon-dev libwayland-dev wayland-protocols libasound2-dev libpulse-dev
+          curl -sSL https://github.com/libsdl-org/SDL/releases/download/release-$SDL3/SDL3-$SDL3.tar.gz | tar xz
+          cmake -S SDL3-$SDL3 -B sdl3-build -DCMAKE_BUILD_TYPE=Release -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF \
+            -DCMAKE_INSTALL_PREFIX=$HOME/sdl3
+          cmake --build sdl3-build -j4
+          cmake --install sdl3-build
+          echo "CMAKE_PREFIX_PATH=$HOME/sdl3" >> $GITHUB_ENV
+      - if: runner.os == 'macOS'
+        run: brew install sdl3
+      # the port's code has no warnings under -Wall -Wextra (CMakeLists.txt): CI keeps it so
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DOPENCOL_WERROR=ON
+      - run: cmake --build build -j4
+      - run: python3 tools/wrap16.py --check
