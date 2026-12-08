@@ -10,8 +10,16 @@ Limits g_limits = g_limits_original;
  * The rest is the original's: only the units and the colonies follow the option */
 constexpr int16_t RAISED_UNITS = 1000, RAISED_UNITS_PER_NATION = 500, RAISED_COLONIES = 100,
                   RAISED_COLONIES_PER_NATION = 50;
-const Limits g_limits_raised = {RAISED_UNITS, (int16_t)(RAISED_UNITS - 8), RAISED_UNITS_PER_NATION, RAISED_COLONIES,
-                                RAISED_COLONIES_PER_NATION, 84, 12, 58, 72, 12000L};
+const Limits g_limits_raised = {RAISED_UNITS,
+                                (int16_t)(RAISED_UNITS - 8),
+                                RAISED_UNITS_PER_NATION,
+                                RAISED_COLONIES,
+                                RAISED_COLONIES_PER_NATION,
+                                84,
+                                12,
+                                58,
+                                72,
+                                12000L};
 
 /* what each table can hold: a native table's room (dgroup.h), else the original's length */
 enum {
