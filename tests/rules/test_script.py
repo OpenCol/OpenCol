@@ -2,7 +2,7 @@
 
 Neither needs a game: these call the port library's script_* functions directly. A script runs and
 gives its results back; every way out of the sandbox the docs name is refused; an endless loop
-stops on the instruction budget and an allocation bomb on the memory cap, and the program (and the
+stops on the time limit and an allocation bomb on the memory cap, and the program (and the
 state) goes on; the script's rng gives the same numbers for the same seed on every machine.
 
 Also run on its own, on any build's library (tools/ci.py runs it on each of its builds):
@@ -12,6 +12,7 @@ Also run on its own, on any build's library (tools/ci.py runs it on each of its 
 import ctypes
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OK, ERR_SYNTAX, ERR_BYTECODE, ERR_RUN, ERR_MEMORY, ERR_BUDGET, ERR_FUNCTION = range(7)
@@ -19,7 +20,7 @@ NIL, BOOLEAN, INTEGER, NUMBER, STRING, OTHER = range(6)
 
 
 class Limits(ctypes.Structure):
-    _fields_ = [('instructions', ctypes.c_uint64), ('memory', ctypes.c_uint32), ('print', ctypes.c_uint32)]
+    _fields_ = [('milliseconds', ctypes.c_uint32), ('memory', ctypes.c_uint32), ('print', ctypes.c_uint32)]
 
 
 _LIB = None
@@ -62,9 +63,9 @@ def lib():
 class Script:
     """a sandboxed state, as the game would make one"""
 
-    def __init__(self, seed=0, instructions=0, memory=0, prints=0, classic=False):
+    def __init__(self, seed=0, milliseconds=0, memory=0, prints=0, classic=False):
         self.L = lib()
-        self.s = self.L.script_new(ctypes.byref(Limits(instructions, memory, prints)), seed)
+        self.s = self.L.script_new(ctypes.byref(Limits(milliseconds, memory, prints)), seed)
         assert self.s, 'script_new made no state'
         if classic:
             assert self.L.script_open_classic(self.s) == OK, self.error()
@@ -196,17 +197,20 @@ def test_script_refuses_bytecode():
     s.close()
 
 
-def test_script_endless_loop_stops_on_the_budget():
-    s = Script(instructions=2000000)
+def test_script_endless_loop_stops_on_the_time_limit():
+    s = Script(milliseconds=200)
+    t = time.perf_counter()
     assert s.load('while true do end', 'loop.lua') == ERR_BUDGET
-    assert 'ran too long' in s.error() and '2000000' in s.error(), s.error()
+    took = time.perf_counter() - t
+    assert 'ran too long' in s.error() and '200 ms' in s.error(), s.error()
+    assert 0.19 <= took < 3, 'stopped when its time was up, not before (%.3f s)' % took
     # caught by pcall, again and again: stopped all the same
     assert s.load('while true do pcall(function() while true do end end) end') == ERR_BUDGET
     assert s.load('local function f() return xpcall(f, f) end while true do f() end') == ERR_BUDGET
     # the budget is a run's: the state goes on, and a short run fits
     assert s.run('function f(n) local t = 0 for i = 1, n do t = t + i end return t end') == []
     assert s.call('f', 1000) == OK and s.results() == [500500]
-    assert s.call('f', 10 ** 8) == ERR_BUDGET
+    assert s.call('f', 10 ** 10) == ERR_BUDGET
     assert s.call('f', 10) == OK and s.results() == [55]
     s.close()
 
@@ -230,9 +234,18 @@ def test_script_allocation_bomb_stops_on_the_cap():
 
 def test_script_many_states_come_and_go():
     for i in range(200):
-        s = Script(seed=i, instructions=100000, memory=1 << 20)
+        s = Script(seed=i, milliseconds=5, memory=1 << 20)
         assert s.load('while true do end') == ERR_BUDGET
         s.close()
+
+
+def test_script_time_limit_is_each_runs():
+    """the limit is each run's own, from its start: runs that each take less pass, however many"""
+    s = Script(milliseconds=300)
+    assert s.run('function f(n) local t = 0 for i = 1, n do t = t + i end return t end') == []
+    for _ in range(5):
+        assert s.call('f', 2 * 10 ** 6) == OK
+    s.close()
 
 
 # ---- determinism

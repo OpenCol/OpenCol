@@ -28,7 +28,7 @@ Not opened at all, and not even built into OpenCol: `io`, `os`, `debug`, `packag
   refused: Lua does not check bytecode, and a crafted chunk can break out of the VM.
 - **`print`** writes a line to OPENCOL.LOG (`script NAME: ...`), each line cut at 400 bytes, and
   64 KB in all for a script's state; past that its output is dropped, said once.
-- **`setmetatable`** refuses a metatable with `__gc`: Lua runs a finalizer without the count
+- **`setmetatable`** refuses a metatable with `__gc`: Lua runs a finalizer without the
   hook below, so an endless loop in one could not be stopped. The strings' metatable and the
   rng's are hidden: `getmetatable("")` is `false`.
 
@@ -39,11 +39,22 @@ A script that loops forever or eats memory stops with an error; OpenCol goes on.
 - **Memory**: the state's whole heap is capped through the allocator Lua is given (64 MB unless
   the caller says otherwise). Past it, an allocation fails as Lua's "not enough memory": the
   script stops, and the player reads "NAME: the script needed more than 64 MB of memory".
-- **Instructions**: each load and each call may run 500 million VM instructions (about a second
-  or two) unless the caller says otherwise, counted by a hook every 1000. Past it the script is
-  stopped: "NAME:LINE: the script ran too long (more than N instructions)". A script that catches
-  that error with `pcall` is stopped again at its very next instruction.
-- **Known limit**: the hook counts the VM's instructions, not the time spent inside one of Lua's
+- **Time**: each load and each call may take 5 seconds unless the caller says otherwise. The
+  time the game itself spends inside `classic.build_check` and `classic.find_continents` (its
+  loading screen) is not counted. Past it the script is stopped: "NAME:LINE: the script ran too
+  long (more than N ms)". A script that catches that error with `pcall` is stopped again at its
+  very next instruction.
+- **How**: a script runs with no hook. Lua 5.4 stops at every instruction while any count hook is
+  set, whatever its period, which cost a map generator about a third of its time. Instead a
+  watchdog thread (`src/port/watchdog.h`) waits, and when the time is up sets the hook from
+  outside, as Lua allows: it stops the script's thread for that moment (a signal on macOS and
+  Linux, the thread suspended on Windows), the way Lua's own `lua` stops a script on Ctrl-C.
+  Should the watchdog be missing (its thread could not be made), the run is counted by a hook
+  every 1000 instructions instead, 250,000 instructions to the millisecond.
+- **The time is a machine's**: a script near its limit could finish on a fast computer and be
+  stopped on a slow one. A map generator should take a small part of it: Classic (Lua) takes
+  about a tenth of a second on the largest map.
+- **Known limit**: the script is stopped at its next VM instruction, not inside one of Lua's
   C functions. A pathological pattern (`string.find` with many `.-` on a long string) can take a
   long time inside one call. It cannot get out of the sandbox, only be slow.
 
