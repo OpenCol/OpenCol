@@ -646,6 +646,8 @@ extern "C" int16_t congress_choose(NationNum nation, const int16_t *cand)
     std::vector<uint8_t> under((size_t)(WIDTH * L.h));
     for (int y = 0; y < L.h; y++)
         memcpy(&under[(size_t)(y * WIDTH)], screen_px(L.x0, L.y0 + y), WIDTH);
+    /* a popup to the world view's window (canvas.h): drawn where it is, not through the camera */
+    canvas_saved_under(&g_screen_port, L.x0, L.y0, WIDTH, L.h);
     int sel = 0, result = 0;
     int32_t start = get_ticks();
     input_reset();
@@ -684,8 +686,11 @@ extern "C" int16_t congress_choose(NationNum nation, const int16_t *cand)
             draw(L, sel);
         sync_frame(0, 0);
     }
-    for (int y = 0; y < L.h; y++)
-        memcpy(screen_px(L.x0, L.y0 + y), &under[(size_t)(y * WIDTH)], WIDTH);
+    {
+        CanvasRestore tags(&g_screen_port, L.x0, L.y0, WIDTH, L.h); /* the tags under it back too */
+        for (int y = 0; y < L.h; y++)
+            memcpy(screen_px(L.x0, L.y0 + y), &under[(size_t)(y * WIDTH)], WIDTH);
+    }
     screen_update((int16_t)L.x0, (int16_t)L.y0, (int16_t)L.x0, (int16_t)L.y0, WIDTH, (int16_t)L.h);
     return (int16_t)result;
 }

@@ -42,7 +42,7 @@ The original on the left, OpenCol on the right. Pictures live in `docs/changes/<
 | **Left button drags the map**: in the World View, a drag that does not start on your unit pans the map instead of sending the unit off (0.12) | ![OpenCol 0.11: a left drag across the map has become the dragoon's go-to, a route of 17 turns to Hartford](docs/changes/left-drag-pans/before.png) | ![With Left button drags the map: the same drag has moved the map, and the dragoon still waits for orders](docs/changes/left-drag-pans/after.png) |
 
 Still without pictures: the volume sliders, Exit to Main Menu's question, the map editor's
-Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow the Active Unit, Plant Forest.
+Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow the Active Unit, Plant Forest, lists over the World View.
 
 ## Running it
 
@@ -92,6 +92,13 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   the minimap's) is off the screen or near its edge, and goes to that square. The game's own
   view moves as before, so the rules see nothing new. A fix of OpenCol's own World View; nothing
   to turn off. (0.12)
+- **Lists over the World View are where the pointer is**: during a game, the save browser
+  (Load Game, Save Game) and the Founding Father cards were drawn through the World View's
+  camera, as if they were part of the map, while the game read the pointer on the screen. Once
+  the map was zoomed or panned off the game's own view, the row lit up and the row a click took
+  was not the one under the pointer, often the one above, by an amount that changed with the
+  map. They now stay where the game draws them, as every other popup does. A fix of OpenCol's
+  own World View; nothing to turn off. (next) (#1)
 - **Follow the Active Unit**: in Settings > Display, the World View centres on the active unit
   each time it is chosen or moves, on screen or not. Off at first (`follow-unit = on` in
   `OPENCOL.INI`'s `[Display]`). (0.12)
