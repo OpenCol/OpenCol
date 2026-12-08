@@ -1,0 +1,116 @@
+name: release
+
+# A release, from its tag: push vX.Y.Z and this builds every package, publishes the GitHub
+# release with the notes in docs/releases/vX.Y.Z.md, and tells the website. So a release can be
+# made from any machine (the steps: .claude/skills/release/SKILL.md). By hand too (Actions ->
+# release -> Run workflow, with the tag), to build a tag again after a failed run.
+#
+# The packages are tools/release.sh's, as on a developer's Mac: macOS and Windows on a Mac
+# runner, Linux in its container on a Linux runner. Each runner checks the release first
+# (tools/release_check.py VERSION --tagged).
+#
+# The website (OpenCol/OpenCol.github.io) rebuilds when it receives opencol-release. Sending it
+# needs the SITE_DISPATCH_TOKEN secret: a fine-grained token with Contents: read and write on
+# OpenCol.github.io. Without it the site still picks the release up in its morning build.
+on:
+  push:
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The tag to release, e.g. v0.15.0"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - id: v
+        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+      - run: python3 tools/release_check.py "${TAG#v}" --tagged
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - {os: macos-latest, targets: "macos windows", name: macos-windows}
+          - {os: ubuntu-latest, targets: "linux", name: linux}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      # SDL3 and llvm-mingw, downloaded and built once per version of the script
+      - uses: actions/cache@v4
+        with:
+          path: build/release-deps
+          key: release-deps-${{ matrix.name }}-${{ hashFiles('tools/release.sh', 'tools/release/*') }}
+      - run: tools/release.sh "${{ needs.check.outputs.version }}"
+        env:
+          RELEASE_TARGETS: ${{ matrix.targets }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.name }}
+          path: |
+            build/release/*.zip
+            build/release/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Every package, and their SHA-256
+        run: |
+          cd packages
+          v=${{ needs.check.outputs.version }}
+          for p in macos.zip windows-x64.zip windows-x86.zip linux-x64.tar.gz; do
+            [ -f "opencol-$v-$p" ] || { echo "release: opencol-$v-$p is missing" >&2; exit 1; }
+          done
+          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: The GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=${{ needs.check.outputs.version }}
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # a run again: the same notes, the packages replaced
+            gh release edit "$TAG" --notes-file "docs/releases/$TAG.md"
+            gh release upload "$TAG" packages/* --clobber
+          else
+            gh release create "$TAG" --verify-tag --title "OpenCol $v" \
+              --notes-file "docs/releases/$TAG.md" packages/*
+          fi
+      - name: Tell the website
+        env:
+          SITE_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$SITE_TOKEN" ]; then
+            echo "::warning::no SITE_DISPATCH_TOKEN secret: opencol.github.io shows $TAG after its morning build (or run its Pages workflow by hand)"
+            exit 0
+          fi
+          GH_TOKEN=$SITE_TOKEN gh api repos/OpenCol/OpenCol.github.io/dispatches -f event_type=opencol-release

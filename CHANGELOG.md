@@ -49,6 +49,9 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
 - **A program for today's systems**, with no DOSBox: Windows 10 and 11 (64-bit and 32-bit) and
   macOS 11 or later (Apple silicon and Intel); Linux built from source. (0.1, Windows and Intel
   Macs 0.2)
+- **A Linux download**: `opencol-VERSION-linux-x64.tar.gz` with every release, for x86-64 with
+  glibc 2.29 or later (Ubuntu 20.04, Debian 11, Fedora 30 and later). It carries SDL3 inside
+  and uses X11 or Wayland, ALSA or PulseAudio. Unpack it into your game's folder. (next)
 - **In a window or full screen**: F11 or Alt+Enter switches. (0.1)
 - **One file**: the program carries everything it needs. (0.3.1)
 - **Start it from anywhere**: the first time it asks for your game's folder, with your system's

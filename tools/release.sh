@@ -24,15 +24,24 @@
 # PulseAudio, when it starts.
 # On a Mac, Docker is OrbStack's or Docker Desktop's, running the x86-64 machine with Rosetta.
 #
-# RELEASE_TARGETS chooses which (default: macOS and Windows; Linux only when named, since it needs
-# Docker and a 2 GB image):  RELEASE_TARGETS="macos windows linux"   RELEASE_TARGETS=linux
+# Where it runs: macOS and Windows are built on a Mac only (ditto, codesign, otool and the macOS
+# build of llvm-mingw); Linux wherever Docker runs. The release itself is built by GitHub Actions
+# when the tag is pushed (.github/workflows/release.yml), on a Mac runner and a Linux one, so a
+# release can be made from any machine; this script is what those runners run, and what you run
+# to build the packages yourself. The steps: .claude/skills/release/SKILL.md.
+#
+# RELEASE_TARGETS chooses which (default: all three; the Linux one needs Docker and a 2 GB image):
+#   RELEASE_TARGETS="macos windows"   RELEASE_TARGETS=linux
+# First it checks the release is ready (tools/release_check.py VERSION --tagged: the CHANGELOG,
+# the notes in docs/releases/, nothing uncommitted, HEAD tagged vVERSION). RELEASE_CHECK=0 skips
+# that, for packages to try out that are not a release.
 set -e
 VERSION=$1
 [ -n "$VERSION" ] || {
-    echo "usage: [RELEASE_TARGETS=\"macos windows linux\"] tools/release.sh VERSION" >&2
+    echo "usage: [RELEASE_TARGETS=\"macos windows linux\"] [RELEASE_CHECK=0] tools/release.sh VERSION" >&2
     exit 2
 }
-TARGETS=${RELEASE_TARGETS:-macos windows}
+TARGETS=${RELEASE_TARGETS:-macos windows linux}
 for t in $TARGETS; do
     case $t in
     macos | windows | linux) ;;
@@ -44,6 +53,24 @@ for t in $TARGETS; do
 done
 want() { case " $TARGETS " in *" $1 "*) return 0 ;; esac; return 1; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+if [ "${RELEASE_CHECK:-1}" != 0 ]; then
+    python3 "$ROOT/tools/release_check.py" "$VERSION" --tagged || {
+        echo "release: not ready (RELEASE_CHECK=0 builds packages to try out anyway)" >&2
+        exit 1
+    }
+fi
+if { want macos || want windows; } && [ "$(uname -s)" != Darwin ]; then
+    echo "release: macOS and Windows are built on a Mac: RELEASE_TARGETS=linux here," >&2
+    echo "         or push the tag and let .github/workflows/release.yml build them all" >&2
+    exit 2
+fi
+if want linux && ! docker info > /dev/null 2>&1; then
+    echo "release: Linux is built in Docker, which is not running: start it, or leave linux out of" >&2
+    echo "         RELEASE_TARGETS and let .github/workflows/release.yml build it" >&2
+    exit 2
+fi
+# SHA-256: shasum (macOS, most Linux), else coreutils' sha256sum
+sha256() { if command -v shasum > /dev/null; then shasum -a 256 "$@"; else sha256sum "$@"; fi; }
 OUT=$ROOT/build/release
 DEPS=$ROOT/build/release-deps
 SDL=3.2.24
@@ -53,7 +80,7 @@ URL=https://github.com/libsdl-org/SDL/releases/download/release-$SDL
 mkdir -p "$DEPS"
 F=SDL3-$SDL.tar.gz
 [ -f "$DEPS/$F" ] || curl -sSL -o "$DEPS/$F" "$URL/$F"
-echo "$SDL_SRC_SHA  $DEPS/$F" | shasum -a 256 -c - > /dev/null || {
+echo "$SDL_SRC_SHA  $DEPS/$F" | sha256 -c - > /dev/null || {
     echo "release: $F is not the one expected (SHA-256)" >&2
     rm -f "$DEPS/$F"
     exit 1
@@ -68,7 +95,7 @@ if want windows; then
     F=$LLVM_MINGW.tar.xz
     [ -f "$DEPS/$F" ] || curl -sSL -o "$DEPS/$F" \
         "https://github.com/mstorsjo/llvm-mingw/releases/download/$LLVM_MINGW_TAG/$F"
-    echo "$LLVM_MINGW_SHA  $DEPS/$F" | shasum -a 256 -c - > /dev/null || {
+    echo "$LLVM_MINGW_SHA  $DEPS/$F" | sha256 -c - > /dev/null || {
         echo "release: $F is not the one expected (SHA-256)" >&2
         rm -f "$DEPS/$F"
         exit 1
@@ -295,4 +322,5 @@ for f in "$OUT"/*/opencol "$OUT"/*/opencol.exe; do
         exit 1
     fi
 done
-(cd "$OUT" && for f in ./*.zip ./*.tar.gz; do [ ! -f "$f" ] || shasum -a 256 "$f"; done)
+# the packages' SHA-256, printed and in SHA256SUMS.txt (the workflow joins the runners' into one)
+(cd "$OUT" && for f in *.zip *.tar.gz; do [ ! -f "$f" ] || sha256 "$f"; done > SHA256SUMS.txt && cat SHA256SUMS.txt)
