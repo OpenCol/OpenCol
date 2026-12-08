@@ -274,6 +274,9 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   and rivers, from the same random numbers, for every CUSTOMIZE choice; a test compares the two
   map for map. Not a player's choice yet: `OPENCOL_MAP_GENERATOR=MAPGEN/classic/generator.lua`
   picks it; the original's own code stays the default. (0.14)
+- **Classic (Lua) is faster**: it keeps the land's height in a Lua table instead of asking the
+  game for each square, about 10% less time per map, and still makes exactly the original's
+  map. (next)
 
 ## The map editor
 

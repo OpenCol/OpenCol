@@ -31,6 +31,11 @@
 --   0: the terrain byte (low 5 bits the terrain, 0x20 hills, 0x80 with it mountains, 0x40 river)
 --   1: scratch: the land's height while the land is made, later "forest here" marks
 --   3: scratch: one land blob at a time, then do_rivers' copy of plane 0
+--
+-- Speed: a call into the game (classic.get, classic.set) costs far more than a Lua table. So
+-- plane 1, which nothing in the game reads while the block runs, is the Lua array `land` here,
+-- written back to the game once, before the rivers. And a blob is only the list of its squares
+-- (blob_list), not plane 3: do_rivers copies plane 0 over plane 3 before anything reads it.
 
 local c = classic
 local i16, div, mod = c.i16, c.div, c.mod
@@ -46,6 +51,7 @@ local W, H                       -- g_map_size
 local choice                     -- g_custom_choice[0..4], from 0 as in C
 local land_count                 -- g_land_count
 local x_lo, x_hi, y_lo, y_hi     -- g_x_lo .. g_y_hi
+local land                       -- plane 1 until the rivers: land[y * W + x] (see Speed above)
 
 local DIR_DX, DIR_DY = c.dir_dx, c.dir_dy
 local ORTHO_DX, ORTHO_DY = c.ortho_dx, c.ortho_dy
@@ -69,14 +75,12 @@ end
 
 -- the land blobs ---------------------------------------------------------------------------
 
--- bloop: a square of land (and its east and south neighbours) into the blob, plane 3
--- The squares of plane 3 set since elevate cleared it, each once. elevate's count reads these
--- instead of the whole plane (the C walks all w x h bytes): the same squares, as plane 3 holds
--- nothing else, and far fewer calls on a big map.
+-- bloop: a square of land (and its east and south neighbours) into the blob
+-- The C sets the blob's squares on plane 3 and then walks all w x h bytes of it to raise and count
+-- them. Here the blob is its squares, each once, in a list: the same squares, the same count.
 local blob_seen, blob_list
 
 local function blob_put(x, y)
-  set(3, x, y, 1)
   local k = y * W + x
   if not blob_seen[k] then
     blob_seen[k] = true
@@ -140,16 +144,15 @@ local function island(x, y)
   build_check()
 end
 
--- elevate: one blob (pick_land 0) or one to three islands in the sea (pick_land 1) laid on plane
--- 3, then added to the land's height on plane 1, and counted
+-- elevate: one blob (pick_land 0) or one to three islands in the sea (pick_land 1), then added to
+-- the land's height (plane 1, `land`), and counted
 local function elevate(pick_land)
-  c.fill(3, 0)
   blob_seen, blob_list = {}, {}
   local x, y
   repeat
     x = rand_range(1, W - 16) + 7
     y = rand_range(1, H - 8) + 3
-  until not (pick_land ~= 0 and get(1, x, y) ~= 0)
+  until not (pick_land ~= 0 and land[y * W + x] ~= 0)
   if pick_land ~= 0 then
     local r = rand_range(1, 10)
     island(x, y)
@@ -164,8 +167,7 @@ local function elevate(pick_land)
   end
   -- every square of the blob raises the land there by one (a byte: it wraps at 256), and counts
   for _, k in ipairs(blob_list) do
-    local xx, yy = k % W, k // W
-    set(1, xx, yy, (get(1, xx, yy) + 1) & 0xff)
+    land[k] = (land[k] + 1) & 0xff
     land_count = i16(land_count + 1)
   end
   build_check()
@@ -287,7 +289,8 @@ local function generate_new_world()
   -- the land's box, all sea
   land_count = 0
   c.fill(0, OCEAN)
-  c.fill(1, 0)
+  land = {}
+  for k = 0, W * H - 1 do land[k] = 0 end
   x_lo = 3
   x_hi = W - 6
   y_lo = 0
@@ -324,14 +327,14 @@ local function generate_new_world()
     x = 1
     while W - 1 > x do
       mask = 0
-      if get(1, x, y) ~= 0 then mask = mask | 1 end
-      if get(1, x + 1, y) ~= 0 then mask = mask | 2 end
-      if get(1, x, y + 1) ~= 0 then mask = mask | 4 end
-      if get(1, x + 1, y + 1) ~= 0 then mask = mask | 8 end
+      if land[y * W + x] ~= 0 then mask = mask | 1 end
+      if land[y * W + x + 1] ~= 0 then mask = mask | 2 end
+      if land[(y + 1) * W + x] ~= 0 then mask = mask | 4 end
+      if land[(y + 1) * W + x + 1] ~= 0 then mask = mask | 8 end
       if mask == 6 or mask == 9 then
-        set(1, x + 1, y, 1)
-        set(1, x, y + 1, 1)
-        set(1, x + 1, y + 1, 1)
+        land[y * W + x + 1] = 1
+        land[(y + 1) * W + x] = 1
+        land[(y + 1) * W + x + 1] = 1
         if x ~= 0 then x = x - 1 end
         if y ~= 0 then y = y - 1 end
       end
@@ -347,7 +350,7 @@ local function generate_new_world()
     y = yy
     x = 0
     while W > x do
-      t = get(1, x, y)
+      t = land[y * W + x]
       mask = 0x19
       -- C: ABS((int16_t)(((h >> 1) + 8) - (rand_range(1, 16) + y))): two draws (abs_twice)
       equator = abs_twice(function()
@@ -412,7 +415,7 @@ local function generate_new_world()
           elseif type == PLAINS then
             type = TUNDRA
           elseif type == TUNDRA then
-            set(1, x, y, 2)
+            land[y * W + x] = 2
           end
         elseif fert > 0 then                -- wetter
           if type == SAVANNAH then
@@ -505,7 +508,7 @@ local function generate_new_world()
       if c.ocean(x, y) ~= 0 then t = t & 0xff5f end
     elseif (t & 0x20) ~= 0 then             -- a hill: a mountain
       t = t | 0x80
-      set(1, x, y, 1)
+      land[y * W + x] = 1
     else
       ha, hb = 0, 0
       if type == TUNDRA then
@@ -517,23 +520,23 @@ local function generate_new_world()
       elseif type == PLAINS or type == PRAIRIE then
         if type == PRAIRIE and rand_range(0, 2) == 0 then type = PLAINS end
         ha, hb = 2, 2
-        if rand_range(0, 1) == 0 then set(1, x, y, 2) end
+        if rand_range(0, 1) == 0 then land[y * W + x] = 2 end
       elseif type == GRASSLAND then
         ha, hb = 3, 1
         if rand_range(0, 1) == 0 then type = MARSH end
-        if rand_range(0, 1) == 0 then set(1, x, y, 1) end
+        if rand_range(0, 1) == 0 then land[y * W + x] = 1 end
       elseif type == SAVANNAH then
         ha, hb = 3, 2
         if rand_range(0, 1) == 0 then type = SWAMP end
-        if rand_range(0, 1) == 0 then set(1, x, y, 1) end
+        if rand_range(0, 1) == 0 then land[y * W + x] = 1 end
       elseif type == MARSH then
         ha, hb = 5, 3
         if rand_range(0, 1) == 0 then type = GRASSLAND end
-        if rand_range(0, 1) == 0 then set(1, x, y, 2) end
+        if rand_range(0, 1) == 0 then land[y * W + x] = 2 end
       elseif type == SWAMP then
         ha, hb = 5, 3
         if rand_range(0, 1) ~= 0 then type = SAVANNAH end
-        if rand_range(0, 1) ~= 0 then set(1, x, y, 2) end
+        if rand_range(0, 1) ~= 0 then land[y * W + x] = 2 end
       end
     end
     if ha ~= 0 and rand_range(0, ha) == 0 then
@@ -554,7 +557,7 @@ local function generate_new_world()
     while W > x do
       t = get(0, x, y)
       if t ~= 25 then
-        if get(1, x, y) == 1 then
+        if land[y * W + x] == 1 then
           if rand_range(0, 8) == 0 then
             t = t + 8
           else
@@ -575,6 +578,9 @@ local function generate_new_world()
       x = x + 1
     end
   end
+
+  -- plane 1 back into the game's memory, as the original leaves it (do_rivers does not use it)
+  for k = 0, W * H - 1 do set(1, k % W, k // W, land[k]) end
 
   -- rivers
   do_rivers()
