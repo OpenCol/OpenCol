@@ -19,7 +19,7 @@ new is forced on you ([docs/VISION.md](docs/VISION.md)).
 
 ## What is different
 
-- **Runs on today's systems**: Windows 10 and 11, macOS 11 or later; Linux from source.
+- **Runs on today's systems**: Windows 10 and 11, macOS 11 or later, Linux (x86-64).
 - **More of the map**: larger screen sizes, UI Scale, and a map that pans by the pixel and zooms.
 - **Settings** in one place: screen, volume, scrolling, the original's game options.
 - **The map tells you more**: the go-to route, action cursors, the Village Adviser.
@@ -50,8 +50,9 @@ Make sure you buy the 1994 *Classic* game, not *Civilization IV: Colonization* (
 | `opencol-VERSION-windows-x64.zip` | Windows 10 or 11, 64-bit (most computers) |
 | `opencol-VERSION-windows-x86.zip` | Windows 10, 32-bit |
 | `opencol-VERSION-macos.zip` | macOS 11 or later, Apple silicon and Intel |
+| `opencol-VERSION-linux-x64.tar.gz` | Linux x86-64, glibc 2.29 or later (Ubuntu 20.04, Debian 11 and later) |
 
-On Linux, build it from source: [docs/DEVELOPING.md](docs/DEVELOPING.md).
+Or build it from source: [docs/DEVELOPING.md](docs/DEVELOPING.md).
 
 **3. Play.** Unpack the zip where you can write (not in `Program Files`) and start `opencol`
 (`opencol.exe` on Windows). The first time, it asks for your game's folder: the one with

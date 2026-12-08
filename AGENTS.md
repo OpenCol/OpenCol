@@ -62,11 +62,24 @@ OpenCol keeps the classic game and adds to it only by choice. Every change is on
 
 ## Releases
 
+**To make a release, follow [.claude/skills/release/SKILL.md](.claude/skills/release/SKILL.md)**.
+It works the same on any machine. In short:
+1. A release commit: the CHANGELOG's `(next)` marks become the version, a *By release* line is
+   added, and the notes go in `docs/releases/vX.Y.Z.md`.
+2. `python3 tools/release_check.py X.Y.Z` passes.
+3. The tag `vX.Y.Z` is pushed.
+4. GitHub Actions (`.github/workflows/release.yml`) builds every package (macOS, Windows x64
+   and x86, Linux x64), publishes the release and updates opencol.github.io.
+
+Don't publish a release by hand. The rules for what the notes say are below.
+
 The GitHub release notes, and the README, stay **short**. The CHANGELOG holds the detail.
 
 - **One line per change**: a bold name and at most one short sentence. No explanations of how
   it works, no lists of hidden steps, no history. If a change takes more than a line, link
   to the CHANGELOG instead.
+- **The notes are a file**: `docs/releases/vX.Y.Z.md`, committed with the release. The
+  workflow publishes it as it is.
 - **Pictures**: put the before/after rows from `docs/changes/` for this release's visible
   changes into the notes. Use the same table, with URLs pinned to the tag:
   `https://raw.githubusercontent.com/OpenCol/OpenCol/vX.Y.Z/docs/changes/<change>/after.png`.
@@ -106,7 +119,8 @@ OpenCol X.Y.Z: **the headline feature**, and two fixes.
 ## Download
 Unpack the zip for your system where you can write, start `opencol`, and point it at your
 game's folder once. Coming from X.Y-1: unpack over the old folder. macOS: right-click > Open
-the first time.
+the first time. Linux (x86-64, glibc 2.29 or later): unpack the `.tar.gz` into your game's
+folder and start `./opencol` there.
 
 Everything that changed, explained: [CHANGELOG.md](https://github.com/OpenCol/OpenCol/blob/vX.Y.Z/CHANGELOG.md)
 ```

@@ -15,8 +15,10 @@ cmake -S . -B build/cmake && cmake --build build/cmake -j4
 build/cmake/opencol --game GAME
 ```
 
-`tools/release.sh VERSION` builds the release packages for macOS and Windows;
-`RELEASE_TARGETS="macos windows linux" tools/release.sh VERSION` adds Linux (in Docker).
+Releases are built by GitHub Actions from their tag (`.github/workflows/release.yml`; the steps:
+[.claude/skills/release/SKILL.md](../.claude/skills/release/SKILL.md)). To build the packages
+yourself, `RELEASE_CHECK=0 tools/release.sh VERSION` on a Mac builds macOS, Windows and Linux
+(Linux in Docker); `RELEASE_TARGETS=linux` builds Linux alone, on any machine with Docker.
 
 ## How we know it plays exactly like the original
 
