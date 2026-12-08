@@ -21,6 +21,7 @@ DEMO = dict(seed=0x0101, args='-D -D -C:N')
 CUSTOM = 'custom-house-obeys-boycotts'           # RULE_CHOICE: removes a player's choice only
 LOADS = 'ai-loads-what-it-plans'                 # RULE_SIMULATION
 CARRY = 'hammers-and-bells-carry-over'           # RULE_SIMULATION, 1 by default
+RAISED = 'raised-limits'                         # RULE_SIMULATION, 1 by default (OPCOL-85)
 SVX_NEWER = 3                                    # svx.h
 LOG_TAIL = '_Z8log_tailPcji'                     # log_tail(char *, unsigned, int), log.h: C++
 
@@ -83,14 +84,15 @@ def test_without_a_rules_line_an_option_takes_its_default():
         enable(g, ['music-volume=50'])
         lines = open(os.path.join(g.write, 'OPENCOL.INI')).read().split('\n')
         assert '%s = 1' % CUSTOM in lines and '%s = 0' % LOADS in lines and '%s = 1' % CARRY in lines, lines
+        assert '%s = 1' % RAISED in lines, lines
         assert g.run_to(turn=2, kind=2)
-        assert rule(g, CUSTOM) == 1 and rule(g, LOADS) == 0 and rule(g, CARRY) == 1
-        assert 'rules (a new game): %s:1,%s:1\n' % (CUSTOM, CARRY) in log(g)
+        assert rule(g, CUSTOM) == 1 and rule(g, LOADS) == 0 and rule(g, CARRY) == 1 and rule(g, RAISED) == 1
+        assert 'rules (a new game): %s:1,%s:1,%s:1\n' % (CUSTOM, CARRY, RAISED) in log(g)
 
 
 def test_a_players_line_is_kept_over_the_default():
     with Game(**DEMO) as g:
-        enable(g, ['[Rules]', '%s = 0' % CUSTOM, '%s = 0' % CARRY])
+        enable(g, ['[Rules]', '%s = 0' % CUSTOM, '%s = 0' % CARRY, '%s = 0' % RAISED])
         lines = open(os.path.join(g.write, 'OPENCOL.INI')).read().split('\n')
         assert '%s = 0' % CUSTOM in lines and '%s = 1' % CUSTOM not in lines, lines
         assert g.run_to(turn=2, kind=2)

@@ -38,7 +38,7 @@ static const RuleInfo k_rules[] = {
      "A pioneer may plant forest on open land that is not plowed (Orders > Plant Forest, N): it "
      "takes as long as clearing that forest and 20 tools, and a road stays. The original never "
      "lets a cleared forest grow back."},
-    {RULE_RAISED_LIMITS, "raised-limits", 2, 0, RULE_SIMULATION,
+    {RULE_RAISED_LIMITS, "raised-limits", 2, 1, RULE_SIMULATION,
      "The game holds up to 1,000 units (500 a nation) and 100 colonies (50 a nation). The original "
      "stops at 300 units (200 a nation) and 48 colonies (38 a nation), its DOS memory's limits."},
 };

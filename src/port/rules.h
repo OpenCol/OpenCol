@@ -61,7 +61,7 @@ enum Rule {
     /* 1: the game's limits raised past the DOS memory's (game_limits.cpp, limits_follow_rules):
      * 1,000 units (992 for the computer players and the natives), 500 a European nation, 100
      * colonies, 50 a nation. 0, the original's: 300 units (292), 200 a nation, 48 colonies, 38 a
-     * nation (OPCOL-85) */
+     * nation (OPCOL-85). 1 by default */
     RULE_RAISED_LIMITS = 13,
 };
 

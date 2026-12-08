@@ -19,7 +19,8 @@ by one, and keeps the proof.
 
 **For players (OPCOL-85):** the rule option `raised-limits` (docs/proposals/rule-options.md, 13)
 raises the units' and colonies' limits to 1,000 units (500 a nation) and 100 colonies (50 a
-nation), `g_limits_raised` in game_limits.cpp; at 0 the game keeps the original's. The saves
+nation), `g_limits_raised` in game_limits.cpp; on by default, and at 0 the game keeps the
+original's. The saves
 went `.SVX` on 2026-10-19, so the warning below no longer holds them back.
 
 ## The way: split tables
