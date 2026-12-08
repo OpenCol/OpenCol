@@ -26,5 +26,8 @@ original's own C++ code, as always.
 5. Now change what you like: the land's amount in `generate_new_world`, the climate bands, how
    wet the fertility sweeps make the land, how many rivers `do_rivers` lays.
 
-Keep to integers: a map then comes out the same on every computer. The comments in
+Keep to integers: a map then comes out the same on every computer. For speed, keep your own working
+data in Lua tables and give the game only the finished squares: each `classic.get` or `classic.set`
+is a call into the game, which costs many times what a table does (Classic keeps its plane 1, the
+land's height, as the table `land` for this reason). The comments in
 `classic/generator.lua` name each step of the original.
