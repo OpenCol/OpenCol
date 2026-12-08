@@ -45,7 +45,7 @@ extern "C" void port_open_maps(void)
     g_limits.map_cells = MAP_CELLS_ROOM;
 }
 
-static_assert(ROUTES_PLAYER <= ROOM_ROUTES, "the player's trade routes fit the routes' table");
+static_assert((int)ROUTES_PLAYER <= (int)ROOM_ROUTES, "the player's trade routes fit the routes' table");
 
 extern "C" void port_open_routes(void)
 {
