@@ -503,6 +503,8 @@ extern "C" int16_t save_browser_choose(int saving, int16_t count, int extras)
     std::vector<uint8_t> under((size_t)(WIDTH * P.h));
     for (int y = 0; y < P.h; y++)
         memcpy(&under[(size_t)(y * WIDTH)], screen_px(P.x0, P.y0 + y), WIDTH);
+    /* a popup to the world view's window (canvas.h): drawn where it is, not through the camera */
+    canvas_saved_under(&g_screen_port, P.x0, P.y0, WIDTH, P.h);
     int sel = 0, n = (int)P.keys.size(), result = -1;
     int mouse_x = g_mouse_x, mouse_y = g_mouse_y; /* where the pointer was: only a move chooses */
     input_reset();
@@ -544,8 +546,11 @@ extern "C" int16_t save_browser_choose(int saving, int16_t count, int extras)
             draw(P, sel);
         sync_frame(0, 0);
     }
-    for (int y = 0; y < P.h; y++)
-        memcpy(screen_px(P.x0, P.y0 + y), &under[(size_t)(y * WIDTH)], WIDTH);
+    {
+        CanvasRestore tags(&g_screen_port, P.x0, P.y0, WIDTH, P.h); /* the tags under it back too */
+        for (int y = 0; y < P.h; y++)
+            memcpy(screen_px(P.x0, P.y0 + y), &under[(size_t)(y * WIDTH)], WIDTH);
+    }
     screen_update((int16_t)P.x0, (int16_t)P.y0, (int16_t)P.x0, (int16_t)P.y0, WIDTH, (int16_t)P.h);
     return (int16_t)result;
 }
