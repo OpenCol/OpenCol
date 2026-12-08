@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include "rules.h"
+#include "game_limits.h"
 #include "debug_env.h"
 #include "log.h"
 
@@ -37,6 +38,9 @@ static const RuleInfo k_rules[] = {
      "A pioneer may plant forest on open land that is not plowed (Orders > Plant Forest, N): it "
      "takes as long as clearing that forest and 20 tools, and a road stays. The original never "
      "lets a cleared forest grow back."},
+    {RULE_RAISED_LIMITS, "raised-limits", 2, 1, RULE_SIMULATION,
+     "The game holds up to 1,000 units (500 a nation) and 100 colonies (50 a nation). The original "
+     "stops at 300 units (200 a nation) and 48 colonies (38 a nation), its DOS memory's limits."},
 };
 enum { N_RULES = sizeof k_rules / sizeof k_rules[0] };
 /* each option's value, by its place in the table; 0 is the original's (zeroed as a static) */
@@ -143,6 +147,7 @@ void rules_new_game(void)
             log_msg(LOG_WARN, "a recorded session plays by the original's rules, not OPENCOL.INI's");
     } else
         memcpy(s_game, s_chosen, sizeof s_game);
+    limits_follow_rules();
     log_rules("a new game");
 }
 
@@ -240,6 +245,7 @@ void rules_load_record(const uint8_t *record, uint32_t len)
 
 void rules_loaded(void)
 {
+    limits_follow_rules();
     log_rules("a loaded game");
 }
 
@@ -286,6 +292,7 @@ extern "C" int port_set_rule(const char *name, int value)
     if (k < 0 || !valid(k, value))
         return 0;
     s_game[k] = s_chosen[k] = (int16_t)value;
+    limits_follow_rules();
     return 1;
 }
 

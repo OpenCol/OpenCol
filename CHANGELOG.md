@@ -298,7 +298,7 @@ default, and a line you have set is never changed. A new game keeps the options 
 with, in its saved games too; a 1994 saved game plays by the original's rules.
 
 - **Each option has its own default**, decided with the community: a new `OPENCOL.INI` has
-  custom-house-obeys-boycotts and hammers-and-bells-carry-over on, the others off. Your own
+  custom-house-obeys-boycotts, hammers-and-bells-carry-over and raised-limits on, the others off. Your own
   lines stay as they are. (0.10)
 
 - **custom-house-obeys-boycotts** (on at first, 0.10): a Custom House keeps a boycotted good
@@ -355,6 +355,21 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
     computer players never plant.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it on*: `pioneers-plant-forest = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
+- **raised-limits** (on at first): a game holds
+  1,000 units and 100 colonies. (next)
+  - *Why*: the original's limits come from its DOS memory, not its design: 300 units in all (the
+    computer players and the natives stop at 292), 200 a nation, 48 colonies in all and 38 a
+    nation. A long game, or a big map, reaches them: "too many units" or "too many colonies",
+    and nothing more is built.
+  - *With it on*: 1,000 units in all (992 for the computer players and the natives), 500 a
+    European nation, 100 colonies in all and 50 a nation. Native settlements and trade routes
+    are as before.
+  - *What changes for the computer players*: they found colonies and raise units up to the new
+    limits too, so they grow further than in the original.
+  - A saved game with it on loads only in an OpenCol that has it, and never in the 1994 game.
+  - An `OPENCOL.INI` without a `raised-limits` line gets one at 1 at the next start, so new games
+    are raised unless you say otherwise.
+  - *Turn it off*: `raised-limits = 0` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 
 ## By release
 

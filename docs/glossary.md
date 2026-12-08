@@ -142,8 +142,9 @@ compare the port's `.SVX` saves through it (`ocf.project_saves`).
 
 **Limits, game_limits.h.** The original's table sizes (300 units, 48 colonies, 84 settlements,
 12 trade routes, the map's size), named once in `g_limits` (`src/port/game_limits.h`). Every place
-in the game that knew one reads it there. Today they are the original's; the tests raise them
-(`port_set_limits`) to prove the code ready past them. [limits-plan.md](limits-plan.md).
+in the game that knew one reads it there. They are the original's, but for the rule option
+raised-limits (1,000 units, 100 colonies, on by default); the tests raise them (`port_set_limits`)
+to prove the code ready past them. [limits-plan.md](limits-plan.md).
 
 **Native table, a table's projection, the address map.** A table moved out of the 1 MB (the
 settlements, the trade routes, the tribes and the colonies, the units; the game record, the nations

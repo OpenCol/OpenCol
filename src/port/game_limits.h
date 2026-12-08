@@ -24,6 +24,12 @@ struct Limits {
 #include "game/map_limits.h" /* what a map can be: the game's and the editor's */
 extern Limits g_limits;
 extern const Limits g_limits_original;
+/* the rule option raised-limits' (rules.h): the units' and colonies' limits at 1 */
+extern const Limits g_limits_raised;
+/* the game's rules set (a new game, a load, the tests' port_set_rule): the units' and colonies'
+ * limits follow raised-limits, the raised ones at 1, the original's at 0. At 0 a limit the tests
+ * set (port_set_limits) is kept: only the raised ones are taken back. */
+void limits_follow_rules(void);
 
 extern "C" {
 /* the tests' only: raise the limits for a test run (tests/rules), proving the code ready past the
