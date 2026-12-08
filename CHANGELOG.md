@@ -280,6 +280,11 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
 - **Classic (Lua) is faster**: it keeps the land's height in a Lua table instead of asking the
   game for each square, about 10% less time per map, and still makes exactly the original's
   map. (next)
+- **Scripts run about a third faster** (addition): a script's limit is now its time, 5 seconds
+  per run (the game's loading screen not counted), watched from a thread of its own, in place of
+  a count of its instructions, which in Lua 5.4 slowed every instruction. Classic (Lua) takes
+  about 23 ms instead of 38 on a 120 x 150 map; an endless loop is still stopped, with "the
+  script ran too long (more than 5000 ms)". (next)
 
 ## The map editor
 

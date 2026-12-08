@@ -12,10 +12,14 @@
 #include "log.h"
 #include "mapgen.h"
 #include "script.h"
+#include "watchdog.h"
 
-#define HOOK_STEP  1000 /* the count hook's period, in VM instructions */
-#define PRINT_LINE 400  /* the longest line print() writes to the log */
-#define RNG_TYPE   "opencol.rng"
+#define HOOK_STEP 1000 /* the count hook's period, in VM instructions (no watchdog only) */
+/* with no watchdog (its thread could not be made, or one is armed already), a run is counted in
+ * instructions instead: this many per millisecond of its time limit */
+#define INSTRUCTIONS_PER_MS 250000ull
+#define PRINT_LINE          400 /* the longest line print() writes to the log */
+#define RNG_TYPE            "opencol.rng"
 
 struct Pcg {
     uint64_t state, inc;
@@ -23,7 +27,9 @@ struct Pcg {
 
 struct Script {
     lua_State *L;
-    uint64_t budget, ran; /* instructions a run may take, and taken (in HOOK_STEP steps) */
+    uint32_t time_limit;  /* milliseconds a run may take */
+    uint64_t budget, ran; /* no watchdog: instructions a run may take, and taken (HOOK_STEP steps) */
+    int counting;         /* this run is counted in instructions (no watchdog) */
     size_t memory_cap, memory_used;
     uint32_t print_left;
     int over_memory, over_budget, print_cut;
@@ -121,21 +127,36 @@ static void *script_alloc(void *ud, void *ptr, size_t osize, size_t nsize)
     return p;
 }
 
-/* the count hook: every HOOK_STEP instructions. Past the budget it raises an error, and from then
- * on raises one at every instruction, so a script that catches it (pcall in a loop) is stopped at
- * the next instruction outside the pcall. (Lua runs no hook inside a __gc finalizer: the sandbox's
- * setmetatable refuses __gc.) */
+/* The time limit. A run has no hook while it runs: in Lua 5.4 any count hook makes the VM stop at
+ * every instruction, whatever its period, which costs a script about a third of its time. Instead
+ * the watchdog (watchdog.h) waits on its own thread, and when the run's time is up sets the hook
+ * from outside, as Lua allows (lua.c stops a script on Ctrl-C so). The hook then raises an error,
+ * and from then on raises one at every instruction, so a script that catches it (pcall in a loop)
+ * is stopped at the next instruction outside the pcall. (Lua runs no hook inside a __gc
+ * finalizer: the sandbox's setmetatable refuses __gc.)
+ *
+ * With no watchdog, the run is counted in instructions as before: the hook every HOOK_STEP. */
 static void script_hook(lua_State *L, lua_Debug *)
 {
     Script *s = script_of(L);
-    s->ran += HOOK_STEP;
-    if (!s->over_budget && s->ran <= s->budget)
-        return;
+    if (!s->over_budget && s->counting) {
+        s->ran += HOOK_STEP;
+        if (s->ran <= s->budget)
+            return;
+    }
     if (!s->over_budget) {
         s->over_budget = 1;
         lua_sethook(L, script_hook, LUA_MASKCOUNT, 1);
     }
-    luaL_error(L, "the script ran too long (more than %I instructions)", (lua_Integer)s->budget);
+    luaL_error(L, "the script ran too long (more than %d ms)", (int)s->time_limit);
+}
+
+/* the watchdog's: the run's time is up. Called with the script's thread stopped anywhere (a signal
+ * handler, or that thread suspended): lua_sethook only */
+static void script_time_up(void *arg)
+{
+    Script *s = (Script *)arg;
+    lua_sethook(s->L, script_hook, LUA_MASKCOUNT, 1);
 }
 
 static void print_flush(Script *s)
@@ -339,11 +360,15 @@ static int script_run(Script *s, Run *r)
     s->error[0] = 0;
     s->ran = 0;
     s->over_budget = s->over_memory = 0;
-    lua_sethook(L, script_hook, LUA_MASKCOUNT, HOOK_STEP);
+    s->counting = watchdog_arm(s->time_limit, script_time_up, s) != 0;
+    if (s->counting)
+        lua_sethook(L, script_hook, LUA_MASKCOUNT, HOOK_STEP);
     lua_pushcfunction(L, script_traceback);
     lua_pushcfunction(L, script_entry);
     lua_pushlightuserdata(L, r);
     int status = lua_pcall(L, 1, LUA_MULTRET, 1);
+    if (!s->counting)
+        watchdog_disarm(); /* first: a hook set after this is taken off below */
     lua_sethook(L, nullptr, 0, 0);
     if (status == LUA_OK) {
         s->results = lua_gettop(L) - 1;
@@ -499,10 +524,15 @@ static int game_result(lua_State *L, int16_t v)
     return 1;
 }
 
+/* find_continents and build_check are the game's own work, which may wait on its loading screen:
+ * their time is not the script's (watchdog_pause) */
 static int classic_find_continents(lua_State *L)
 {
     need_generator(L, "find_continents");
-    return game_result(L, mapgen_find_continents());
+    watchdog_pause();
+    int16_t v = mapgen_find_continents();
+    watchdog_resume();
+    return game_result(L, v);
 }
 
 static int classic_region_size(lua_State *L)
@@ -550,7 +580,10 @@ static int classic_terrain_at(lua_State *L)
 static int classic_build_check(lua_State *L)
 {
     need_generator(L, "build_check");
-    return game_result(L, mapgen_build_check());
+    watchdog_pause();
+    int16_t v = mapgen_build_check();
+    watchdog_resume();
+    return game_result(L, v);
 }
 
 static int32_t arg32(lua_State *L, int i)
@@ -723,7 +756,8 @@ extern "C" Script *script_new(const ScriptLimits *limits, uint64_t seed)
     Script *s = (Script *)calloc(1, sizeof(Script));
     if (!s)
         return nullptr;
-    s->budget = limits && limits->instructions ? limits->instructions : SCRIPT_INSTRUCTIONS_DEFAULT;
+    s->time_limit = limits && limits->milliseconds ? limits->milliseconds : SCRIPT_MILLISECONDS_DEFAULT;
+    s->budget = s->time_limit * INSTRUCTIONS_PER_MS;
     s->memory_cap = limits && limits->memory ? limits->memory : SCRIPT_MEMORY_DEFAULT;
     s->print_left = limits && limits->print ? limits->print : SCRIPT_PRINT_DEFAULT;
     s->module_ref = LUA_NOREF;

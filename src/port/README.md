@@ -26,7 +26,8 @@ Around that machine sit OpenCol's own additions, each built so that the classic 
 - `side_tables.cpp`, `side_tables.h`: OpenCol's side tables: rows kept beside the units, colonies and settlements, their registry, their hooks and their records in a saved game; the entities' ids.
 - `rules.cpp`, `rules.h`: the rule options (docs/proposals/rule-options.md): their table, the game's values that `rule()` answers and the chosen ones a new game takes (OPENCOL.INI's `[Rules]`), and their RULE record in a saved game.
 - `random_streams.cpp`, `random_streams.h`: OpenCol's own random numbers, PCG32 streams kept in a side table, so a feature never draws from the original's `rand()`.
-- `script.cpp`, `script.h`: Lua scripts in a sandbox (docs/scripting.md): five of Lua's libraries and nothing that reaches files, the system or other code, text only, memory capped, instructions counted, `print` to the log, and an rng of the script's own; for a map generator the table `classic` (the original's generation calls, through mapgen.h); the only file that includes Lua's headers (third_party/lua). Nothing in the classic game calls it.
+- `script.cpp`, `script.h`: Lua scripts in a sandbox (docs/scripting.md): five of Lua's libraries and nothing that reaches files, the system or other code, text only, memory capped, a time limit per run (watchdog.h), `print` to the log, and an rng of the script's own; for a map generator the table `classic` (the original's generation calls, through mapgen.h); the only file that includes Lua's headers (third_party/lua). Nothing in the classic game calls it.
+- `watchdog.cpp`, `watchdog.h`: a time limit on what a thread runs: a thread of its own that, when the time is up, stops the armed thread where it is (a signal on POSIX, suspended on Windows) and calls back, as script.cpp's scripts need without a count hook slowing every instruction; the game's own waits paused out.
 - `mapgen.cpp`, `mapgen.h`: the New World's generator, chosen: build_map(0)'s block by the original's code (the default), by the same code through the generators' interface (`classic-cpp`), or by a Lua script; the interface hands a generator the planes, the original's `rand()` (its state taken and handed back with its count), the calls the original's block makes, and writes back what the block leaves in the memory (docs/proposals/map-generators.md). Chosen by OPENCOL_MAP_GENERATOR only, for now.
 - `game_limits.cpp`, `game_limits.h`: the game's limits named once (`g_limits`), each table's room, and the calls that raise them.
 - `canvas.cpp`, `canvas.h`: the wide view: canvases larger than 64 KB named by a tagged port, map mode and page mode, the screen size and its safe point, the display settings the window reads, the flat rectangle operations, and the canvas selftest; canvas.h also declares settings.cpp's, saves.cpp's and map_pan.cpp's calls.
@@ -311,13 +312,18 @@ PURE_DRAW, GiveBack, BorrowedRecords and DrawCheck (classes and macros in the he
 
 ### script.h: Lua scripts in a sandbox
 
-- `script_new`, `script_close`: a sandboxed Lua state with its limits (memory, instructions, print; 0 the defaults) and its rng's seed, and its end. (start here)
+- `script_new`, `script_close`: a sandboxed Lua state with its limits (memory, milliseconds per run, print; 0 the defaults) and its rng's seed, and its end. (start here)
 - `script_load`: a script's text (never bytecode) loaded under its chunk name and its top level run; a table it returns is where `script_call` looks first.
 - `script_call`: a function of the script called by name with integers.
 - `script_results`, `script_result_type`, `script_result_int`, `script_result_number`, `script_result_string`: the last load's or call's results.
 - `script_error`: its error for the player, one line ("pangaea.lua:12: ..."); the log has the stack.
 - `script_memory`: the bytes the state uses.
 - `script_open_classic`: the table `classic` opened in a state, for a map generator: the original's generation calls, which work only while build_map runs that generator, and C's integer arithmetic (`i16`, `i8`, `div`, `mod`, `sar`).
+
+### watchdog.h: a time limit on what a thread runs
+
+- `watchdog_arm`, `watchdog_disarm`: this thread armed for so many milliseconds, a callback called once when they are up, with the thread stopped wherever it is (only what is safe in a signal handler); and the arming ended. One thread at a time. (start here)
+- `watchdog_pause`, `watchdog_resume`: the time between them not counted (the game's own work inside a script's run).
 
 ### mapgen.h: the New World's generator, chosen
 

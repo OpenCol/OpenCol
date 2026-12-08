@@ -3,8 +3,8 @@
  * A script may come from a download, so it is untrusted: it gets Lua's base (without load,
  * loadfile, dofile and collectgarbage), string (without dump), table, math (without random and
  * randomseed) and utf8, and nothing else: no files, no clock, no system, no require. Only text is
- * loaded, never precompiled bytecode. Its memory is capped and its run counted in VM
- * instructions: over either, it stops with an error, and the program goes on.
+ * loaded, never precompiled bytecode. Its memory is capped and each run has a time limit: over
+ * either, it stops with an error, and the program goes on.
  *
  * Its chance is its own: `rng:int(lo, hi)` and `rng:chance(pct)`, a PCG32 seeded by the caller.
  * It never draws from the original's rand() nor from random_streams.h, so running a script
@@ -24,15 +24,15 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define SCRIPT_MEMORY_DEFAULT       (64u << 20)  /* bytes: a script's whole heap */
-#define SCRIPT_INSTRUCTIONS_DEFAULT 500000000ull /* VM instructions a load or a call may run */
-#define SCRIPT_PRINT_DEFAULT        (64u << 10)  /* bytes print() may write to the log, in all */
+#define SCRIPT_MEMORY_DEFAULT       (64u << 20) /* bytes: a script's whole heap */
+#define SCRIPT_MILLISECONDS_DEFAULT 5000u       /* the time a load or a call may take */
+#define SCRIPT_PRINT_DEFAULT        (64u << 10) /* bytes print() may write to the log, in all */
 
 typedef struct Script Script;
 
 /* a script's limits; 0 in a field is its default */
 typedef struct ScriptLimits {
-    uint64_t instructions; /* per script_load or script_call, counted in steps of 1000 */
+    uint32_t milliseconds; /* per script_load or script_call (docs/scripting.md, Limits) */
     uint32_t memory;       /* bytes */
     uint32_t print;        /* bytes */
 } ScriptLimits;
@@ -44,7 +44,7 @@ enum ScriptStatus {
     SCRIPT_ERR_BYTECODE, /* precompiled Lua, refused */
     SCRIPT_ERR_RUN,      /* an error while it ran (Lua's error(), a nil indexed, ...) */
     SCRIPT_ERR_MEMORY,   /* over its memory */
-    SCRIPT_ERR_BUDGET,   /* over its instructions */
+    SCRIPT_ERR_BUDGET,   /* over its time */
     SCRIPT_ERR_FUNCTION  /* no function of that name */
 };
 
