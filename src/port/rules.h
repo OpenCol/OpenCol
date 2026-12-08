@@ -58,6 +58,11 @@ enum Rule {
      * Hardy Pioneer) and 20 tools, the square becomes the forest of its land; a road stays. 0, the
      * original's: a forest once cleared never grows back (issue #58) */
     RULE_PIONEERS_PLANT_FOREST = 12,
+    /* 1: the game's limits raised past the DOS memory's (game_limits.cpp, limits_follow_rules):
+     * 1,000 units (992 for the computer players and the natives), 500 a European nation, 100
+     * colonies, 50 a nation. 0, the original's: 300 units (292), 200 a nation, 48 colonies, 38 a
+     * nation (OPCOL-85) */
+    RULE_RAISED_LIMITS = 13,
 };
 
 /* what an option changes, which decides whether a saved game needs it (rules-plan.md):

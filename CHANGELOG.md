@@ -355,6 +355,19 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
     computer players never plant.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it on*: `pioneers-plant-forest = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
+- **raised-limits** (off at first; the default is for the community to decide): a game holds
+  1,000 units and 100 colonies. (next)
+  - *Why*: the original's limits come from its DOS memory, not its design: 300 units in all (the
+    computer players and the natives stop at 292), 200 a nation, 48 colonies in all and 38 a
+    nation. A long game, or a big map, reaches them: "too many units" or "too many colonies",
+    and nothing more is built.
+  - *With it on*: 1,000 units in all (992 for the computer players and the natives), 500 a
+    European nation, 100 colonies in all and 50 a nation. Native settlements and trade routes
+    are as before.
+  - *What changes for the computer players*: they found colonies and raise units up to the new
+    limits too, so they grow further than in the original.
+  - A saved game with it on loads only in an OpenCol that has it, and never in the 1994 game.
+  - *Turn it on*: `raised-limits = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 
 ## By release
 

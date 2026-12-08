@@ -2,9 +2,16 @@
 #define MSC_IMPL
 #include "port.h"
 #include "debug_env.h"
+#include "rules.h"
 
 const Limits g_limits_original = {300, 292, 200, 48, 38, 84, 12, 58, 72, 12000L};
 Limits g_limits = g_limits_original;
+/* units, the computer's (8 kept for the humans, as the original), a nation's; colonies, a nation's.
+ * The rest is the original's: only the units and the colonies follow the option */
+constexpr int16_t RAISED_UNITS = 1000, RAISED_UNITS_PER_NATION = 500, RAISED_COLONIES = 100,
+                  RAISED_COLONIES_PER_NATION = 50;
+const Limits g_limits_raised = {RAISED_UNITS, (int16_t)(RAISED_UNITS - 8), RAISED_UNITS_PER_NATION, RAISED_COLONIES,
+                                RAISED_COLONIES_PER_NATION, 84, 12, 58, 72, 12000L};
 
 /* what each table can hold: a native table's room (dgroup.h), else the original's length */
 enum {
@@ -56,4 +63,30 @@ extern "C" int port_set_map(int16_t w, int16_t h)
     g_limits.map_cells =
         (int32_t)w * h > g_limits_original.map_cells ? (int32_t)w * h : g_limits_original.map_cells;
     return 1;
+}
+
+static_assert(RAISED_UNITS <= (int)ROOM_UNITS && RAISED_UNITS_PER_NATION <= (int)ROOM_UNITS_PER_NATION
+                  && RAISED_COLONIES <= (int)ROOM_COLONIES,
+              "the raised limits fit their tables");
+
+/* the units' and colonies' limits of a set into g_limits */
+static void take_limits(const Limits &l)
+{
+    g_limits.units = l.units;
+    g_limits.units_computer = l.units_computer;
+    g_limits.units_per_nation = l.units_per_nation;
+    g_limits.colonies = l.colonies;
+    g_limits.colonies_per_nation = l.colonies_per_nation;
+}
+
+void limits_follow_rules(void)
+{
+    static bool raised; /* g_limits holds the raised ones: the option's, taken back at 0 */
+    if (rule(RULE_RAISED_LIMITS)) {
+        take_limits(g_limits_raised);
+        raised = true;
+    } else if (raised) {
+        take_limits(g_limits_original);
+        raised = false;
+    }
 }
