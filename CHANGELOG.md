@@ -51,7 +51,7 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   Macs 0.2)
 - **A Linux download**: `opencol-VERSION-linux-x64.tar.gz` with every release, for x86-64 with
   glibc 2.29 or later (Ubuntu 20.04, Debian 11, Fedora 30 and later). It carries SDL3 inside
-  and uses X11 or Wayland, ALSA or PulseAudio. Unpack it into your game's folder. (next)
+  and uses X11 or Wayland, ALSA or PulseAudio. Unpack it into your game's folder. (0.15)
 - **In a window or full screen**: F11 or Alt+Enter switches. (0.1)
 - **One file**: the program carries everything it needs. (0.3.1)
 - **Start it from anywhere**: the first time it asks for your game's folder, with your system's
@@ -101,7 +101,7 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   the map was zoomed or panned off the game's own view, the row lit up and the row a click took
   was not the one under the pointer, often the one above, by an amount that changed with the
   map. They now stay where the game draws them, as every other popup does. A fix of OpenCol's
-  own World View; nothing to turn off. (next) (#1)
+  own World View; nothing to turn off. (0.15) (#1)
 - **Follow the Active Unit**: in Settings > Display, the World View centres on the active unit
   each time it is chosen or moves, on screen or not. Off at first (`follow-unit = on` in
   `OPENCOL.INI`'s `[Display]`). (0.12)
@@ -279,12 +279,12 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   picks it; the original's own code stays the default. (0.14)
 - **Classic (Lua) is faster**: it keeps the land's height in a Lua table instead of asking the
   game for each square, about 10% less time per map, and still makes exactly the original's
-  map. (next)
+  map. (0.15)
 - **Scripts run about a third faster** (addition): a script's limit is now its time, 5 seconds
   per run (the game's loading screen not counted), watched from a thread of its own, in place of
   a count of its instructions, which in Lua 5.4 slowed every instruction. Classic (Lua) takes
   about 23 ms instead of 38 on a 120 x 150 map; an endless loop is still stopped, with "the
-  script ran too long (more than 5000 ms)". (next)
+  script ran too long (more than 5000 ms)". (0.15)
 
 ## The map editor
 
@@ -374,7 +374,7 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it on*: `pioneers-plant-forest = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 - **raised-limits** (on at first): a game holds
-  1,000 units and 100 colonies. (next)
+  1,000 units and 100 colonies. (0.15)
   - *Why*: the original's limits come from its DOS memory, not its design: 300 units in all (the
     computer players and the natives stop at 292), 200 a nation, 48 colonies in all and 38 a
     nation. A long game, or a big map, reaches them: "too many units" or "too many colonies",
@@ -391,6 +391,8 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
 
 ## By release
 
+- **0.15.0** (2026-12-12): raised limits, 1,000 units and 100 colonies (`raised-limits`, on at first);
+  a Linux download; faster scripts and Classic (Lua); lists over the World View follow the pointer.
 - **0.14.0** (2026-11-22): map generators, the groundwork; Classic (Lua), the original's New
   World generator rewritten in Lua and proven identical (neither a player's choice yet).
 - **0.13.0** (2026-11-21): a rule option for pioneers to plant forest on cleared land
