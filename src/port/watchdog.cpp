@@ -86,6 +86,23 @@ static int64_t ticks(Clock::time_point t)
     return (int64_t)t.time_since_epoch().count();
 }
 
+/* wait on the condition variable until t on the steady clock, at most 100 ms at a time, through
+ * the system clock: libstdc++ waits on the steady clock with pthread_cond_clockwait, which needs
+ * glibc 2.30, and the Linux release runs on glibc 2.29 (tools/release.sh checks it). dog_main
+ * reads the steady clock again after every wake, so a jump of the system clock only wakes it
+ * early or by up to 100 ms late. */
+static void wait_until(Dog *d, std::unique_lock<std::mutex> &lk, Clock::time_point t)
+{
+    Clock::duration left = t - Clock::now();
+    if (left <= Clock::duration::zero())
+        return;
+    if (left > std::chrono::milliseconds(100))
+        left = std::chrono::milliseconds(100);
+    d->cv.wait_until(lk,
+                     std::chrono::system_clock::now()
+                         + std::chrono::duration_cast<std::chrono::system_clock::duration>(left));
+}
+
 static void dog_main(Dog *d)
 {
     std::unique_lock<std::mutex> lk(d->mu);
@@ -96,18 +113,18 @@ static void dog_main(Dog *d)
         }
         Clock::time_point now = Clock::now();
         if (now < d->deadline) {
-            d->cv.wait_until(lk, d->deadline);
+            wait_until(d, lk, d->deadline);
             continue;
         }
         /* the deadline moved on by the pauses: while one goes on, look again a little later */
         int64_t from = d->pause_from.load();
         if (from) {
-            d->cv.wait_for(lk, std::chrono::milliseconds(10));
+            wait_until(d, lk, Clock::now() + std::chrono::milliseconds(10));
             continue;
         }
         Clock::time_point due = d->deadline + Clock::duration(d->paused_ticks.load());
         if (now < due) {
-            d->cv.wait_until(lk, due);
+            wait_until(d, lk, due);
             continue;
         }
         d->fired = true;
