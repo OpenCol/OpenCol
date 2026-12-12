@@ -315,9 +315,11 @@ if want linux; then
         esac
     done
 fi
+# (llvm-mingw's own libc++abi keeps the paths it was built at, on its project's runner:
+# /Users/runner/work/llvm-mingw/..., which on a GitHub Mac runner is under $HOME too; not ours)
 for f in "$OUT"/*/opencol "$OUT"/*/opencol.exe; do
     [ -f "$f" ] || continue
-    if strings "$f" | grep -q -e "$HOME" -e /private/tmp; then
+    if strings "$f" | grep -v -e /work/llvm-mingw/llvm-mingw/ | grep -q -e "$HOME" -e /private/tmp; then
         echo "release: $f names a local path" >&2
         exit 1
     fi
