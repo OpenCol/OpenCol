@@ -73,7 +73,7 @@ game's text file through `show_text_dialog` and its variants with a speaker (`po
 - `orders_hold`: the active unit does nothing more this turn.
 - `orders_sentry`, `orders_fortify`: sentry; fortify, which first asks when the unit stands next to a colony of a nation the player has a peace treaty with, and breaks the treaty if the player goes on.
 - `clear_selected_orders`: clears the active unit's orders.
-- `orders_build`: found a colony (after the checks: not after independence, the colony limits, not at sea, not next to a colony or a colony being founded, not on mountains, and warnings about no access to the sea and, on the two easiest levels, poor land or no forest), or join the player's colony the unit stands in.
+- `orders_build`: found a colony (after the checks: not after the Declaration (with the rule option colonies-after-independence, only until the war is won: `independence_bars_colonies`), the colony limits, not at sea, not next to a colony or a colony being founded, not on mountains, and warnings about no access to the sea and, on the two easiest levels, poor land or no forest), or join the player's colony the unit stands in.
 - `orders_clear`, `orders_road`: plow or clear the forest (refused on plowed land); build a road (refused on a road or a colony). On a tribe's land (for clearing, only a forest), a tribe at peace with the player first asks to be paid: paying takes the gold and settles the claim, refusing stops the unit.
 - `orders_load`, `orders_unload`: load or unload the active ship or wagon train in the colony it stands in.
 - `orders_overboard`: lists the active ship's cargo and dumps the goods chosen.

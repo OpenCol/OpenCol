@@ -1367,3 +1367,17 @@ int16_t independence_bars_europe(int16_t nation)
     else
         return 1; /* the original's */
 }
+
+/* opencol: whether the Declaration keeps the human from founding a colony or joining one
+ * (orders_build). The original: from the Declaration to the end of the game, its message
+ * NOCOLONIESEITHER saying "during the War of Independence" even once the war is won. With the
+ * rule option colonies-after-independence (rules.h, OPCOL-102) only until the war is won. */
+int16_t independence_bars_colonies(void)
+{
+    if ((g_game.game_flags & GAMEFLAG_INDEPENDENCE) == 0)
+        return 0;
+    if (rule(RULE_COLONIES_AFTER_INDEPENDENCE))
+        return (g_game.game_flags & GAMEFLAG_REVOLUTION_WON) == 0;
+    else
+        return 1; /* the original's */
+}
