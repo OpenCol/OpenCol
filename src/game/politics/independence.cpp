@@ -1350,3 +1350,20 @@ void liberty_declared(void)
         return;
     revolution();
 }
+
+/* opencol: whether the Declaration keeps nation's ships from sailing to Europe (EUROPENOTLEAVE:
+ * Orders > Sail to Europe, the Go to port list's Europe, the high seas and a go-to ending on a sea
+ * lane). The original: from the Declaration to the end of the game, for every nation, its message
+ * saying "for the duration of the War of Independence" even once the war is won. With the rule
+ * option europe-after-independence (rules.h, OPCOL-103) a human's ships sail again once the war is
+ * won; the computer players' stay as the original's. */
+int16_t independence_bars_europe(int16_t nation)
+{
+    if ((g_game.game_flags & GAMEFLAG_INDEPENDENCE) == 0)
+        return 0;
+    if (rule(RULE_EUROPE_AFTER_INDEPENDENCE) && nation >= 0 && nation < NATION_EUROPEAN_COUNT
+        && nation_is_human(nation))
+        return (g_game.game_flags & GAMEFLAG_REVOLUTION_WON) == 0;
+    else
+        return 1; /* the original's */
+}

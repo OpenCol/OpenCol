@@ -215,6 +215,7 @@ closed:
     hammers-and-bells-carry-over = 1
     pioneers-plant-forest = 0
     raised-limits = 1
+    europe-after-independence = 1
 
 A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next start.
 
@@ -248,6 +249,10 @@ A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next star
 - **raised-limits** (on at first): a game holds up to 2,000 units (1,000 a nation) and 100
   colonies (50 a nation). The original stops at 300 units (200 a nation) and 48 colonies (38 a
   nation), the limits of its DOS memory. The computer players grow up to the new limits too.
+- **europe-after-independence** (on at first): once the War of Independence is won and you
+  keep playing, your ships can sail to Europe and back again. The original refuses for the rest
+  of the game, saying ships cannot sail to Europe "for the duration of the War of Independence"
+  even after the war is over. During the war nothing changes.
 
 The next new game takes those options and keeps them to its end: its saved games
 carry them, and loading one plays by them, whatever `OPENCOL.INI` says by then. A 1994 saved game
