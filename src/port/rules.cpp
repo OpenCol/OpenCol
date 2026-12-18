@@ -41,6 +41,10 @@ static const RuleInfo k_rules[] = {
     {RULE_RAISED_LIMITS, "raised-limits", 2, 1, RULE_SIMULATION,
      "The game holds up to 2,000 units (1,000 a nation) and 100 colonies (50 a nation). The original "
      "stops at 300 units (200 a nation) and 48 colonies (38 a nation), its DOS memory's limits."},
+    {RULE_EUROPE_AFTER_INDEPENDENCE, "europe-after-independence", 2, 1, RULE_SIMULATION,
+     "Once the War of Independence is won, ships may sail to Europe and back again. The original "
+     "refuses it from the Declaration to the end of the game, saying ships cannot sail to Europe "
+     "for the duration of the war, even after it is over."},
 };
 enum { N_RULES = sizeof k_rules / sizeof k_rules[0] };
 /* each option's value, by its place in the table; 0 is the original's (zeroed as a static) */

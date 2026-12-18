@@ -717,7 +717,9 @@ void orders_road(void)
 
 void orders_europe(void)
 {
-    if (g_game.game_flags & GAMEFLAG_INDEPENDENCE) {
+    /* opencol: the original's test was the Declaration's flag alone; with the rule option
+     * europe-after-independence Europe opens again once the war is won (politics/independence.cpp) */
+    if (independence_bars_europe(unit_nation(g_game.selected_unit))) {
         show_text_dialog(LIT("EUROPENOTLEAVE"));
         return;
     }
@@ -1020,7 +1022,7 @@ void orders_port(void)
     u = g_game.selected_unit;
     colony = ask_port(u, -1, 1, 0);
     if (colony == 999) {
-        if (g_game.game_flags & GAMEFLAG_INDEPENDENCE)
+        if (independence_bars_europe(unit_nation(u))) /* opencol: the flag alone in the original */
             show_text_dialog(LIT("EUROPENOTLEAVE"));
         else
             set_course_for_europe(u);

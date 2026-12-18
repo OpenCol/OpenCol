@@ -5,6 +5,7 @@
 #include "units/units.h"
 #include "europe/europe.h"
 #include "map/map.h"
+#include "politics/politics.h"
 #include "ui/ui.h"
 #include "view/view.h"
 
@@ -218,7 +219,8 @@ int16_t execute_move_unit(int16_t dx, int16_t dy)
             break;
         case MOVE_REASON_MAP_EDGE:
         case MOVE_REASON_HIGH_SEAS:
-            if (g_game.game_flags & GAMEFLAG_INDEPENDENCE) {
+            /* opencol: the flag alone in the original (europe-after-independence) */
+            if (independence_bars_europe(unit_nation(g_game.selected_unit))) {
                 show_text_dialog(LIT_AT("EUROPENOTLEAVE", 0x13fd));
                 reply = 2;
             } else {

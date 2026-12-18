@@ -367,7 +367,7 @@ void perform_orders_move_to(int16_t u)
             if (terrain_at(g_units[u].x, g_units[u].y) == TERRAIN_SEA_LANE && g_units[u].orders != 12
                 && ((g_game.turn_nation < NATION_EUROPEAN_COUNT && nation_is_human(g_game.turn_nation))
                     || g_units[u].mission == AIM_TO_EUROPE)
-                && ((g_game.game_flags & GAMEFLAG_INDEPENDENCE) == 0
+                && (!independence_bars_europe(unit_nation(u)) /* opencol: the flag alone in the original */
                     || (g_game.turn_nation == g_game.mother_country_idx
                         && g_units[u].type == UNIT_MAN_O_WAR))) {
                 g_game.selected_unit = u;

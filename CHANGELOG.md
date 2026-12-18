@@ -321,7 +321,7 @@ default, and a line you have set is never changed. A new game keeps the options 
 with, in its saved games too; a 1994 saved game plays by the original's rules.
 
 - **Each option has its own default**, decided with the community: a new `OPENCOL.INI` has
-  custom-house-obeys-boycotts, hammers-and-bells-carry-over and raised-limits on, the others off. Your own
+  custom-house-obeys-boycotts, hammers-and-bells-carry-over, raised-limits and europe-after-independence on, the others off. Your own
   lines stay as they are. (0.10)
 
 - **custom-house-obeys-boycotts** (on at first, 0.10): a Custom House keeps a boycotted good
@@ -398,6 +398,21 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - An `OPENCOL.INI` without a `raised-limits` line gets one at 1 at the next start, so new games
     are raised unless you say otherwise.
   - *Turn it off*: `raised-limits = 0` in `OPENCOL.INI`'s `[Rules]`, before a new game.
+- **europe-after-independence** (on at first; the default is for the community to decide): ships
+  sail to Europe again once the War of Independence is won. (next, OPCOL-103)
+  - *Why*: the original closes Europe from the Declaration to the end of the game. Winning the
+    war and choosing to keep playing left Europe closed for good, with a message saying ships
+    cannot sail "for the duration of the War of Independence" although the war was over.
+  - *With it on*: once the King gives up, your ships sail to Europe from the high seas, from
+    Orders > Sail to Europe, from the Go to port list's Europe and at the end of a go-to on a sea
+    lane, and back. During the war Europe stays closed. The computer players' ships stay as in
+    the original.
+  - *Not changed*: Europe's own turn stays as after the Declaration: prices do not drift back,
+    no new colonists appear on the docks from crosses, and the King no longer raises taxes; the
+    tax rate stays where it was at the Declaration.
+  - A saved game with it on loads only in an OpenCol that has it.
+  - *Turn it off*: `europe-after-independence = 0` in `OPENCOL.INI`'s `[Rules]`, before a new
+    game.
 
 ## By release
 

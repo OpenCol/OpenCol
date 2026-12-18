@@ -61,6 +61,7 @@ The folder also holds the small helpers the whole game uses for the nations: the
 - `buy_mercs`: before the war, by chance, a European nation offers mercenaries for gold; bought, they land with `allied_invasion`.
 - `rebel_check`: each nation's turn: before the war, the nation's rebel support; for the player also the King's edicts, the sentiment, the War of Succession at 50%, and a message at each step of 10% up or down; during the war, `revolution_check` for the player and the Crown. (start here)
 - `liberty_declared`: the menu's Declare Independence: refused during the war or under 50% sentiment, asks to confirm, then `revolution`. (start here)
+- `independence_bars_europe`: whether the Declaration keeps a nation's ships from Europe (EUROPENOTLEAVE). The original: to the end of the game; with the rule option europe-after-independence a human's only until the war is won. (opencol, OPCOL-103)
 
 ### nations.cpp: names and treaties
 - `get_treaty`, `set_treaty`: the treaty bits one nation or tribe holds towards another.
