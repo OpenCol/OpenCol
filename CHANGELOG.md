@@ -374,14 +374,19 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it on*: `pioneers-plant-forest = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 - **raised-limits** (on at first): a game holds
-  1,000 units and 100 colonies. (0.15)
+  2,000 units and 100 colonies. (0.15; 2,000 units, 1,000 a nation, next)
   - *Why*: the original's limits come from its DOS memory, not its design: 300 units in all (the
     computer players and the natives stop at 292), 200 a nation, 48 colonies in all and 38 a
     nation. A long game, or a big map, reaches them: "too many units" or "too many colonies",
     and nothing more is built.
-  - *With it on*: 1,000 units in all (992 for the computer players and the natives), 500 a
+  - *With it on*: 2,000 units in all (1,992 for the computer players and the natives), 1,000 a
     European nation, 100 colonies in all and 50 a nation. Native settlements and trade routes
     are as before.
+  - *Why 2,000 (next)*: 0.15's 1,000 units, 500 a nation, ran short in a big game: to win the
+    war of independence every port must be held against the Crown's army, and with many
+    colonies their garrisons alone pass 500. A turn's time grows with the units (about 0.6 s at
+    2,600 in `tools/bench_limits.py`), and the tables hold 3,999. A game saved with the option
+    from 0.15 plays on under the new limits.
   - *What changes for the computer players*: they found colonies and raise units up to the new
     limits too, so they grow further than in the original.
   - A saved game with it on loads only in an OpenCol that has it, and never in the 1994 game.

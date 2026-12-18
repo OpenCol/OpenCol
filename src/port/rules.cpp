@@ -39,7 +39,7 @@ static const RuleInfo k_rules[] = {
      "takes as long as clearing that forest and 20 tools, and a road stays. The original never "
      "lets a cleared forest grow back."},
     {RULE_RAISED_LIMITS, "raised-limits", 2, 1, RULE_SIMULATION,
-     "The game holds up to 1,000 units (500 a nation) and 100 colonies (50 a nation). The original "
+     "The game holds up to 2,000 units (1,000 a nation) and 100 colonies (50 a nation). The original "
      "stops at 300 units (200 a nation) and 48 colonies (38 a nation), its DOS memory's limits."},
 };
 enum { N_RULES = sizeof k_rules / sizeof k_rules[0] };
