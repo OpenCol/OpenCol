@@ -203,6 +203,11 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   the boycotted good at a colony stop, as unloading by hand does. The original never unloaded it
   and carried it for good. In Europe it stays aboard, unsold, while the boycott lasts. Always on,
   not a rule option. (0.9)
+- **Bartered goods fill one hold**: goods a ship or wagon train takes in barter in a foreign
+  colony (with Jan de Witt) top up a hold that already carries them, as every other way of
+  loading does. The original wrote them over the traded hold, so a galleon with 50 trade goods
+  aboard could leave with two part-full holds of trade goods. Always on, not a rule option.
+  **(next)**
 - **Route ended**: a human's wagon train or ship that stops following its trade route says so
   on the message line, with the colony it is at or near and the reason: *no way to* the next
   stop, the *way blocked* (every square beside it taken, or its step refused), or *its next stop

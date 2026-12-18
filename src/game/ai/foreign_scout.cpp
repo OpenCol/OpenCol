@@ -202,8 +202,13 @@ int16_t foreign_cargo(int16_t u)
     if (sel > 2)
         return res;
     if (sel == 1) {
-        set_cargo(u, hold, offer);
-        set_cargo_amount(u, hold, most);
+        /* opencol: the goods taken in barter are stowed like any other load, topping up a hold
+         * that already carries them before taking the emptied one. The
+         * original wrote them over the traded hold, leaving two part-full holds of one goods
+         * that no other way of loading makes. A hold freed this way could already be had by
+         * unloading and loading again in the player's own colony. */
+        unload_cargo(u, hold);
+        stow_cargo(u, offer, most);
     } else {
         unload_cargo(u, hold);
         g_nations[who].gold += profit;
