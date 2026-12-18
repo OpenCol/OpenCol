@@ -46,6 +46,7 @@ void revolution_check(int16_t nation);
 void buy_mercs(void);
 void rebel_check(int16_t nation);
 void liberty_declared(void);
+int16_t independence_bars_colonies(void);
 int16_t independence_bars_europe(int16_t nation);
 
 /* politics/nations.cpp */

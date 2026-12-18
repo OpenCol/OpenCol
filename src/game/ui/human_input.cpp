@@ -744,7 +744,9 @@ void orders_build(void)
     uz = g_game.selected_unit;
     cl = find_colony(g_units[uz].x, g_units[uz].y);
     unit_id = uz;
-    if (g_game.game_flags & GAMEFLAG_INDEPENDENCE) {
+    /* opencol: the original's test was the Declaration's flag alone; with the rule option
+     * colonies-after-independence the ban ends when the war is won (politics/independence.cpp) */
+    if (independence_bars_colonies()) {
         popm(LIT("NOCOLONIESEITHER"), DUDE_MILITARY);
         return;
     }

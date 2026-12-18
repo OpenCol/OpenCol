@@ -215,6 +215,7 @@ closed:
     hammers-and-bells-carry-over = 1
     pioneers-plant-forest = 0
     raised-limits = 1
+    colonies-after-independence = 1
     europe-after-independence = 1
 
 A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next start.
@@ -249,6 +250,10 @@ A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next star
 - **raised-limits** (on at first): a game holds up to 2,000 units (1,000 a nation) and 100
   colonies (50 a nation). The original stops at 300 units (200 a nation) and 48 colonies (38 a
   nation), the limits of its DOS memory. The computer players grow up to the new limits too.
+- **colonies-after-independence** (on at first): once the War of Independence is won, Build
+  Colony (**B**) founds a colony, or joins a unit to one, again. During the war it is still
+  refused. The original refuses it from the Declaration to the end of the game ("New colonies
+  can't be founded during the War of Independence"), even once the war is over.
 - **europe-after-independence** (on at first): once the War of Independence is won and you
   keep playing, your ships can sail to Europe and back again. The original refuses for the rest
   of the game, saying ships cannot sail to Europe "for the duration of the War of Independence"

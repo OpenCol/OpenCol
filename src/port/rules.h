@@ -63,7 +63,11 @@ enum Rule {
      * colonies, 50 a nation. 0, the original's: 300 units (292), 200 a nation, 48 colonies, 38 a
      * nation (OPCOL-85). 1 by default */
     RULE_RAISED_LIMITS = 13,
-    /* (14: colonies-after-independence, on its way (OPCOL-102): never another's) */
+    /* 1: once the War of Independence is won (GAMEFLAG_REVOLUTION_WON) a human may found new
+     * colonies and join units to colonies again (Build Colony, B: orders_build,
+     * independence_bars_colonies). 0, the original's: NOCOLONIESEITHER refuses it from the
+     * Declaration to the end of the game, the war won or not (OPCOL-102). 1 by default */
+    RULE_COLONIES_AFTER_INDEPENDENCE = 14,
     /* 1: once the War of Independence is won (GAMEFLAG_REVOLUTION_WON) a human's ships may sail to
      * Europe and back again (independence_bars_europe: Orders > Sail to Europe, the port list's
      * Europe, the high seas, a go-to ending on a sea lane). 0, the original's: EUROPENOTLEAVE

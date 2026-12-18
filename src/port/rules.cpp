@@ -41,6 +41,10 @@ static const RuleInfo k_rules[] = {
     {RULE_RAISED_LIMITS, "raised-limits", 2, 1, RULE_SIMULATION,
      "The game holds up to 2,000 units (1,000 a nation) and 100 colonies (50 a nation). The original "
      "stops at 300 units (200 a nation) and 48 colonies (38 a nation), its DOS memory's limits."},
+    {RULE_COLONIES_AFTER_INDEPENDENCE, "colonies-after-independence", 2, 1, RULE_SIMULATION,
+     "Once the War of Independence is won, new colonies may be founded and colonists may join "
+     "colonies again. The original refuses both from the Declaration to the end of the game, "
+     "saying no colonies can be founded during the war, even after it is over."},
     {RULE_EUROPE_AFTER_INDEPENDENCE, "europe-after-independence", 2, 1, RULE_SIMULATION,
      "Once the War of Independence is won, ships may sail to Europe and back again. The original "
      "refuses it from the Declaration to the end of the game, saying ships cannot sail to Europe "
