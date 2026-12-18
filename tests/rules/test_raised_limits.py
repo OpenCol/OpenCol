@@ -1,7 +1,7 @@
 """The rule option raised-limits (src/port/game_limits.cpp, limits_follow_rules; OPCOL-85).
 
 At 0 the game keeps the original's limits: 300 units (200 a nation), 48 colonies. At 1 a game
-holds 1,000 units (500 a nation) and 100 colonies (50 a nation). The game's rules decide them:
+holds 2,000 units (1,000 a nation) and 100 colonies (50 a nation). The game's rules decide them:
 a new game takes the chosen option, and a saved game brings its own back when loaded.
 """
 import ctypes
@@ -46,11 +46,11 @@ def test_the_original_limits_at_0():
 
 def test_units_past_300_at_1():
     with game(1) as g:
-        assert units_room(g) == 1000
+        assert units_room(g) == 2000
         fill(g, 240)
         n = g.game_record().unit_count
         assert n > 300, 'units past the original\'s 300: %d' % n
-        assert n <= 1000
+        assert n <= 2000
 
 
 def test_a_nation_past_200_units_at_1():
@@ -78,5 +78,5 @@ def test_a_loaded_game_brings_its_limits_back():
         assert units_room(g) == 300
         assert g.call('load_game_file', 'COLONY07.SAV') == 0
         assert g.lib.port_rule(RULE) == 1, 'the saved game plays by its rule'
-        assert units_room(g) == 1000, 'the saved game\'s rule raises them again'
+        assert units_room(g) == 2000, 'the saved game\'s rule raises them again'
         assert g.game_record().unit_count == n

@@ -8,7 +8,7 @@ const Limits g_limits_original = {300, 292, 200, 48, 38, 84, 12, 58, 72, 12000L}
 Limits g_limits = g_limits_original;
 /* units, the computer's (8 kept for the humans, as the original), a nation's; colonies, a nation's.
  * The rest is the original's: only the units and the colonies follow the option */
-constexpr int16_t RAISED_UNITS = 1000, RAISED_UNITS_PER_NATION = 500, RAISED_COLONIES = 100,
+constexpr int16_t RAISED_UNITS = 2000, RAISED_UNITS_PER_NATION = 1000, RAISED_COLONIES = 100,
                   RAISED_COLONIES_PER_NATION = 50;
 const Limits g_limits_raised = {RAISED_UNITS,
                                 (int16_t)(RAISED_UNITS - 8),

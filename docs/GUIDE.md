@@ -245,7 +245,7 @@ A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next star
   forest would (half for a Hardy Pioneer) and 20 tools, and the square becomes the forest of its
   land; a road stays. Plowed land is refused, and so is a colony's square. The original never
   lets a cleared forest grow back.
-- **raised-limits** (on at first): a game holds up to 1,000 units (500 a nation) and 100
+- **raised-limits** (on at first): a game holds up to 2,000 units (1,000 a nation) and 100
   colonies (50 a nation). The original stops at 300 units (200 a nation) and 48 colonies (38 a
   nation), the limits of its DOS memory. The computer players grow up to the new limits too.
 
