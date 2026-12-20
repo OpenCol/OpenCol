@@ -207,7 +207,7 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
   colony (with Jan de Witt) top up a hold that already carries them, as every other way of
   loading does. The original wrote them over the traded hold, so a galleon with 50 trade goods
   aboard could leave with two part-full holds of trade goods. Always on, not a rule option.
-  **(next)**
+  (0.16)
 - **Route ended**: a human's wagon train or ship that stops following its trade route says so
   on the message line, with the colony it is at or near and the reason: *no way to* the next
   stop, the *way blocked* (every square beside it taken, or its step refused), or *its next stop
@@ -380,7 +380,7 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it on*: `pioneers-plant-forest = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 - **raised-limits** (on at first): a game holds
-  2,000 units and 100 colonies. (0.15; 2,000 units, 1,000 a nation, next)
+  2,000 units and 100 colonies. (0.15; 2,000 units, 1,000 a nation, 0.16)
   - *Why*: the original's limits come from its DOS memory, not its design: 300 units in all (the
     computer players and the natives stop at 292), 200 a nation, 48 colonies in all and 38 a
     nation. A long game, or a big map, reaches them: "too many units" or "too many colonies",
@@ -388,7 +388,7 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - *With it on*: 2,000 units in all (1,992 for the computer players and the natives), 1,000 a
     European nation, 100 colonies in all and 50 a nation. Native settlements and trade routes
     are as before.
-  - *Why 2,000 (next)*: 0.15's 1,000 units, 500 a nation, ran short in a big game: to win the
+  - *Why 2,000 (0.16)*: 0.15's 1,000 units, 500 a nation, ran short in a big game: to win the
     war of independence every port must be held against the Crown's army, and with many
     colonies their garrisons alone pass 500. A turn's time grows with the units (about 0.6 s at
     2,600 in `tools/bench_limits.py`), and the tables hold 3,999. A game saved with the option
@@ -400,7 +400,7 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
     are raised unless you say otherwise.
   - *Turn it off*: `raised-limits = 0` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 - **colonies-after-independence** (on at first; the default is for the community to decide):
-  once the War of Independence is won, you may found new colonies again. (next, OPCOL-102)
+  once the War of Independence is won, you may found new colonies again. (0.16, OPCOL-102)
   - *Why*: the original refuses Build Colony from the Declaration to the end of the game, with
     "New colonies can't be founded during the War of Independence", even after the war is won
     and you keep playing. FreeCol's team counts that as a bug.
@@ -411,7 +411,7 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - *Turn it off*: `colonies-after-independence = 0` in `OPENCOL.INI`'s `[Rules]`, before a new
   game.
 - **europe-after-independence** (on at first; the default is for the community to decide): ships
-  sail to Europe again once the War of Independence is won. (next, OPCOL-103)
+  sail to Europe again once the War of Independence is won. (0.16, OPCOL-103)
   - *Why*: the original closes Europe from the Declaration to the end of the game. Winning the
     war and choosing to keep playing left Europe closed for good, with a message saying ships
     cannot sail "for the duration of the War of Independence" although the war was over.
@@ -428,6 +428,8 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
 
 ## By release
 
+- **0.16.0** (2026-12-20): after a won War of Independence, found colonies and sail to Europe
+  again (two rule options, on at first); raised-limits holds 2,000 units; bartered goods fill one hold.
 - **0.15.0** (2026-12-12): raised limits, 1,000 units and 100 colonies (`raised-limits`, on at first);
   a Linux download; faster scripts and Classic (Lua); lists over the World View follow the pointer.
 - **0.14.0** (2026-11-22): map generators, the groundwork; Classic (Lua), the original's New
