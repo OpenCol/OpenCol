@@ -105,9 +105,10 @@ Place menu, trade routes and boycotts, ships leaving an abandoned colony, Follow
 - **Show Hidden Terrain in the World View**: VIEW > Show Hidden Terrain takes the map apart a
   layer at a time, with the original's dissolve: the units, colonies and villages first, then
   the roads and resources, then the forests; it waits for a key and the H key puts the layers
-  back the same way. With the World View on (the first setting), the window kept showing its
-  own picture over those frames, so nothing on the map changed but the active unit's blinking.
-  It now dissolves the same stages over its own picture, at its own camera and scale. A fix of
+  back the same way. Choosing Show Hidden Terrain again while that restore still plays starts
+  it afresh. With the World View on (the first setting), the window kept showing its own
+  picture over those frames, so nothing on the map changed but the active unit's blinking. It
+  now dissolves the same stages over its own picture, at its own camera and scale. A fix of
   OpenCol's own World View; nothing to turn off. (next)
 - **Follow the Active Unit**: in Settings > Display, the World View centres on the active unit
   each time it is chosen or moves, on screen or not. Off at first (`follow-unit = on` in

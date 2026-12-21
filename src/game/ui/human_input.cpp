@@ -1069,6 +1069,7 @@ void map_frames(void)
     int16_t key;
     int16_t i;
 
+    world_view_hidden_begin(); /* opencol: start the world view's dissolve afresh (world_view.h) */
     for (i = 0; i <= 3; i++) {
         g_map_frame = i;
         world_view_hidden_frame(i); /* opencol: the world view's own dissolve (world_view.h) */
