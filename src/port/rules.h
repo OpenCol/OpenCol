@@ -74,6 +74,10 @@ enum Rule {
      * refuses it from the Declaration to the end of the game, the war won or not (OPCOL-103). 1 by
      * default */
     RULE_EUROPE_AFTER_INDEPENDENCE = 15,
+    /* 1: a trade route's pick-up stop tops up a part-full hold (perform_orders_route): it loads
+     * while a listed good is in stock and fits, not only while a hold is empty. 0, the
+     * original's: a unit whose every hold is in use loads nothing, part-full or not (issue #20) */
+    RULE_TRADEROUTE_TOPUP = 16,
 };
 
 /* what an option changes, which decides whether a saved game needs it (rules-plan.md):
