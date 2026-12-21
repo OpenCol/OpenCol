@@ -425,6 +425,16 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it off*: `europe-after-independence = 0` in `OPENCOL.INI`'s `[Rules]`, before a new
     game.
+- **traderoute-topup** (off at first; on is proposed, the default is for the community to
+  decide): a trade route's pick-up stop tops up a part-full hold, as loading by hand does.
+  (next, issue #20)
+  - *Why*: the original loads at a stop only while a hold is empty: it counts holds in use, not
+    tons. A caravel leaving one sugar stop with 100 + 24 takes nothing at the next sugar stop,
+    every cycle, though 76 tons fit. Wagon trains alike.
+  - *With it on*: the stop loads while a listed good is in stock and fits; a full unit loads
+    nothing. Only you give trade routes, so the computer players are not changed.
+  - A saved game with it on loads only in an OpenCol that has it.
+  - *Turn it on*: `traderoute-topup = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 
 ## By release
 

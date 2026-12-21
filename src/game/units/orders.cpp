@@ -506,7 +506,10 @@ void perform_orders_route(int16_t u, int16_t at_stop)
         }
     } else {
         loaded = 1;
-        while (unit_type_of(u).holds - g_units[u].cargo_count && loaded) {
+        /* opencol: traderoute-topup: a part-full hold is topped up; attempt_cargo_to_ship answers
+         * non-zero when nothing more fits, which ends the loop through loaded. The original
+         * loads only while a hold is empty */
+        while ((rule(RULE_TRADEROUTE_TOPUP) || unit_type_of(u).holds - g_units[u].cargo_count) && loaded) {
             memset(score, 0, 32);
             for (i = 0; i < 16; i++)
                 idx[i] = (uint8_t)i;

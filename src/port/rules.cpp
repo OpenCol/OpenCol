@@ -49,6 +49,9 @@ static const RuleInfo k_rules[] = {
      "Once the War of Independence is won, ships may sail to Europe and back again. The original "
      "refuses it from the Declaration to the end of the game, saying ships cannot sail to Europe "
      "for the duration of the war, even after it is over."},
+    {RULE_TRADEROUTE_TOPUP, "traderoute-topup", 2, 0, RULE_SIMULATION,
+     "A trade route's pick-up stop tops up a part-full hold, as loading by hand does. The original "
+     "loads nothing at a stop once every hold is in use, even with room left in one."},
 };
 enum { N_RULES = sizeof k_rules / sizeof k_rules[0] };
 /* each option's value, by its place in the table; 0 is the original's (zeroed as a static) */
