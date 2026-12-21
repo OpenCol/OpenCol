@@ -494,6 +494,12 @@ void perform_orders_route(int16_t u, int16_t at_stop)
             if (boycott(good) == 0)
                 while (find_cargo(u, good) >= 0)
                     attempt_cargo_to_europe(u, good, 0);
+        } else if (rule(RULE_TRADEROUTE_UNLOAD_CAP)) {
+            /* opencol: an unload that keeps goods aboard (the warehouse full) ends this good; the
+             * original's loop never ends once a hold stays */
+            while (find_cargo(u, good) >= 0)
+                if (attempt_cargo_to_colony(u, good, 0) != 0)
+                    break;
         } else
             while (find_cargo(u, good) >= 0)
                 attempt_cargo_to_colony(u, good, 0);

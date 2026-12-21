@@ -74,6 +74,12 @@ enum Rule {
      * refuses it from the Declaration to the end of the game, the war won or not (OPCOL-103). 1 by
      * default */
     RULE_EUROPE_AFTER_INDEPENDENCE = 15,
+    /* (16: traderoute-topup, on its way: never another's) */
+    /* 1: a trade route unloading at a colony (attempt_cargo_to_colony with the colony window
+     * closed) puts in only what the warehouse holds, food not capped; the rest stays aboard for
+     * the next stop. 0, the original's: it unloads everything and what is past the warehouse
+     * spoils at the end of the turn (issue #21) */
+    RULE_TRADEROUTE_UNLOAD_CAP = 17,
 };
 
 /* what an option changes, which decides whether a saved game needs it (rules-plan.md):
