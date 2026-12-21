@@ -73,6 +73,23 @@ static int s_st_i, s_st_n; /* the game's own slide: the step it draws, of how ma
 static bool s_st_far;      /* the sliding picture asked for as it will be however long the step lasts */
 static uint64_t s_st_data; /* the game's data at the last comparison */
 
+/* Show Hidden Terrain (human_input.cpp's map_frames): the game's g_map_frame stages, shown by the
+ * world view itself at its own camera. A stage is dissolved in over the world picture square by
+ * square, in the order show_map_dissolve uses; after the last the picture stays as the game's. */
+enum : uint64_t {
+    /* one stage, about as long as the original's 180 squares at 608.8 fast ticks a second (~296 ms) */
+    HIDDEN_STAGE_US = 300000,
+};
+static bool s_hidden_on;      /* Show Hidden Terrain is shown through the world view now */
+static bool s_hidden_finish;  /* the stages put the layers back (H): show the whole world after them */
+static bool s_hidden_playing; /* the front stage of the queue is being dissolved in */
+static std::vector<int16_t> s_hidden_queue; /* the stages the game asked for, in order */
+static std::vector<uint8_t> s_hidden_to;    /* the stage's whole picture, w x h, no menu bar */
+static std::vector<uint8_t> s_hidden_bg, s_hidden_screen; /* its two drawing ports */
+static uint32_t s_hidden_revealed, s_hidden_total, s_hidden_pass;
+static uint16_t s_hidden_lfsr;
+static uint64_t s_hidden_t0;
+
 bool world_view_setting(void)
 {
     return s_on;
@@ -345,6 +362,189 @@ static void update(bool all)
         s_keys.swap(keys);
         s_global_key = global;
     }
+}
+
+/* ---------------------------------------------------------------- Show Hidden Terrain */
+
+/* One stage (a g_map_frame) as the world view draws it: the map as large as the world, at zoom 0,
+ * after the original's map_frames would have drawn it there: the terrain alone (no villages,
+ * colonies or units), with the frame's details and forests. The game's state is given back. */
+static void hidden_render_stage(int16_t frame)
+{
+    int w = g_map_size.w * TILE, h = g_map_size.h * TILE;
+    if (w > 8192 || h > 8192)
+        return;
+    s_hidden_bg.assign((size_t)w * (h + 8), 0);
+    s_hidden_screen.assign((size_t)w * (h + 8), 0);
+    s_hidden_to.assign((size_t)w * h, 0);
+    static uint8_t ds[DS_GLOBALS];
+    memcpy(ds, g_dgroup, DS_GLOBALS);
+    DosPort bg, px;
+    memset(&bg, 0, sizeof bg);
+    memset(&px, 0, sizeof px);
+    if (canvas_wrap(&bg, s_hidden_bg.data(), w, h + 8)
+        && canvas_wrap(&px, s_hidden_screen.data(), w, h + 8)) {
+        PURE_DRAW("world_view hidden terrain");
+        g_europe_port = bg;
+        g_screen_port = px;
+        g_view_pw = (int16_t)w;
+        g_view_ph = (int16_t)h;
+        g_zoom = 0;
+        g_map_center_x = (int16_t)(g_map_size.w / 2);
+        g_map_center_y = (int16_t)(g_map_size.h / 2);
+        g_map_frame = frame;
+        map_draw_view(g_game.reveal_all != 0 ? -1 : g_game.view_nation);
+        UpdateTerrain();
+        memcpy(s_hidden_to.data(), s_hidden_screen.data() + (size_t)8 * w, (size_t)w * h);
+    }
+    if (bg.bits.seg)
+        canvas_unwrap(bg);
+    if (px.bits.seg)
+        canvas_unwrap(px);
+    memcpy(g_dgroup, ds, DS_GLOBALS);
+}
+
+/* one square of the stage's picture, copied into the world picture */
+static void hidden_reveal_tile(uint32_t idx)
+{
+    int w = s_w;
+    uint32_t x = idx % (uint32_t)g_map_size.w, y = idx / (uint32_t)g_map_size.w;
+    uint8_t *dst = s_px.data() + (size_t)8 * w + (size_t)y * TILE * w + (size_t)x * TILE;
+    const uint8_t *src = s_hidden_to.data() + (size_t)y * TILE * w + (size_t)x * TILE;
+    for (int r = 0; r < TILE; r++)
+        memcpy(dst + (size_t)r * w, src + (size_t)r * w, TILE);
+}
+
+/* The next square in show_map_dissolve's order: its LFSR's positions below the count, then the
+ * next pass for a map with more squares than the LFSR's 65535. */
+static uint32_t hidden_next_tile(void)
+{
+    for (;;) {
+        uint16_t l = s_hidden_lfsr;
+        s_hidden_lfsr = (l & 1) ? (uint16_t)((l >> 1) ^ 0xb400) : (uint16_t)(l >> 1);
+        uint32_t pos = (uint16_t)(s_hidden_lfsr - 1);
+        bool wrap = s_hidden_lfsr == 1;
+        uint32_t idx = s_hidden_pass * 65535u + pos;
+        if (wrap)
+            s_hidden_pass++;
+        if (idx < s_hidden_total)
+            return idx;
+    }
+}
+
+/* The world view can play the stages only once its camera is placed and it has a picture of its own. */
+static bool hidden_ready(void)
+{
+    return wanted() && s_drawn && s_placed;
+}
+
+static void hidden_reset(void)
+{
+    s_hidden_on = false;
+    s_hidden_finish = false;
+    s_hidden_playing = false;
+    s_hidden_queue.clear();
+}
+
+/* Stop the effect without showing the full world now: our picture may hold a stage, so make the
+ * next update draw all of it from the game's data. */
+static void hidden_abort(void)
+{
+    hidden_reset();
+    s_live = 0;
+    s_keys.clear();
+    s_check_next = 0;
+}
+
+static void hidden_finish(void)
+{
+    hidden_reset();
+    update(true); /* the world as the game's state is now (the full map: DrawMap has run) */
+    uint64_t now = backend_now_us();
+    s_live = now; /* the game's input is live again */
+    s_check_next = now + CHECK_US;
+}
+
+/* start the next stage of the queue, dissolving it in from whatever the picture shows now */
+static void hidden_begin_stage(uint64_t now)
+{
+    int16_t frame = s_hidden_queue.front();
+    s_hidden_queue.erase(s_hidden_queue.begin());
+    hidden_render_stage(frame);
+    s_hidden_playing = true;
+    s_hidden_revealed = 0;
+    s_hidden_pass = 0;
+    s_hidden_lfsr = 1;
+    s_hidden_total = (uint32_t)g_map_size.w * (uint32_t)g_map_size.h;
+    s_hidden_t0 = now;
+}
+
+static void hidden_frame(void)
+{
+    uint64_t now = backend_now_us();
+    if (!s_hidden_playing) {
+        if (!s_hidden_queue.empty())
+            hidden_begin_stage(now);
+        else if (s_hidden_finish)
+            hidden_finish();
+        return;
+    }
+    uint32_t want = (uint32_t)((now - s_hidden_t0) * s_hidden_total / HIDDEN_STAGE_US);
+    if (want > s_hidden_total)
+        want = s_hidden_total;
+    if (want > s_hidden_revealed) {
+        while (s_hidden_revealed < want) {
+            hidden_reveal_tile(hidden_next_tile());
+            s_hidden_revealed++;
+        }
+        s_gen++;
+    }
+    if (s_hidden_revealed >= s_hidden_total) {
+        s_hidden_playing = false;
+        if (!s_hidden_queue.empty())
+            hidden_begin_stage(now);
+        else if (s_hidden_finish)
+            hidden_finish();
+    }
+}
+
+void world_view_hidden_begin(void)
+{
+    if (s_hidden_on)
+        hidden_abort(); /* (Show Hidden Terrain again while H's stages are still playing) */
+    if (!hidden_ready())
+        return;
+    s_hidden_finish = false;
+    s_hidden_playing = false;
+    s_hidden_queue.clear();
+    s_hidden_on = true;
+    s_live = 0; /* the loop is inside map_frames: no cursor blink over these frames */
+}
+
+void world_view_hidden_frame(int16_t frame)
+{
+    if (!s_hidden_on)
+        return;
+    if (!hidden_ready()) {
+        hidden_abort();
+        return;
+    }
+    s_hidden_queue.push_back(frame);
+}
+
+void world_view_hidden_done(bool back)
+{
+    if (!s_hidden_on)
+        return;
+    if (!hidden_ready()) {
+        hidden_abort();
+        return;
+    }
+    if (back) {
+        s_hidden_finish = true; /* the H stages just queued put the layers back, then the world */
+        s_live = backend_now_us(); /* (the game's input is live again while they play) */
+    } else
+        hidden_finish(); /* any other key: the game restored its map; show the world at once */
 }
 
 /* ---------------------------------------------------------------- the game and the camera */
@@ -705,6 +905,16 @@ static void selftest_slide(void)
 
 void world_view_point(void)
 {
+    if (s_hidden_on) {
+        if (!hidden_ready()) {
+            hidden_abort();
+        } else {
+            /* The H frames' dissolve plays in world_view_frame. The game's input is back: keep
+             * the pointer and the map's controls on the world's camera while it finishes. */
+            s_live = backend_now_us();
+            return;
+        }
+    }
     if (!wanted()) {
         s_live = 0;
         return;
@@ -747,9 +957,16 @@ void world_view_point(void)
 
 void world_view_frame(void)
 {
+    if (s_hidden_on && !hidden_ready()) /* (the view was put away or is being placed again) */
+        hidden_abort();
     if (s_busy || !s_drawn || !s_placed || !wanted())
         return;
     s_busy = true;
+    if (s_hidden_on) { /* Show Hidden Terrain: the camera stays where it is */
+        hidden_frame();
+        s_busy = false;
+        return;
+    }
     camera_follows();
     uint64_t now = backend_now_us();
     if (now >= s_check_next) {
@@ -901,7 +1118,7 @@ bool world_view_shown(void)
 
 int world_view_cursor(int *x, int *y)
 {
-    if (!world_view_live() || g_cursor_x < 0 || g_cursor_y < 0 || g_cursor_x >= g_map_size.w
+    if (s_hidden_on || !world_view_live() || g_cursor_x < 0 || g_cursor_y < 0 || g_cursor_x >= g_map_size.w
         || g_cursor_y >= g_map_size.h)
         return WORLD_CURSOR_NONE;
     *x = g_cursor_x;
