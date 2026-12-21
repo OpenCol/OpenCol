@@ -425,6 +425,19 @@ with, in its saved games too; a 1994 saved game plays by the original's rules.
   - A saved game with it on loads only in an OpenCol that has it.
   - *Turn it off*: `europe-after-independence = 0` in `OPENCOL.INI`'s `[Rules]`, before a new
     game.
+- **traderoute-unload-cap** (off at first; on is proposed, the default is for the community to
+  decide): a trade route unloads at a colony only what the warehouse holds; the rest stays
+  aboard for the next stop. (next, issue #21)
+  - *Why*: the original unloads everything, and what is past the warehouse spoils at the end of
+    the turn. The colony screen warns when you unload past the room; a route never does, so the
+    goods are lost with no one asked. A wagon train bringing 15 furs to a colony with 195 of 200
+    leaves it at 210, and 10 spoil.
+  - *With it on*: the route unloads up to the warehouse's room and keeps the rest aboard; with
+    no room it keeps it all and goes on. Food is not capped (it never was). Unloading by hand and
+    the colony screen's warning are not changed. Only you give trade routes, so the computer
+    players are not changed.
+  - A saved game with it on loads only in an OpenCol that has it.
+  - *Turn it on*: `traderoute-unload-cap = 1` in `OPENCOL.INI`'s `[Rules]`, before a new game.
 
 ## By release
 

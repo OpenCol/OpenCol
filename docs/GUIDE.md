@@ -217,6 +217,7 @@ closed:
     raised-limits = 1
     colonies-after-independence = 1
     europe-after-independence = 1
+    traderoute-unload-cap = 0
 
 A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next start.
 
@@ -258,12 +259,16 @@ A `rules = ...:1,...` line from OpenCol 0.7 is made those lines at the next star
   keep playing, your ships can sail to Europe and back again. The original refuses for the rest
   of the game, saying ships cannot sail to Europe "for the duration of the War of Independence"
   even after the war is over. During the war nothing changes.
+- **traderoute-unload-cap** (off at first; on is proposed): a trade route unloads at a colony
+  only what the warehouse holds; the rest stays aboard for the next stop. The original unloads
+  everything, and what is past the warehouse spoils at the end of the turn, with no warning.
+  Food is not capped. Unloading by hand is not changed.
 
 The next new game takes those options and keeps them to its end: its saved games
 carry them, and loading one plays by them, whatever `OPENCOL.INI` says by then. A 1994 saved game
 plays by the original's rules. `OPENCOL.LOG` says which rules each game plays by
 ("rules (a new game): ..."). A saved game with an option that changes how the game plays (the
-second, the fourth, the fifth, the sixth and the seventh above) loads only in an OpenCol that has that option.
+second and the fourth to the tenth above) loads only in an OpenCol that has that option.
 
 ## The map editor
 

@@ -2544,6 +2544,18 @@ int16_t attempt_cargo_to_colony(int16_t unit, int16_t goods, int16_t ask)
             return rd;
     }
     cap = get_warehouse();
+    /* opencol: traderoute-unload-cap. With the colony window closed the caller is a trade route
+     * (perform_orders_route): it unloads only what fits and the rest goes back aboard (rest,
+     * stow_cargo below). Nothing fits: all of it stays, answered non-zero. The original deposits
+     * everything, and what is past the warehouse spoils at the end of the turn */
+    if (rule(RULE_TRADEROUTE_UNLOAD_CAP) && g_colony_window_open == 0 && goods != GOODS_FOOD
+        && (int16_t)(g_cur_colony_rec->stock[goods] + g_cargo_amount) > cap) {
+        int16_t room = cap - g_cur_colony_rec->stock[goods];
+        if (room <= 0)
+            return rd;
+        rest += g_cargo_amount - room;
+        g_cargo_amount = room;
+    }
     if ((int16_t)(g_cur_colony_rec->stock[goods] + g_cargo_amount) > cap && goods != GOODS_FOOD
         && g_colony_window_open != 0) {
         set_name_slot(0, g_cur_colony_rec->name);

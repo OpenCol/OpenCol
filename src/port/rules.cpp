@@ -49,6 +49,10 @@ static const RuleInfo k_rules[] = {
      "Once the War of Independence is won, ships may sail to Europe and back again. The original "
      "refuses it from the Declaration to the end of the game, saying ships cannot sail to Europe "
      "for the duration of the war, even after it is over."},
+    {RULE_TRADEROUTE_UNLOAD_CAP, "traderoute-unload-cap", 2, 0, RULE_SIMULATION,
+     "A trade route unloads at a colony only what its warehouse holds (food has no limit); the rest "
+     "stays aboard for the next stop. The original unloads it all, and what is past the warehouse "
+     "spoils."},
 };
 enum { N_RULES = sizeof k_rules / sizeof k_rules[0] };
 /* each option's value, by its place in the table; 0 is the original's (zeroed as a static) */
