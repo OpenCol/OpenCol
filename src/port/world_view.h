@@ -34,6 +34,12 @@ void world_view_set_follow(bool on);
 /* the game's side: at human_input's loop (beside map_pan_point). The world drawn again where the
  * game's data changed; the game's centre and zoom moved to the camera's, or the camera to the game's */
 void world_view_point(void);
+/* Show Hidden Terrain (human_input.cpp's map_frames): one call for each of the game's g_map_frame
+ * stages (0 to 3), in the order the game draws them. The world view keeps its camera and dissolves
+ * each stage in over its own picture; world_view_hidden_done(true) after the H stages puts the
+ * layers back, then the whole world; with false (any other key) the world is shown again at once */
+void world_view_hidden_frame(int16_t frame);
+void world_view_hidden_done(bool back);
 /* the window's frame (sdl.cpp, as it presents): the same while the loop is away, the camera gliding
  * to the game's view when the game moved it; the game's view is not moved */
 void world_view_frame(void);

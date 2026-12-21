@@ -1071,6 +1071,7 @@ void map_frames(void)
 
     for (i = 0; i <= 3; i++) {
         g_map_frame = i;
+        world_view_hidden_frame(i); /* opencol: the world view's own dissolve (world_view.h) */
         map_draw_view(g_game.reveal_all ? -1 : g_game.view_nation);
         UpdateTerrain();
         show_map_dissolve();
@@ -1082,12 +1083,14 @@ void map_frames(void)
     if (key == 'H') {
         for (i = 2; i >= 0; i--) {
             g_map_frame = i;
+            world_view_hidden_frame(i);
             map_draw_view(g_game.reveal_all ? -1 : g_game.view_nation);
             UpdateTerrain();
             show_map_dissolve();
         }
     }
     DrawMap(1);
+    world_view_hidden_done(key == 'H'); /* opencol: the world view's frames are done (world_view.h) */
 }
 
 void memory_check(void)

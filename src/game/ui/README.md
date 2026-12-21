@@ -65,7 +65,7 @@ game's text file through `show_text_dialog` and its variants with a speaker (`po
 - `status_click`: a click on the status panel ends the turn when it is pending, else switches between the units and view mode.
 - `cursor_reset`, `cursor_arrow`: set the mouse cursor to one of the cursor sheet's icons; the arrow.
 - `set_zoom`: sets the map's zoom (0 to 3) and recentres.
-- `map_frames`: shows the map with its layers taken off one by one (details, then forests), waits for a key, and puts them back one by one on the H key.
+- `map_frames`: shows the map with its layers taken off one by one (details, then forests), waits for a key, and puts them back one by one on the H key. The world view keeps its own camera and dissolves the same stages into its own picture (`world_view_hidden_frame`, `world_view_hidden_done`).
 
 ### The Orders menu (human_input.cpp)
 - `orders_activate`: the player's units on a square: a lone unit that can still move or has orders becomes active at once; otherwise up to ten are listed in a popup to choose from. The chosen unit loses its orders.
